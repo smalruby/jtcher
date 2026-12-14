@@ -76,6 +76,20 @@
   .jt-stack { @apply grid gap-4 content-start; }
   .jt-page-head { @apply flex flex-wrap items-center justify-between gap-3 mb-4; }
 
+  /* ノートの中身(Markdown) */
+  .jt-note { @apply grid gap-3 text-body; }
+  .jt-note h2 { @apply text-title; }
+  .jt-note h3 { @apply text-heading mt-2; }
+  .jt-note ul { @apply list-disc pl-6 grid gap-1; }
+  .jt-note ol { @apply list-decimal pl-6 grid gap-1; }
+  .jt-note table { @apply border-collapse text-small; }
+  .jt-note th, .jt-note td { @apply border border-line px-2 py-1 text-left; }
+  .jt-note th { @apply bg-slate-50; }
+  .jt-note code { @apply font-mono text-small bg-slate-100 rounded px-1; }
+  .jt-note pre { @apply bg-brand-navy text-slate-100 rounded-xl p-3 overflow-x-auto; }
+  .jt-note pre code { @apply bg-transparent p-0; }
+  .jt-note strong { @apply text-brand-cyan-strong; }
+
   /* 振り返りの 20 の枠 */
   .jt-slot { @apply flex flex-col items-start justify-between gap-0.5 rounded-xl border p-2 min-h-20 font-bold hover:ring-2 hover:ring-brand-cyan/40; }
   .jt-slot--weak { @apply bg-red-50 border-red-200 text-ng; }

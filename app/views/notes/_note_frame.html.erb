@@ -1,0 +1,10 @@
+<%= turbo_frame_tag "note", class: "jt-card jt-scroll block" do %>
+  <% if note %>
+    <article class="jt-note">
+      <h2><%= note.title %></h2>
+      <%= note_html(note.body.sub(/\A#[^\n]*\n/, "")) %>
+    </article>
+  <% else %>
+    <p class="jt-muted">ノートを選んでください</p>
+  <% end %>
+<% end %>
