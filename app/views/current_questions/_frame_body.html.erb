@@ -1,5 +1,10 @@
-<% if question %>
-  <%= render "current_questions/question", study_session:, question: %>
-<% else %>
+<% if question.nil? %>
   <%= render "current_questions/finished", study_session: %>
+<% elsif (attempt = study_session.attempt_for(question)) %>
+  <%= render "current_questions/answered", study_session:, question:, attempt:, note: nil %>
+<% elsif study_session.review? && !study_session.review_required?(question) %>
+  <%# 今日の復習: 朝に正解した問題は、はじめから正解として見せる %>
+  <%= render "current_questions/answered", study_session:, question:, attempt: study_session.previous_attempt_for(question), note: "朝の問題で正解" %>
+<% else %>
+  <%= render "current_questions/question", study_session:, question:, previous: (study_session.previous_attempt_for(question) if study_session.review?) %>
 <% end %>

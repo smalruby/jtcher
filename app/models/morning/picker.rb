@@ -31,6 +31,6 @@ module Morning
 
     private
 
-    def attempts = @attempts ||= Attempt.joins(:study_session).where(study_sessions: {user_id: @user.id}).to_a
+    def attempts = @attempts ||= Attempt.joins(:study_session).merge(@user.study_sessions.counted).to_a
   end
 end

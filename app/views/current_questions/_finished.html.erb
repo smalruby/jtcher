@@ -1,6 +1,6 @@
 <section class="jt-card grid gap-3 text-center lg:max-w-col-main">
-  <h2>全部解きました</h2>
-  <p class="jt-stat"><%= study_session.correct_count %> / <%= study_session.question_keys.size %></p>
+  <h2><%= study_session.review? ? "復習が終わりました" : "全部解きました" %></h2>
+  <p class="jt-stat"><%= study_session.correct_count %> / <%= study_session.required_count %></p>
   <% if study_session.ended? %>
     <p class="jt-muted">終えています。</p>
   <% else %>

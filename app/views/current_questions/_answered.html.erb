@@ -23,7 +23,7 @@
   <aside class="flex flex-col gap-3 lg:min-h-0">
     <p class="jt-verdict-banner <%= attempt.correct? ? "jt-verdict-banner--ok" : "jt-verdict-banner--ng" %>" role="status">
       <span class="text-title" aria-hidden="true"><%= attempt.correct? ? "○" : "×" %></span>
-      <span><%= attempt.correct? ? "正解" : "不正解(正解は #{question.answer})" %><%= "・あやしい印つき" if attempt.unsure? %></span>
+      <span><%= note || (attempt.correct? ? "正解" : "不正解(正解は #{question.answer})") %><%= "・あやしい印つき" if attempt.unsure? %></span>
     </p>
     <% if question.explanation.present? %>
       <%# 長い解説は、この枠の中だけスクロールする %>

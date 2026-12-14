@@ -1,7 +1,7 @@
 # 今日の画面の数字(Turbo Frame「today_summary」の中身)
 class Today::SummariesController < ApplicationController
   def show
-    attempts = Attempt.joins(:study_session).where(study_sessions: {user_id: Current.user.id})
+    attempts = Attempt.joins(:study_session).merge(Current.user.study_sessions.counted)
     @total = attempts.count
     @correct = attempts.where(correct: true).count
     @today = attempts.where(answered_at: Time.current.all_day).count

@@ -1,0 +1,12 @@
+<%# 今日の復習の番号。朝に正解した問題ははじめから ○、解き直す問題は結果が出るまで点線。押すと Turbo Frame「question」にその問題が出る %>
+<ol id="session_tally" class="flex flex-wrap gap-1.5" aria-label="今日の問題">
+  <% study_session.questions.each_with_index do |q, i| %>
+    <% attempt = study_session.attempt_for(q); required = study_session.review_required?(q) %>
+    <% state = attempt ? (attempt.correct? ? :ok : :ng) : (required ? :todo : :ok) %>
+    <li>
+      <%= link_to study_session_question_path(study_session, q.key), data: {turbo_frame: "question"},
+            class: "jt-mark #{{ok: "jt-mark--ok", ng: "jt-mark--ng", todo: "border-2 border-dashed border-ng text-ng bg-white"}[state]}",
+            title: "#{i + 1}. #{q.label}#{"(解き直す)" if state == :todo}" do %><%= {ok: "○", ng: "×", todo: i + 1}[state] %><% end %>
+    </li>
+  <% end %>
+</ol>

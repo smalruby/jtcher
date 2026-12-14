@@ -1,7 +1,7 @@
 # 1 回の勉強のまとまり(朝の問題・風呂のカード・週テスト・模試・診断)。出す問題は始めるときに決めて残す。
 # 終わりは StudySession::End を足して表す(記録は書き換えない。docs/adr/0002)。
 class StudySession < ApplicationRecord
-  KINDS = {"morning" => "朝の問題", "bath" => "風呂の暗記カード", "weekly_test" => "週テスト", "mock" => "模試", "diagnostic" => "診断"}.freeze
+  KINDS = {"morning" => "朝の問題", "review" => "今日の復習", "bath" => "風呂の暗記カード", "weekly_test" => "週テスト", "mock" => "模試", "diagnostic" => "診断"}.freeze
 
   belongs_to :user
   has_many :attempts, dependent: :destroy
@@ -14,6 +14,9 @@ class StudySession < ApplicationRecord
   broadcasts_refreshes_to ->(s) { [s.user, :study] }
 
   scope :recent, -> { order(started_at: :desc) }
+  scope :on, ->(date) { where(started_at: date.all_day) }
+  # 間隔反復と成績に数える勉強(その日のうちの復習は数えない。docs/adr/0009)
+  scope :counted, -> { where.not(kind: "review") }
 
   def kind_label = KINDS.fetch(kind)
   def ended? = end_record.present?
@@ -24,8 +27,28 @@ class StudySession < ApplicationRecord
   end
 
   def answered_keys = attempts.includes(:question).map { it.question.key }
-  def next_question = questions.find { !answered_keys.include?(it.key) }
   def correct_count = attempts.count(&:correct?)
+  def review? = kind == "review"
+
+  def next_question
+    answered = answered_keys
+    questions.find { !answered.include?(it.key) && (!review? || review_required?(it)) }
+  end
+
+  def attempt_for(question) = attempts.find { it.question_id == question.id }
+
+  # --- 今日の復習(kind: review) ---
+  # その日の朝の問題で、最後に解いた記録(問題ごと)
+  def previous_attempts
+    @previous_attempts ||= Attempt.joins(:study_session)
+      .merge(user.study_sessions.where(kind: "morning").on(started_at.to_date))
+      .order(:answered_at, :id).group_by(&:question_id).transform_values(&:last)
+  end
+
+  def previous_attempt_for(question) = previous_attempts[question.id]
+  # 解き直すのは、間違えた問題と「あやしい」の印を付けた問題。正解だった問題は、はじめから正解として見せる
+  def review_required?(question) = previous_attempt_for(question)&.needs_review? || false
+  def required_count = review? ? questions.count { review_required?(it) } : question_keys.size
 
   # --- 暗記カード(kind: bath) ---
   def cards
@@ -45,5 +68,4 @@ class StudySession < ApplicationRecord
   end
 
   def last_review = card_reviews.effective.order(:reviewed_at, :id).last
-  def finished_all? = attempts.size >= question_keys.size
 end

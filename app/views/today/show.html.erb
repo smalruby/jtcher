@@ -10,14 +10,30 @@
 <%# PC は 3 列(今日すること / 学習の記録 / 最近の勉強)、スマホは縦に並べる %>
 <div class="jt-grid jt-fill">
   <div class="jt-stack jt-scroll">
-    <section class="jt-card jt-card--highlight grid gap-3">
-      <div>
-        <p class="jt-card-title"><span class="jt-badge jt-badge--primary">今日</span></p>
-        <h2 class="mt-2">朝の問題</h2>
-        <p class="jt-muted">復習 <%= [@picker.due_reviews.size, Morning::Picker::MAX_REVIEWS].min %> 問 ＋ 新しい問題。合わせて <%= Morning::Picker::DEFAULT_COUNT %> 問まで</p>
-      </div>
-      <%= button_to "朝の問題を始める", morning_path, class: "jt-btn jt-btn--primary jt-btn--full" %>
-    </section>
+    <% if @morning_attempts.empty? %>
+      <section class="jt-card jt-card--highlight grid gap-3">
+        <div>
+          <p class="jt-card-title"><span class="jt-badge jt-badge--primary">今日</span></p>
+          <h2 class="mt-2">朝の問題</h2>
+          <p class="jt-muted">復習 <%= [@picker.due_reviews.size, Morning::Picker::MAX_REVIEWS].min %> 問 ＋ 新しい問題。合わせて <%= Morning::Picker::DEFAULT_COUNT %> 問まで</p>
+        </div>
+        <%= button_to "朝の問題を始める", morning_path, class: "jt-btn jt-btn--primary jt-btn--full" %>
+      </section>
+    <% else %>
+      <%# 朝の問題を解いたあと: 主は今日の復習。新しい朝の問題は、押したければ押せるリンク程度に %>
+      <section class="jt-card jt-card--highlight grid gap-3">
+        <div>
+          <p class="jt-card-title"><span class="jt-badge jt-badge--primary">朝の問題 済み</span></p>
+          <h2 class="mt-2">今日の復習</h2>
+          <p class="jt-muted">
+            今日 <%= @morning_count %> 問 ・ 正解 <%= @morning_correct %>。
+            <%= @to_review.zero? ? "全部正解でした。見直しだけできます。" : "間違えた・あやしい #{@to_review} 問を解き直します。正解した問題ははじめから ○ です。" %>
+          </p>
+        </div>
+        <%= button_to (@to_review.zero? ? "今日の問題を見直す" : "今日の復習を始める"), review_path, class: "jt-btn jt-btn--primary jt-btn--full" %>
+        <%= button_to "新しい朝の問題に挑戦する", morning_path, class: "jt-muted underline underline-offset-4 hover:text-brand-cyan-strong min-h-12 w-full" %>
+      </section>
+    <% end %>
     <section class="jt-card grid gap-3">
       <div>
         <h2>風呂の暗記カード</h2>

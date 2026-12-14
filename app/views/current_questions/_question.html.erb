@@ -7,9 +7,16 @@
       <%= hidden_field_tag :question_id, question.id %>
       <%= hidden_field_tag :shown_at, Time.current.to_i %>
       <% Question::CHOICE_KEYS.each_with_index do |k, i| %>
-        <button type="submit" name="chosen" value="<%= k %>" class="jt-choice" data-answer-key="<%= i + 1 %>">
-          <kbd><%= k %></kbd><span><%= question.choices[k] %></span>
-        </button>
+        <% if previous && !previous.correct? && previous.chosen == k %>
+          <%# 今日の復習: 前回の間違えた答えには × を付けて押せなくし、ほかを選びやすくする %>
+          <button type="button" class="jt-choice jt-choice--wrong opacity-70 cursor-not-allowed" disabled aria-label="<%= k %>(前回の答え。不正解)">
+            <kbd>×</kbd><span><s><%= question.choices[k] %></s> <span class="jt-badge bg-red-100 text-ng ml-1">前回の答え</span></span>
+          </button>
+        <% else %>
+          <button type="submit" name="chosen" value="<%= k %>" class="jt-choice" data-answer-key="<%= i + 1 %>">
+            <kbd><%= k %></kbd><span><%= question.choices[k] %><% if previous&.correct? && previous.chosen == k %> <span class="jt-badge jt-badge--primary ml-1">前回の答え(あやしい)</span><% end %></span>
+          </button>
+        <% end %>
       <% end %>
       <label class="jt-muted inline-flex min-h-12 items-center gap-2">
         <%= check_box_tag :unsure, "1", false, class: "size-5 accent-brand-cyan" %> あやしい(自信がない)…選ぶ前に印を付ける
