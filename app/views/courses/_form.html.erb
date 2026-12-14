@@ -1,0 +1,13 @@
+<%# Turbo Frames: このフォームは枠「course」の中だけで送って描き直す(ページは移らない) %>
+<%= turbo_frame_tag "course" do %>
+  <%= form_with url: course_path, method: :patch, class: "grid gap-2", data: {controller: "auto-submit", action: "change->auto-submit#submit"} do %>
+    <% Course::KINDS.each do |kind, (label, desc)| %>
+      <label class="flex items-start gap-3 rounded-xl border border-line p-3 min-h-12 cursor-pointer has-[:checked]:border-brand-cyan has-[:checked]:bg-brand-cyan/5">
+        <%= radio_button_tag :course, kind, user.course == kind, class: "mt-1 size-5 accent-brand-cyan" %>
+        <span><b><%= label %></b><%= " (おすすめ)" if kind == "balanced" %><br><span class="jt-muted"><%= desc %></span></span>
+      </label>
+    <% end %>
+    <noscript><%= submit_tag "保存する", class: "jt-btn" %></noscript>
+    <% if local_assigns[:saved] %><p class="text-small text-ok font-bold" role="status">保存しました。次の朝の問題から、この順番で出ます</p><% end %>
+  <% end %>
+<% end %>

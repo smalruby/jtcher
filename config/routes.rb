@@ -22,6 +22,8 @@ Rails.application.routes.draw do
   resource :morning, only: %i[new create]
   # 今日の復習: その日の朝の問題を解き直す(正解だった問題ははじめから正解)
   resource :review, only: :create
+  # 設定: 出題の順番
+  resource :course, only: :update
   # 風呂の暗記カード: 始める(create)と、1 枚ずつ押す(study_sessions/:id の card_reviews)
   resource :bath, only: %i[new create]
   resources :study_sessions, only: :show do

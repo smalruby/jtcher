@@ -13,8 +13,8 @@ module Morning
 
     def pick(count: DEFAULT_COUNT)
       reviews = due_reviews.first(MAX_REVIEWS)
-      fresh = unanswered.where.not(id: reviews.map(&:id)).limit(count - reviews.size)
-      reviews + fresh.to_a
+      fresh = Course.new(@user.course).order(unanswered.where.not(id: reviews.map(&:id)).to_a).first(count - reviews.size)
+      reviews + fresh
     end
 
     def due_reviews

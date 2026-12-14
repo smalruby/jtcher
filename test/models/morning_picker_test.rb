@@ -4,6 +4,7 @@ class MorningPickerTest < ActiveSupport::TestCase
   setup do
     ContentPack::Import.new(Rails.root.join("db/sample_content")).run!
     @user = users(:one)
+    @user.update!(course: "sequential") # 順番の設定は course_test.rb で確かめる
   end
 
   def answer(question, chosen, at:)
@@ -11,7 +12,7 @@ class MorningPickerTest < ActiveSupport::TestCase
     Attempt.answer!(study_session: s, question:, chosen:, now: at)
   end
 
-  test "はじめは問題集の順に 9 問" do
+  test "はじめは設定した順(ここでは問題集の順)に 9 問" do
     assert_equal Question.ordered.first(9).map(&:key), Morning::Picker.new(@user).pick.map(&:key)
   end
 

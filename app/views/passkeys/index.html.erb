@@ -1,5 +1,12 @@
 <% content_for :title, "設定" %>
-<div class="jt-stack">
+<div class="jt-stack lg:max-w-col-main">
+  <h1>設定</h1>
+  <section class="jt-card grid gap-3">
+    <h2>出題の順番</h2>
+    <p class="jt-muted">朝の問題で、新しい問題をどの順に出すか。復習の問題は、いつも先に出ます。</p>
+    <%= render "courses/form", user: Current.user %>
+  </section>
+
   <% unless @verified %>
     <section class="jt-card grid gap-2" data-controller="passkey" data-passkey-mode-value="get"
              data-passkey-options-url-value="<%= verify_options_passkeys_path %>" data-passkey-url-value="<%= verify_passkeys_path %>">
@@ -17,7 +24,7 @@
   <% end %>
 
   <section class="jt-card grid gap-3">
-    <h1>ログインのしかた</h1>
+    <h2>ログインのしかた</h2>
     <p class="jt-muted">パスキー: この端末の指紋・顔・PIN でログインする。パソコンとスマホの両方に作れる</p>
     <ul id="passkeys" class="divide-y divide-line">
       <% @passkeys.each do |pk| %>

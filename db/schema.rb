@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_140000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_090000) do
   create_table "attempts", force: :cascade do |t|
     t.integer "study_session_id", null: false
     t.integer "question_id", null: false
@@ -69,6 +69,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_140000) do
     t.json "slot_numbers", default: [], null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "field", default: "teaching", null: false
     t.index ["number"], name: "index_chapters_on_number", unique: true
   end
 
@@ -181,6 +182,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_140000) do
     t.datetime "updated_at", null: false
     t.string "name"
     t.string "webauthn_id"
+    t.string "course", default: "balanced", null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
     t.index ["webauthn_id"], name: "index_users_on_webauthn_id", unique: true
   end

@@ -52,7 +52,7 @@ class ContentPack
     def import_chapters(rows)
       rows.each do |r|
         Chapter.find_or_initialize_by(number: r.fetch("number"))
-          .update!(name: r.fetch("name"), slot_numbers: r.fetch("slots", []))
+          .update!(name: r.fetch("name"), slot_numbers: r.fetch("slots", []), field: r.fetch("field", "teaching"))
       end
     end
 
