@@ -35,6 +35,8 @@ module Jtcher
     #
     config.time_zone = "Tokyo"
     config.i18n.default_locale = :ja
+    # 画像の変換(image_processing)は使わない
+    config.active_storage.variant_processor = :disabled
     # config.eager_load_paths << Rails.root.join("extras")
   end
 end
