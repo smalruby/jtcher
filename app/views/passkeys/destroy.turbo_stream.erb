@@ -1,0 +1,5 @@
+<%# Turbo Streams: 行を消し、お知らせを出す %>
+<%= turbo_stream.remove @passkey %>
+<%= turbo_stream.update "flash" do %>
+  <p class="jt-flash jt-flash--notice" role="status">パスキー「<%= @passkey.display_name %>」を消しました</p>
+<% end %>

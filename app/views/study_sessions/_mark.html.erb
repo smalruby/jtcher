@@ -1,0 +1,2 @@
+<li class="w-7 h-7 rounded-full inline-flex items-center justify-center text-sm font-bold <%= attempt.correct? ? "bg-green-100 text-ok" : "bg-red-100 text-ng" %>"
+    title="<%= attempt.question.label %><%= "(あやしい)" if attempt.unsure? %>"><%= attempt.correct? ? "○" : "×" %><%= "?" if attempt.unsure? %></li>

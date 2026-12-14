@@ -1,0 +1,6 @@
+<%# Turbo Streams: 1 回の答えで 3 か所を書き換える %>
+<%= turbo_stream.update "question" do %>
+  <%= render "current_questions/answered", study_session: @study_session, question: @attempt.question, attempt: @attempt %>
+<% end %>
+<%= turbo_stream.replace "session_progress", partial: "study_sessions/progress", locals: {study_session: @study_session.reload} %>
+<%= turbo_stream.append "session_tally", partial: "study_sessions/mark", locals: {attempt: @attempt} %>

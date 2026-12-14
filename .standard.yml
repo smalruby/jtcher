@@ -1,0 +1,8 @@
+# Ruby の書き方の決まり(standardrb と standard-rails)。調べるのは bundle exec standardrb、直すのは --fix。
+plugins:
+  - standard-rails
+
+ignore:
+  - "vendor/**/*"
+  - "db/schema.rb"
+  - "db/*_schema.rb"

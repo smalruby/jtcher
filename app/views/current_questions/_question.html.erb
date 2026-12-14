@@ -1,0 +1,17 @@
+<section class="jt-card">
+  <p class="jt-muted"><%= question.label %></p>
+  <div class="jt-stem mt-2"><%= stem_html(question.stem) %></div>
+  <%# 選ぶとすぐ送る。答えは Turbo Stream(attempts/create.turbo_stream.erb)で返る %>
+  <%= form_with url: study_session_attempts_path(study_session), class: "jt-choices" do |f| %>
+    <%= hidden_field_tag :question_id, question.id %>
+    <%= hidden_field_tag :shown_at, Time.current.to_i %>
+    <% Question::CHOICE_KEYS.each_with_index do |k, i| %>
+      <button type="submit" name="chosen" value="<%= k %>" class="jt-choice" data-answer-key="<%= i + 1 %>">
+        <kbd><%= k %></kbd><span><%= question.choices[k] %></span>
+      </button>
+    <% end %>
+    <label class="jt-muted inline-flex items-center gap-2 mt-1">
+      <%= check_box_tag :unsure, "1", false %> あやしい(自信がない)…選ぶ前に印を付ける
+    </label>
+  <% end %>
+</section>

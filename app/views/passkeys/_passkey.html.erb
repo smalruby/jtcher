@@ -1,0 +1,7 @@
+<li id="<%= dom_id(passkey) %>" class="py-2 flex flex-wrap items-center gap-4">
+  <span class="flex-1"><%= passkey.display_name %></span>
+  <span class="jt-muted">作った日 <%= passkey.created_at.strftime("%Y/%m/%d") %> ・ 最後に使った日 <%= passkey.last_used_at&.strftime("%Y/%m/%d") || "まだ使っていない" %></span>
+  <%# Turbo Streams: 消すと、この行だけが消える(passkeys/destroy.turbo_stream.erb) %>
+  <%= button_to "消す", passkey_path(passkey), method: :delete, class: "jt-btn jt-btn--danger", disabled: !verified,
+        form: {data: {turbo_confirm: "パスキー「#{passkey.display_name}」を消します。この端末ではパスキーでログインできなくなります"}} %>
+</li>

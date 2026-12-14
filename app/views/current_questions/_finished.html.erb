@@ -1,0 +1,10 @@
+<section class="jt-card grid gap-3 text-center">
+  <h2>全部解きました</h2>
+  <p class="jt-stat"><%= study_session.correct_count %> / <%= study_session.question_keys.size %></p>
+  <% if study_session.ended? %>
+    <p class="jt-muted">終えています。</p>
+  <% else %>
+    <%# Turbo Drive: 枠の外(今日の画面)へ移るので、_top を指定する %>
+    <%= button_to "終える", study_session_end_path(study_session), class: "jt-btn jt-btn--primary mx-auto", form: {data: {turbo_frame: "_top"}}, data: {answer_keys_next: true} %>
+  <% end %>
+</section>

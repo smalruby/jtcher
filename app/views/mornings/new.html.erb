@@ -1,0 +1,13 @@
+<% content_for :title, "朝の問題" %>
+<section class="jt-card grid gap-4">
+  <h1>朝の問題</h1>
+  <% if @questions.any? %>
+    <p>今日は <b><%= @questions.size %> 問</b>。キーボードの <kbd>1</kbd>〜<kbd>4</kbd> で答え、<kbd>Enter</kbd> で次へ進めます。</p>
+    <ol class="jt-muted text-sm list-decimal pl-6">
+      <% @questions.each do |q| %><li><%= q.label %></li><% end %>
+    </ol>
+    <div><%= button_to "始める", morning_path, class: "jt-btn jt-btn--primary" %></div>
+  <% else %>
+    <p>解く問題がありません。教材パックを取り込んでください。</p>
+  <% end %>
+</section>

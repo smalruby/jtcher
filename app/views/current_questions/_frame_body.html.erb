@@ -1,0 +1,5 @@
+<% if question %>
+  <%= render "current_questions/question", study_session:, question: %>
+<% else %>
+  <%= render "current_questions/finished", study_session: %>
+<% end %>

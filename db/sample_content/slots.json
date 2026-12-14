@@ -1,0 +1,162 @@
+[
+ {
+  "number": 1,
+  "name": "教育史・教育思想",
+  "chapters": [
+   1
+  ],
+  "prior": 0.5
+ },
+ {
+  "number": 2,
+  "name": "教育史・教育思想",
+  "chapters": [
+   1
+  ],
+  "prior": 0.5
+ },
+ {
+  "number": 3,
+  "name": "教育法規",
+  "chapters": [
+   2
+  ],
+  "prior": 0.5
+ },
+ {
+  "number": 4,
+  "name": "教育法規",
+  "chapters": [
+   2
+  ],
+  "prior": 0.5
+ },
+ {
+  "number": 5,
+  "name": "教育法規",
+  "chapters": [
+   3
+  ],
+  "prior": 0.5
+ },
+ {
+  "number": 6,
+  "name": "学習指導要領 総則",
+  "chapters": [
+   4
+  ],
+  "prior": 0.5
+ },
+ {
+  "number": 7,
+  "name": "学習指導要領 総則",
+  "chapters": [
+   4
+  ],
+  "prior": 0.5
+ },
+ {
+  "number": 8,
+  "name": "総合的な探究の時間",
+  "chapters": [
+   5
+  ],
+  "prior": 0.5
+ },
+ {
+  "number": 9,
+  "name": "道徳教育",
+  "chapters": [
+   4
+  ],
+  "prior": 0.5
+ },
+ {
+  "number": 10,
+  "name": "特別活動",
+  "chapters": [
+   5
+  ],
+  "prior": 0.5
+ },
+ {
+  "number": 11,
+  "name": "生徒指導提要",
+  "chapters": [
+   6
+  ],
+  "prior": 0.5
+ },
+ {
+  "number": 12,
+  "name": "特別支援教育",
+  "chapters": [
+   6
+  ],
+  "prior": 0.5
+ },
+ {
+  "number": 13,
+  "name": "教育心理学",
+  "chapters": [
+   7
+  ],
+  "prior": 0.5
+ },
+ {
+  "number": 14,
+  "name": "教育心理学",
+  "chapters": [
+   7
+  ],
+  "prior": 0.5
+ },
+ {
+  "number": 15,
+  "name": "中教審答申",
+  "chapters": [
+   7
+  ],
+  "prior": 0.5
+ },
+ {
+  "number": 16,
+  "name": "情報科 総説",
+  "chapters": [
+   8
+  ],
+  "prior": 0.9
+ },
+ {
+  "number": 17,
+  "name": "情報科 総説",
+  "chapters": [
+   8
+  ],
+  "prior": 0.9
+ },
+ {
+  "number": 18,
+  "name": "情報Ⅰ・Ⅱの内容",
+  "chapters": [
+   9
+  ],
+  "prior": 0.9
+ },
+ {
+  "number": 19,
+  "name": "プログラム",
+  "chapters": [
+   10
+  ],
+  "prior": 0.9
+ },
+ {
+  "number": 20,
+  "name": "データ分析",
+  "chapters": [
+   10
+  ],
+  "prior": 0.9
+ }
+]

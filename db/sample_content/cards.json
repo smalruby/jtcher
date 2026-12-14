@@ -1,0 +1,34 @@
+[
+ {
+  "key": "card-001",
+  "chapter": 9,
+  "slot": 18,
+  "position": 1,
+  "front": "2 進数の 1101 は 10 進数でいくつ？",
+  "back": "13"
+ },
+ {
+  "key": "card-002",
+  "chapter": 9,
+  "slot": 18,
+  "position": 2,
+  "front": "1 バイトは何ビット？",
+  "back": "8 ビット"
+ },
+ {
+  "key": "card-003",
+  "chapter": 9,
+  "slot": 18,
+  "position": 3,
+  "front": "相関係数の範囲は？",
+  "back": "-1 から 1 まで"
+ },
+ {
+  "key": "card-004",
+  "chapter": 9,
+  "slot": 18,
+  "position": 4,
+  "front": "見本カードの表",
+  "back": "見本カードの裏"
+ }
+]

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <title><%= [content_for(:title), "jtcher"].compact.join(" | ") %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="jtcher">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%# Turbo Drive: 同じページへ戻るときは表示を保ったまま描き直す(morph)、スクロール位置も保つ %>
+    <%= turbo_refreshes_with method: :morph, scroll: :preserve %>
+    <%= yield :head %>
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <% if authenticated? && !content_for?(:bare) %>
+      <header class="jt-header">
+        <div class="jt-header-inner">
+          <%= link_to "jtcher", root_path, class: "jt-logo" %>
+          <nav class="jt-nav flex gap-4 flex-1">
+            <%= nav_link "今日", root_path %>
+            <%= nav_link "朝の問題", new_morning_path %>
+            <%= nav_link "ログインのしかた", passkeys_path %>
+          </nav>
+          <%= button_to "ログアウト", session_path, method: :delete, class: "text-sub hover:text-ink" %>
+        </div>
+      </header>
+    <% end %>
+    <main class="<%= content_for?(:bare) ? "" : "jt-main" %>">
+      <%# Turbo Streams: お知らせはこの枠を書き換えて出す(flash_stream) %>
+      <div id="flash"><%= render "layouts/flash" %></div>
+      <%= yield %>
+    </main>
+  </body>
+</html>

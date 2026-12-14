@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* jtcher の部品(jt-)。色・余白はここで決める。画面は部品を組み合わせて作る。 */
+@theme {
+  --color-ink: #1f2937;
+  --color-sub: #6b7280;
+  --color-line: #e5e7eb;
+  --color-paper: #fafaf7;
+  --color-accent: #2563eb;
+  --color-ok: #15803d;
+  --color-ng: #b91c1c;
+  --color-warn: #b45309;
+  --font-sans: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+}
+
+@layer base {
+  body { @apply bg-paper text-ink font-sans leading-relaxed; }
+  h1 { @apply text-xl font-bold; }
+  h2 { @apply text-lg font-bold; }
+}
+
+@layer components {
+  .jt-header { @apply sticky top-0 z-10 bg-white/90 backdrop-blur border-b border-line; }
+  .jt-header-inner { @apply max-w-4xl mx-auto px-4 h-12 flex items-center gap-4 text-sm; }
+  .jt-logo { @apply font-bold text-base text-ink; }
+  .jt-nav a { @apply text-sub hover:text-ink; }
+  .jt-nav a[aria-current="page"] { @apply text-ink font-bold; }
+  .jt-main { @apply max-w-4xl mx-auto px-4 py-6; }
+
+  .jt-card { @apply bg-white border border-line rounded-xl p-5; }
+  .jt-grid { @apply grid gap-4 sm:grid-cols-2; }
+  .jt-stat { @apply text-3xl font-bold tabular-nums; }
+  .jt-muted { @apply text-sub text-sm; }
+
+  .jt-btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2 font-medium hover:bg-gray-50 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed; }
+  .jt-btn--primary { @apply bg-accent text-white border-accent hover:bg-blue-700; }
+  .jt-btn--danger { @apply text-ng border-red-200 hover:bg-red-50; }
+  .jt-input { @apply block w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-accent; }
+
+  .jt-flash { @apply rounded-lg px-4 py-2 mb-4 text-sm; }
+  .jt-flash--notice { @apply bg-green-50 text-ok; }
+  .jt-flash--alert { @apply bg-red-50 text-ng; }
+
+  .jt-progress { @apply h-2 rounded-full bg-gray-100 overflow-hidden; }
+  .jt-progress > span { @apply block h-full bg-accent transition-all; }
+
+  /* 問題 */
+  .jt-stem { @apply whitespace-pre-wrap text-base; }
+  .jt-stem pre { @apply bg-gray-50 border border-line rounded-lg p-3 text-sm overflow-x-auto whitespace-pre; }
+  .jt-choices { @apply grid gap-2 mt-4; }
+  .jt-choice { @apply w-full text-left flex gap-3 items-start rounded-lg border border-line bg-white px-4 py-3 hover:border-accent cursor-pointer; }
+  .jt-choice kbd { @apply shrink-0 inline-flex w-7 h-7 items-center justify-center rounded border border-line text-sm font-bold; }
+  .jt-choice--answer { @apply border-ok bg-green-50; }
+  .jt-choice--wrong { @apply border-ng bg-red-50; }
+  .jt-verdict { @apply text-lg font-bold; }
+  .jt-verdict--ok { @apply text-ok; }
+  .jt-verdict--ng { @apply text-ng; }
+  .jt-explanation { @apply mt-3 whitespace-pre-wrap text-sm bg-gray-50 rounded-lg p-4; }
+
+  /* 風呂の暗記カード(暗い画面・大きな字・下 40% がボタン) */
+  .jt-bath { @apply fixed inset-0 bg-black text-gray-100 flex flex-col select-none; }
+  .jt-bath-face { @apply flex-1 flex flex-col items-center justify-center px-6 text-center text-2xl leading-relaxed; }
+  .jt-bath-buttons { @apply h-[40vh] grid grid-cols-2 gap-2 p-2; }
+  .jt-bath-buttons button { @apply rounded-2xl text-2xl font-bold; }
+
+  .jt-signin { @apply max-w-sm mx-auto mt-16 grid gap-4; }
+  .jt-error { @apply text-ng text-sm; }
+}

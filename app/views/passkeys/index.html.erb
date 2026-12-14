@@ -1,0 +1,36 @@
+<% content_for :title, "ログインのしかた" %>
+<div class="grid gap-6">
+  <% unless @verified %>
+    <section class="jt-card grid gap-2" data-controller="passkey" data-passkey-mode-value="get"
+             data-passkey-options-url-value="<%= verify_options_passkeys_path %>" data-passkey-url-value="<%= verify_passkeys_path %>">
+      <b>パスキーを足す・消す前に、もう一度本人を確かめます(ログインから 10 分を過ぎたため)</b>
+      <%= form_with url: verify_password_passkeys_path, class: "flex flex-wrap gap-2 items-center" do %>
+        <%= password_field_tag :password, nil, class: "jt-input w-56", autocomplete: "current-password", placeholder: "パスワード", "aria-label": "パスワード" %>
+        <%= submit_tag "確かめる", class: "jt-btn" %>
+        <% if @passkeys.any? %>
+          <span>または</span>
+          <button type="button" class="jt-btn" data-passkey-target="button" data-action="passkey#start">パスキーで確かめる</button>
+        <% end %>
+      <% end %>
+      <p class="jt-error" data-passkey-target="error" role="alert" hidden></p>
+    </section>
+  <% end %>
+
+  <section class="jt-card grid gap-3">
+    <h1>パスキー <small class="jt-muted font-normal">この端末の指紋・顔・PIN でログインする。パソコンとスマホの両方に作れる</small></h1>
+    <ul id="passkeys" class="divide-y divide-line">
+      <% @passkeys.each do |pk| %>
+        <%= render "passkeys/passkey", passkey: pk, verified: @verified %>
+      <% end %>
+    </ul>
+    <% if @passkeys.empty? %><p class="jt-muted">まだパスキーはありません。</p><% end %>
+
+    <div class="flex flex-wrap gap-2 items-center" data-controller="passkey" data-passkey-mode-value="create"
+         data-passkey-options-url-value="<%= registration_options_passkeys_path %>" data-passkey-url-value="<%= passkeys_path %>">
+      <%= text_field_tag :passkey_new_name, nil, class: "jt-input w-56", maxlength: 60, placeholder: "名前(例: この Mac)", "aria-label": "新しいパスキーの名前", data: {passkey_target: "name"} %>
+      <button type="button" class="jt-btn jt-btn--primary" data-passkey-target="button" data-action="passkey#start" <%= "disabled" unless @verified %>>この端末のパスキーを足す</button>
+      <p class="jt-muted" data-passkey-target="unsupported" hidden>このブラウザはパスキーに対応していません。</p>
+      <p class="jt-error w-full" data-passkey-target="error" role="alert" hidden></p>
+    </div>
+  </section>
+</div>

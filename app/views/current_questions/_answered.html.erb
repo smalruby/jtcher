@@ -1,0 +1,21 @@
+<section class="jt-card">
+  <p class="jt-muted"><%= question.label %></p>
+  <div class="jt-stem mt-2"><%= stem_html(question.stem) %></div>
+  <ul class="jt-choices">
+    <% Question::CHOICE_KEYS.each do |k| %>
+      <li class="jt-choice <%= "jt-choice--answer" if k == question.answer %> <%= "jt-choice--wrong" if k == attempt.chosen && !attempt.correct? %>">
+        <kbd><%= k %></kbd><span><%= question.choices[k] %></span>
+      </li>
+    <% end %>
+  </ul>
+  <p class="jt-verdict mt-4 <%= attempt.correct? ? "jt-verdict--ok" : "jt-verdict--ng" %>">
+    <%= attempt.correct? ? "正解" : "不正解(正解は #{question.answer})" %><%= "・あやしい印つき" if attempt.unsure? %>
+  </p>
+  <% if question.explanation.present? %>
+    <div class="jt-explanation"><%= question.explanation %></div>
+  <% end %>
+  <div class="mt-4 flex justify-end">
+    <%# Turbo Frames: このリンクは枠「question」の中だけを次の問題に入れ替える %>
+    <%= link_to "次へ(Enter)", study_session_current_question_path(study_session), class: "jt-btn jt-btn--primary", data: {answer_keys_next: true} %>
+  </div>
+</section>
