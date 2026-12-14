@@ -1,0 +1,30 @@
+<% content_for :title, "模試・診断" %>
+<h1 class="mb-4">模試・診断</h1>
+<div class="grid gap-4 lg:grid-cols-3 items-start">
+  <% Exam::KINDS.each do |kind, c| %>
+    <section class="jt-card jt-card--exam grid gap-3">
+      <div>
+        <p><span class="jt-badge jt-badge--accent"><%= c[:minutes] %> 分</span></p>
+        <h2 class="mt-2"><%= c[:label] %></h2>
+        <p class="jt-muted"><%= c[:note] %>。提出するまでは答えを選び直せます。まだ解いていない問題を先に出します</p>
+      </div>
+      <%= button_to "#{c[:label]}を始める", exam_path, params: {kind:}, class: "jt-btn jt-btn--accent jt-btn--full",
+            form: {data: {turbo_confirm: "#{c[:label]}を始めます。#{c[:minutes]} 分を計ります"}} %>
+    </section>
+  <% end %>
+  <section class="jt-card grid gap-2">
+    <h2>これまで</h2>
+    <% if @running %>
+      <%= link_to "続ける: #{l(@running.started_at, format: :short)} #{@running.kind_label}", study_session_path(@running), class: "jt-btn jt-btn--full" %>
+    <% end %>
+    <ul class="divide-y divide-line">
+      <% @past.each do |s| %>
+        <li class="py-2 flex justify-between gap-3">
+          <%= link_to "#{l(s.started_at, format: :short)} #{s.kind_label}", study_session_path(s), class: "font-semibold hover:text-brand-cyan-strong" %>
+          <span class="jt-muted tabular-nums"><%= s.ended? ? "#{s.correct_count} / #{s.question_keys.size}" : "途中" %></span>
+        </li>
+      <% end %>
+      <% if @past.empty? %><li class="jt-muted py-2">まだありません</li><% end %>
+    </ul>
+  </section>
+</div>

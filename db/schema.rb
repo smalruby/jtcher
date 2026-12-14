@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_100000) do
   create_table "attempts", force: :cascade do |t|
     t.integer "study_session_id", null: false
     t.integer "question_id", null: false
@@ -80,6 +80,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_090000) do
     t.datetime "imported_at", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "exam_answers", force: :cascade do |t|
+    t.integer "study_session_id", null: false
+    t.integer "question_id", null: false
+    t.string "chosen", null: false
+    t.datetime "answered_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["question_id"], name: "index_exam_answers_on_question_id"
+    t.index ["study_session_id"], name: "index_exam_answers_on_study_session_id"
   end
 
   create_table "notes", force: :cascade do |t|
@@ -192,6 +203,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_090000) do
   add_foreign_key "card_review_cancellations", "card_reviews"
   add_foreign_key "card_reviews", "cards"
   add_foreign_key "card_reviews", "study_sessions"
+  add_foreign_key "exam_answers", "questions"
+  add_foreign_key "exam_answers", "study_sessions"
   add_foreign_key "passkeys", "users"
   add_foreign_key "sessions", "users"
   add_foreign_key "study_session_ends", "study_sessions"

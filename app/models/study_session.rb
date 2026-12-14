@@ -6,6 +6,7 @@ class StudySession < ApplicationRecord
   belongs_to :user
   has_many :attempts, dependent: :destroy
   has_many :card_reviews, dependent: :destroy
+  has_many :exam_answers, dependent: :destroy
   has_one :end_record, class_name: "StudySession::End", dependent: :destroy
 
   validates :kind, inclusion: {in: KINDS.keys}
@@ -29,6 +30,15 @@ class StudySession < ApplicationRecord
   def answered_keys = attempts.includes(:question).map { it.question.key }
   def correct_count = attempts.count(&:correct?)
   def review? = kind == "review"
+  def exam? = Exam.kind?(kind)
+
+  # --- 模試・診断 ---
+  # 問題ごとの最後に選んだ答え(question_id => 記号)
+  def exam_choices
+    @exam_choices ||= exam_answers.order(:answered_at, :id).group_by(&:question_id).transform_values { it.last.chosen }
+  end
+
+  def deadline = started_at + time_limit_minutes.to_i.minutes
 
   def next_question
     answered = answered_keys

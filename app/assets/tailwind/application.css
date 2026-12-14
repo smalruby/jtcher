@@ -130,6 +130,13 @@
   .jt-choice--answer kbd { @apply border-ok bg-ok text-white; }
   .jt-choice--wrong { @apply border-ng bg-red-50/60 text-ng; }
   .jt-choice--wrong kbd { @apply border-ng bg-ng text-white; }
+
+  /* 模試・診断の番号と、選んだ答え */
+  .jt-exam-num { @apply flex items-center justify-center min-h-10 rounded-lg border border-line bg-white text-small font-bold tabular-nums text-sub hover:border-brand-orange; }
+  .jt-exam-num--done { @apply bg-brand-orange/15 border-brand-orange/40 text-brand-orange-strong; }
+  .jt-exam-num--current { @apply ring-2 ring-brand-orange; }
+  .jt-choice--chosen { @apply border-brand-orange bg-orange-50 text-brand-orange-strong font-bold; }
+  .jt-choice--chosen kbd { @apply bg-brand-orange text-white; }
   .jt-verdict-banner { @apply flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-body border; }
   .jt-verdict-banner--ok { @apply bg-emerald-50 text-ok border-emerald-200; }
   .jt-verdict-banner--ng { @apply bg-red-50 text-ng border-red-200; }

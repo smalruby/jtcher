@@ -1,0 +1,20 @@
+<% content_for :title, @study_session.kind_label %>
+<% content_for :fit, true %>
+<%# 模試・診断: オレンジの枠。左に番号、真ん中に問題。1〜4 で選び、Enter で次の問題(Stimulus の answer-keys)。時間は exam-timer %>
+<div class="flex flex-col gap-4 jt-fill" data-controller="answer-keys" data-action="keydown@window->answer-keys#press">
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <h1><span class="text-brand-orange-strong"><%= @study_session.kind_label %></span> <small class="jt-muted font-normal"><%= l(@study_session.started_at, format: :short) %></small></h1>
+    <p class="tabular-nums font-bold text-brand-orange-strong" data-controller="exam-timer"
+       data-exam-timer-deadline-value="<%= @study_session.deadline.iso8601 %>" data-exam-timer-form-value="exam_submit">残り --:--</p>
+    <%= render "exams/count", study_session: @study_session %>
+    <%= button_to "提出する", study_session_submission_path(@study_session), id: "exam_submit_button", class: "jt-btn jt-btn--accent lg:ml-auto",
+          form: {id: "exam_submit", data: {turbo_confirm: "提出します。提出したあとは答えを変えられません"}} %>
+  </div>
+  <div class="grid gap-4 jt-fill lg:grid-cols-[var(--spacing-rail)_minmax(0,1fr)]">
+    <section class="jt-card jt-scroll">
+      <%= render "exams/nav", study_session: @study_session, current: @question %>
+      <p class="text-caption text-sub mt-3">塗った番号は答えた問題。提出するまで選び直せます</p>
+    </section>
+    <%= render "exams/question_frame", study_session: @study_session, question: @question, initial: true %>
+  </div>
+</div>

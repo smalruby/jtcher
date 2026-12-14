@@ -1,0 +1,27 @@
+<% index = study_session.question_keys.index(question.key); qs = study_session.questions
+   prev_q = index.positive? ? qs[index - 1] : nil; next_q = qs[index + 1]; chosen = study_session.exam_choices[question.id] %>
+<section class="jt-card jt-card--exam jt-scroll lg:h-full flex flex-col gap-1">
+  <div class="jt-question-header">
+    <span class="jt-badge jt-badge--accent">第 <%= index + 1 %> 問</span>
+    <span class="jt-muted">本番の問<%= question.slot_numbers.first %>の枠</span>
+  </div>
+  <div class="jt-stem"><%= stem_html(question.stem) %></div>
+  <%# 選ぶと Turbo Stream(exam_answers/create)で、この枠と番号を書き換える。選び直せる %>
+  <%= form_with url: study_session_exam_answers_path(study_session), class: "jt-choices" do %>
+    <%= hidden_field_tag :question_id, question.id %>
+    <% Question::CHOICE_KEYS.each_with_index do |k, i| %>
+      <button type="submit" name="chosen" value="<%= k %>" data-answer-key="<%= i + 1 %>" aria-pressed="<%= chosen == k %>"
+              class="jt-choice <%= "jt-choice--chosen" if chosen == k %>">
+        <kbd><%= k %></kbd><span><%= question.choices[k] %></span>
+      </button>
+    <% end %>
+  <% end %>
+  <div class="mt-auto pt-2 flex justify-between gap-2">
+    <% if prev_q %><%= link_to "← 前の問題", study_session_question_path(study_session, prev_q.key), class: "jt-btn" %><% else %><span></span><% end %>
+    <% if next_q %>
+      <%= link_to "次の問題(Enter) →", study_session_question_path(study_session, next_q.key), class: "jt-btn #{chosen ? "jt-btn--accent" : ""}", data: {answer_keys_next: true} %>
+    <% end %>
+  </div>
+</section>
+<%# 番号の「いまの問題」の印も、枠を入れ替えるたびに直す(はじめに描くときは要らない) %>
+<%= turbo_stream.replace "exam_nav", partial: "exams/nav", locals: {study_session:, current: question} unless local_assigns[:initial] %>

@@ -1,0 +1,5 @@
+<%# Turbo Streams: 1 回選ぶと 3 か所を書き換える(問題の枠・答えた数と、枠の中の stream で番号) %>
+<%= turbo_stream.update "question" do %>
+  <%= render "exams/question", study_session: @study_session, question: @question %>
+<% end %>
+<%= turbo_stream.replace "exam_count", partial: "exams/count", locals: {study_session: @study_session} %>

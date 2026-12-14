@@ -1,0 +1,3 @@
+<%= turbo_frame_tag "question", class: "block jt-fill" do %>
+  <%= render "exams/question", study_session:, question:, initial: local_assigns[:initial] %>
+<% end %>

@@ -1,0 +1,11 @@
+<%# 問題の番号。答えた問題は塗る。押すと Turbo Frame「question」にその問題を出す %>
+<ol id="exam_nav" class="grid grid-cols-5 gap-1.5 content-start" aria-label="問題の番号">
+  <% study_session.questions.each_with_index do |q, i| %>
+    <% done = study_session.exam_choices.key?(q.id) %>
+    <li>
+      <%= link_to i + 1, study_session_question_path(study_session, q.key), data: {turbo_frame: "question"},
+            class: "jt-exam-num #{"jt-exam-num--done" if done} #{"jt-exam-num--current" if local_assigns[:current] == q}",
+            "aria-current": (local_assigns[:current] == q ? "true" : nil), title: "#{i + 1}. #{q.label}#{"(答えた)" if done}" %>
+    </li>
+  <% end %>
+</ol>

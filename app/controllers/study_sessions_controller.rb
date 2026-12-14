@@ -5,6 +5,9 @@ class StudySessionsController < ApplicationController
     if @study_session.kind == "bath"
       @card = @study_session.next_card
       render :bath
+    elsif @study_session.exam?
+      @question = @study_session.questions.find { !@study_session.exam_choices.key?(it.id) } || @study_session.questions.first
+      render(@study_session.ended? ? :exam_result : :exam)
     else
       @question = @study_session.next_question
     end
