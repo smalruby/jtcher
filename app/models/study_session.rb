@@ -62,9 +62,14 @@ class StudySession < ApplicationRecord
     cards.find { !latest.key?(it.id) } || cards.find { latest[it.id]&.result == "forgot" }
   end
 
-  def remaining_cards
-    latest = card_reviews.effective.order(:reviewed_at, :id).group_by(&:card_id).transform_values(&:last)
-    cards.count { latest[it.id].nil? || latest[it.id].result == "forgot" }
+  def remaining_cards = cards.count { latest_card_reviews[it.id].nil? || latest_card_reviews[it.id].result == "forgot" }
+  # 1 周目で、まだ一度もめくっていないカード
+  def unseen_cards = cards.count { latest_card_reviews[it.id].nil? }
+  # この回で、最後に「覚えた」を押したカード
+  def remembered_cards = cards.count { latest_card_reviews[it.id]&.result == "remembered" }
+
+  def latest_card_reviews
+    @latest_card_reviews ||= card_reviews.effective.order(:reviewed_at, :id).group_by(&:card_id).transform_values(&:last)
   end
 
   def last_review = card_reviews.effective.order(:reviewed_at, :id).last

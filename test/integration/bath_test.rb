@@ -14,7 +14,8 @@ class BathTest < ActionDispatch::IntegrationTest
     assert_equal Card.count, s.card_keys.size
     follow_redirect!
     assert_select ".jt-bath turbo-frame#card label", text: /#{Regexp.escape(s.cards.first.front)}/
-    assert_select "#bath_status", text: /残り\s*#{Card.count}\s*枚/
+    assert_select "#bath_status", text: /1周目 あと\s*#{Card.count}\s*枚\s*・\s*覚えた\s*0\s*\/\s*#{Card.count}/
+    assert_select "[data-controller=reveal-timer] [data-reveal-timer-target=toggle]"
 
     first, second = s.cards.first(2)
     post study_session_card_reviews_path(s), params: {card_id: first.id, result: "forgot"}, as: :turbo_stream
@@ -22,6 +23,8 @@ class BathTest < ActionDispatch::IntegrationTest
     assert_match %(<turbo-stream action="replace" target="bath_status">), response.body
     assert_match %(<turbo-stream action="replace" target="bath_undo">), response.body
     assert_match second.front, response.body
+    # 「まだ」でも 1 周目の「あと」は減る
+    assert_match(/1周目 あと\s*<b[^>]*>#{Card.count - 1}<\/b>/, response.body)
 
     post study_session_card_reviews_path(s), params: {card_id: second.id, result: "remembered"}, as: :turbo_stream
     last = s.card_reviews.order(:id).last
@@ -31,6 +34,7 @@ class BathTest < ActionDispatch::IntegrationTest
 
     s.cards.drop(1).each { post study_session_card_reviews_path(s), params: {card_id: it.id, result: "remembered"}, as: :turbo_stream }
     assert_match first.front, response.body # 「まだ」だったカードがもう一度
+    assert_match(/もう一度\s*<b[^>]*>1<\/b>/, response.body)
     post study_session_card_reviews_path(s), params: {card_id: first.id, result: "remembered"}, as: :turbo_stream
     assert_match "今日の分は終わりです", response.body
 

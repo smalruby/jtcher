@@ -1,17 +1,20 @@
 <% if card %>
-  <%# 答えを見るのは JavaScript を使わない: チェックボックス(peer)と label。叩くと裏が出る %>
-  <input type="checkbox" id="reveal-<%= card.id %>" class="peer sr-only">
-  <label for="reveal-<%= card.id %>" class="jt-bath-face cursor-pointer">
+  <%# 答えを出すのはチェックボックス(peer)と label。叩くと裏が出る。
+      時間(5 秒は叩けない、そのあと 10 秒で自動)は Stimulus の reveal-timer。カードが入れ替わるたびに数え直す %>
+  <div class="contents" data-controller="reveal-timer">
+  <input type="checkbox" id="reveal-<%= card.id %>" class="peer sr-only" data-reveal-timer-target="toggle">
+  <label for="reveal-<%= card.id %>" class="jt-bath-face cursor-pointer peer-disabled:cursor-default">
     <span class="text-sm text-slate-500 mb-4">第<%= card.chapter_number %>章</span>
     <span><%= card.front %></span>
   </label>
   <div class="hidden peer-checked:block px-6 pb-4 text-center text-xl text-cyan-200 leading-relaxed"><%= card.back %></div>
-  <p class="peer-checked:hidden text-center text-slate-500 pb-4">叩くと答え</p>
+  <p class="peer-checked:hidden text-center text-slate-500 pb-4 tabular-nums" data-reveal-timer-target="hint" aria-live="polite">叩くと答え</p>
   <div class="jt-bath-buttons">
     <%= button_to "まだ", study_session_card_reviews_path(study_session), params: {card_id: card.id, result: "forgot"},
           class: "jt-bath-btn-ng", form_class: "contents" %>
     <%= button_to "覚えた", study_session_card_reviews_path(study_session), params: {card_id: card.id, result: "remembered"},
           class: "jt-bath-btn-ok", form_class: "contents" %>
+  </div>
   </div>
 <% else %>
   <div class="jt-bath-face">

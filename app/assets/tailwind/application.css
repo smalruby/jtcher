@@ -134,7 +134,7 @@
   /* 風呂の暗記カード: 夜の風呂なので、ここだけ暗い画面(デザインシステムの例外)。下 40% がボタン */
   .jt-bath { @apply fixed inset-0 z-50 bg-slate-950 text-slate-100 flex flex-col select-none; touch-action: manipulation; }
   .jt-bath-header { @apply px-3 py-2 flex items-center justify-between gap-2 border-b border-slate-900 text-base text-slate-400; }
-  .jt-bath-header button { @apply min-h-12 px-4 rounded-xl border border-slate-700; }
+  .jt-bath-header button { @apply min-h-12 px-3 rounded-xl border border-slate-700 whitespace-nowrap; }
   .jt-bath-face { @apply flex-1 flex flex-col items-center justify-center px-6 text-center text-2xl font-bold leading-relaxed; }
   .jt-bath-buttons { @apply h-[40vh] grid grid-cols-2 gap-3 p-3 bg-slate-900/60 border-t border-slate-800; }
   .jt-bath-buttons button { @apply w-full h-full rounded-2xl text-2xl font-bold active:scale-95 motion-reduce:active:scale-100; }
