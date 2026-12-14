@@ -42,6 +42,7 @@
         <p class="jt-muted">出番 <%= @schedule.due_count %> 枚 ＋ 新しいカード <%= [@schedule.new_today_left, @schedule.states.count(&:new?)].min %> 枚</p>
       </div>
       <%= button_to "暗記カードを始める", bath_path, class: "jt-btn jt-btn--full" %>
+      <% if @cards_today.any? %><%= render "bath_reviews/form", today: @cards_today %><% end %>
     </section>
     <%= render "today/week", week: @week %>
     <% if Date.current.sunday? %>

@@ -2,6 +2,7 @@
 class BathsController < ApplicationController
   def new
     @schedule = Cards::Schedule.new(Current.user)
+    @cards_today = Cards::Today.new(Current.user)
   end
 
   def create

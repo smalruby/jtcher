@@ -44,7 +44,7 @@ module Cards
     private
 
     def reviews
-      CardReview.effective.joins(:study_session).where(study_sessions: {user_id: @user.id}).to_a
+      CardReview.effective.joins(:study_session).merge(@user.study_sessions.card_counted).to_a
     end
 
     def started_today

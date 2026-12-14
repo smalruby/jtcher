@@ -1,9 +1,9 @@
-<%# 1 周目はめくるたびに減る「あと」と、「覚えた」を押した枚数。1 周目が終わったら「まだ」のカードをもう一度。2 行で出す %>
+<%# いまの周の「あと」と、「覚えた」を押した枚数。2 周目からは「まだ」のカードだけを回す。2 行で出す %>
 <p id="bath_status" class="flex-1 tabular-nums text-sm leading-tight text-center whitespace-nowrap">
-  <% if (unseen = study_session.unseen_cards).positive? %>
-    1周目 あと <b class="text-slate-100"><%= unseen %></b> 枚
+  <% if (round = study_session.round) %>
+    <%= round %>周目 あと <b class="text-slate-100"><%= study_session.current_round_cards.size %></b> 枚
   <% else %>
-    もう一度 <b class="text-slate-100"><%= study_session.remaining_cards %></b> 枚
+    全部覚えた
   <% end %>
   <br><span class="sr-only">・</span>覚えた <b class="text-emerald-300"><%= study_session.remembered_cards %></b> / <%= study_session.card_keys.size %>
 </p>

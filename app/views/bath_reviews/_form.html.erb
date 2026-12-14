@@ -1,0 +1,9 @@
+<%# 今日の暗記カードを見返す。「覚えたカードはとばす」は既定で入れておく(外すと、覚えたカードを後回しにして全部) %>
+<%= form_with url: bath_review_path, class: "grid gap-2", data: {turbo_frame: "_top"} do %>
+  <label class="inline-flex min-h-12 items-center gap-2 <%= local_assigns[:dark] ? "text-slate-300" : "jt-muted" %>">
+    <%= hidden_field_tag :skip_remembered, "0", id: nil %>
+    <%= check_box_tag :skip_remembered, "1", true, class: "size-5 accent-brand-cyan" %>
+    覚えたカードはとばす(まだ <%= today.forgot.size %> 枚 ・ 覚えた <%= today.remembered.size %> 枚)
+  </label>
+  <%= submit_tag "今日のカードを見返す", class: local_assigns[:dark] ? "jt-bath-btn-ok w-full min-h-16 rounded-2xl text-xl font-bold" : "jt-btn jt-btn--full" %>
+<% end %>

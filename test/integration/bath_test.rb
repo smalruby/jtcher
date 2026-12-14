@@ -34,7 +34,7 @@ class BathTest < ActionDispatch::IntegrationTest
 
     s.cards.drop(1).each { post study_session_card_reviews_path(s), params: {card_id: it.id, result: "remembered"}, as: :turbo_stream }
     assert_match first.front, response.body # 「まだ」だったカードがもう一度
-    assert_match(/もう一度\s*<b[^>]*>1<\/b>/, response.body)
+    assert_match(/2周目 あと\s*<b[^>]*>1<\/b>/, response.body)
     post study_session_card_reviews_path(s), params: {card_id: first.id, result: "remembered"}, as: :turbo_stream
     assert_match "今日の分は終わりです", response.body
 
@@ -48,5 +48,42 @@ class BathTest < ActionDispatch::IntegrationTest
     post study_session_card_review_cancellation_path(other, r), as: :turbo_stream
     assert_response :not_found
     assert_nil r.reload.cancellation
+  end
+
+  test "2 周目からは「まだ」のカードだけを順に回す(同じカードが続かない)" do
+    post bath_path
+    s = StudySession.last
+    a, b, *rest = s.cards
+    post study_session_card_reviews_path(s), params: {card_id: a.id, result: "forgot"}, as: :turbo_stream
+    post study_session_card_reviews_path(s), params: {card_id: b.id, result: "forgot"}, as: :turbo_stream
+    rest.each { post study_session_card_reviews_path(s), params: {card_id: it.id, result: "remembered"}, as: :turbo_stream }
+    assert_equal [2, a], [s.reload.round, s.next_card]
+    post study_session_card_reviews_path(s), params: {card_id: a.id, result: "forgot"}, as: :turbo_stream
+    assert_equal [2, b], [StudySession.find(s.id).round, StudySession.find(s.id).next_card]
+    post study_session_card_reviews_path(s), params: {card_id: b.id, result: "remembered"}, as: :turbo_stream
+    s = StudySession.find(s.id)
+    assert_equal [3, a], [s.round, s.next_card]
+  end
+
+  test "今日のカードを見返す: 既定は「覚えた」をとばす。出番には数えない" do
+    post bath_path
+    s = StudySession.last
+    a, *rest = s.cards
+    post study_session_card_reviews_path(s), params: {card_id: a.id, result: "forgot"}, as: :turbo_stream
+    rest.each { post study_session_card_reviews_path(s), params: {card_id: it.id, result: "remembered"}, as: :turbo_stream }
+    before = Cards::Schedule.new(User.last).states.map(&:box)
+
+    get root_path
+    assert_select "input[type=checkbox][name=skip_remembered][checked]"
+    post bath_review_path, params: {skip_remembered: "1"}
+    review = StudySession.last
+    assert_equal "bath_review", review.kind
+    assert_equal [a.key], review.card_keys
+
+    post bath_review_path, params: {skip_remembered: "0"}
+    assert_equal [a.key] + rest.map(&:key), StudySession.last.card_keys.first(1) + StudySession.last.card_keys.drop(1).sort_by { s.card_keys.index(it) }
+
+    post study_session_card_reviews_path(review), params: {card_id: a.id, result: "remembered"}, as: :turbo_stream
+    assert_equal before, Cards::Schedule.new(User.last).states.map(&:box)
   end
 end

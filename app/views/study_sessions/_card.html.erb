@@ -18,8 +18,12 @@
   </div>
 <% else %>
   <div class="jt-bath-face">
-    <p>今日の分は終わりです</p>
+    <p><%= study_session.kind == "bath_review" ? "全部覚えました" : "今日の分は終わりです" %></p>
     <p class="text-base text-slate-400 mt-4">おつかれさまでした</p>
+    <% today = Cards::Today.new(study_session.user) %>
+    <% if today.forgot.any? %>
+      <div class="mt-6 w-full max-w-sm text-base font-normal"><%= render "bath_reviews/form", today:, dark: true %></div>
+    <% end %>
   </div>
   <div class="jt-bath-buttons !grid-cols-1">
     <%= button_to "終える", study_session_end_path(study_session), class: "jt-bath-btn-ok",

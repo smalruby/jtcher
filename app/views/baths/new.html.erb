@@ -6,6 +6,7 @@
       <p class="jt-muted">出番 <%= @schedule.due_count %> 枚 ＋ 新しいカード <%= [@schedule.new_today_left, @schedule.states.count(&:new?)].min %> 枚(1 日 <%= Cards::Schedule::NEW_PER_DAY %> 枚まで)。始めると暗い画面になります。</p>
     </div>
     <%= button_to "暗記カードを始める", bath_path, class: "jt-btn jt-btn--primary jt-btn--full" %>
+    <% if @cards_today.any? %><%= render "bath_reviews/form", today: @cards_today %><% end %>
   </section>
   <section class="jt-card">
     <h2>箱ごとの枚数</h2>

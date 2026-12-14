@@ -2,7 +2,7 @@
 class StudySessionsController < ApplicationController
   def show
     @study_session = Current.user.study_sessions.find(params[:id])
-    if @study_session.kind == "bath"
+    if @study_session.cards?
       @card = @study_session.next_card
       render :bath
     elsif @study_session.essay?

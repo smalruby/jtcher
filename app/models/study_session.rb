@@ -1,7 +1,7 @@
 # 1 回の勉強のまとまり(朝の問題・風呂のカード・週テスト・模試・診断)。出す問題は始めるときに決めて残す。
 # 終わりは StudySession::End を足して表す(記録は書き換えない。docs/adr/0002)。
 class StudySession < ApplicationRecord
-  KINDS = {"morning" => "朝の問題", "review" => "今日の復習", "bath" => "風呂の暗記カード", "weekly_test" => "週テスト", "essay" => "論述の練習", "mock" => "模試", "diagnostic" => "診断"}.freeze
+  KINDS = {"morning" => "朝の問題", "review" => "今日の復習", "bath" => "風呂の暗記カード", "bath_review" => "暗記カードの見返し", "weekly_test" => "週テスト", "essay" => "論述の練習", "mock" => "模試", "diagnostic" => "診断"}.freeze
 
   belongs_to :user
   has_many :attempts, dependent: :destroy
@@ -19,6 +19,8 @@ class StudySession < ApplicationRecord
   scope :on, ->(date) { where(started_at: date.all_day) }
   # 間隔反復と成績に数える勉強(その日のうちの復習は数えない。docs/adr/0009)
   scope :counted, -> { where.not(kind: "review") }
+  # 暗記カードの出番(Cards::Schedule)に数える勉強。見返しは数えない
+  scope :card_counted, -> { where(kind: "bath") }
 
   def kind_label = KINDS.fetch(kind)
   def ended? = end_record.present?
@@ -75,13 +77,27 @@ class StudySession < ApplicationRecord
     card_keys.filter_map { by_key[it] }
   end
 
-  # 次のカード: まだ押していないカードを順に。全部押したら、この回で最後に「まだ」だったカードをもう一度
-  def next_card
-    latest = card_reviews.effective.order(:reviewed_at, :id).group_by(&:card_id).transform_values(&:last)
-    cards.find { !latest.key?(it.id) } || cards.find { latest[it.id]&.result == "forgot" }
+  def cards? = kind.in?(%w[bath bath_review])
+
+  # 周: 1 周目は全部のカードを順に。2 周目からは「まだ」のカードだけ(「覚えた」はとばす)。
+  # 次のカード: いまの周で、まだ見ていないカードを順に。周のカードを見終えたら、次の周へ
+  def next_card = current_round_cards.first
+
+  def round
+    return 1 if unseen_cards.positive?
+    return nil if forgot_cards.empty?
+    forgot_cards.map { review_counts[it.id] }.min + 1
   end
 
-  def remaining_cards = cards.count { latest_card_reviews[it.id].nil? || latest_card_reviews[it.id].result == "forgot" }
+  # いまの周で残っているカード(順番どおり)
+  def current_round_cards
+    return cards.reject { latest_card_reviews.key?(it.id) } if unseen_cards.positive?
+    min = forgot_cards.map { review_counts[it.id] }.min
+    forgot_cards.select { review_counts[it.id] == min }
+  end
+
+  def forgot_cards = cards.select { latest_card_reviews[it.id]&.result == "forgot" }
+  def remaining_cards = forgot_cards.size + unseen_cards
   # 1 周目で、まだ一度もめくっていないカード
   def unseen_cards = cards.count { latest_card_reviews[it.id].nil? }
   # この回で、最後に「覚えた」を押したカード
@@ -89,6 +105,10 @@ class StudySession < ApplicationRecord
 
   def latest_card_reviews
     @latest_card_reviews ||= card_reviews.effective.order(:reviewed_at, :id).group_by(&:card_id).transform_values(&:last)
+  end
+
+  def review_counts
+    @review_counts ||= card_reviews.effective.group(:card_id).count.tap { it.default = 0 }
   end
 
   def last_review = card_reviews.effective.order(:reviewed_at, :id).last

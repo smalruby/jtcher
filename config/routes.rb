@@ -36,6 +36,8 @@ Rails.application.routes.draw do
   resource :course, only: :update
   # 風呂の暗記カード: 始める(create)と、1 枚ずつ押す(study_sessions/:id の card_reviews)
   resource :bath, only: %i[new create]
+  # 今日の暗記カードを見返す(「まだ」のカードを何周も)
+  resource :bath_review, only: :create
   resources :study_sessions, only: :show do
     resources :card_reviews, only: :create do  # 覚えた・まだ(Turbo Stream で返す)
       resource :cancellation, only: :create, module: :card_reviews  # 押し間違いを取り消す
