@@ -11,7 +11,8 @@ class TodayController < ApplicationController
     @morning_correct = latest.count(&:correct?)
     @to_review = latest.count(&:needs_review?)
     @cards_today = Cards::Today.new(Current.user)
-    @week = WeekPlan.new(Current.user)
+    @points = Points.new(Current.user)
+    @week = WeekPlan.new(Current.user, points: @points)
     @recent = Current.user.study_sessions.recent.includes(:attempts, :end_record).limit(8)
   end
 end

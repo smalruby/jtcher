@@ -1,9 +1,11 @@
 # 答える。Turbo Streams で、問題の枠(question)・進み具合(session_progress)・○×の並び(session_tally)の 3 か所を書き換える。
 class AttemptsController < ApplicationController
+  include LevelUp
+
   def create
     @study_session = Current.user.study_sessions.find(params[:study_session_id])
     question = @study_session.questions.find { it.id == params[:question_id].to_i } or raise ActiveRecord::RecordNotFound
-    @attempt = Attempt.answer!(study_session: @study_session, question:, chosen: params[:chosen], unsure: params[:unsure], seconds: seconds)
+    @attempt = with_level_up { Attempt.answer!(study_session: @study_session, question:, chosen: params[:chosen], unsure: params[:unsure], seconds: seconds) }
 
     respond_to do |format|
       format.turbo_stream

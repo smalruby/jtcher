@@ -26,7 +26,8 @@
     <% if authenticated? && !content_for?(:bare) %>
       <%# PC(lg 以上)は左の縦のナビ、スマホは下のタブ(docs/design-system.md「画面の大きさ」) %>
       <nav class="jt-rail" aria-label="メニュー">
-        <%= link_to "jtcher", root_path, class: "jt-logo mb-4 px-3" %>
+        <%= link_to "jtcher", root_path, class: "jt-logo mb-3 px-3" %>
+        <%= render "levels/badge", level: Points.new(Current.user).level, class: "px-3 mb-2" %>
         <% nav_items.each do |label, path, _short, icon| %>
           <%= link_to path, class: "jt-rail-link", "aria-current": (nav_current?(path) ? "page" : nil) do %><%= nav_icon(icon) %><%= label %><% end %>
         <% end %>
@@ -39,6 +40,8 @@
         <% end %>
       </nav>
     <% end %>
+    <%# Turbo Streams: レベルが上がった知らせはこの枠に出す(暗記カードの暗い画面の上にも出る) %>
+    <div id="toast" class="fixed top-3 inset-x-0 z-[60] flex justify-center pointer-events-none"></div>
     <main class="<%= content_for?(:bare) ? "" : (content_for?(:fit) ? "jt-main jt-main--fit" : "jt-main") %>">
       <%# Turbo Streams: お知らせはこの枠を書き換えて出す %>
       <div id="flash"><%= render "layouts/flash" %></div>

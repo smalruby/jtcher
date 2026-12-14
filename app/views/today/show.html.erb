@@ -5,6 +5,7 @@
 
 <div class="jt-page-head">
   <h1>今日 <span class="jt-muted font-normal"><%= l(Date.current, format: :long) %></span></h1>
+  <%= render "levels/badge", level: @points.level, id: "level_badge_today", class: "lg:hidden w-40" %>
   <%= link_to "設定", passkeys_path, class: "lg:hidden jt-muted underline underline-offset-4 min-h-12 inline-flex items-center" %>
 </div>
 

@@ -8,3 +8,4 @@
 <% else %>
   <%= turbo_stream.append "session_tally", partial: "study_sessions/mark", locals: {attempt: @attempt} %>
 <% end %>
+<%= render "levels/toast", level: @level_up if @level_up %>

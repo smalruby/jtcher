@@ -1,0 +1,5 @@
+<%# レベルが上がった知らせ。数秒で消える(CSS のアニメーション) %>
+<%= turbo_stream.update "toast" do %>
+  <p class="jt-toast" role="status">LV<%= level %> に上がりました<%= "!合格圏内です" if level == Level::PASS_ZONE %></p>
+<% end %>
+<%= turbo_stream.replace "level_badge", partial: "levels/badge", locals: {level: Points.new(Current.user).level, class: "px-3 mb-2"} %>

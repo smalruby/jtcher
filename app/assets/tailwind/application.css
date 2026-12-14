@@ -90,6 +90,10 @@
   .jt-note pre code { @apply bg-transparent p-0; }
   .jt-note strong { @apply text-brand-cyan-strong; }
 
+  /* レベルが上がった知らせ: 上から出て、3 秒で消える */
+  .jt-toast { @apply rounded-full bg-brand-navy text-white font-bold px-5 py-2.5 shadow-card; animation: jt-toast 3.5s ease-in-out forwards; }
+  @media (prefers-reduced-motion: reduce) { .jt-toast { animation: jt-toast-fade 3.5s step-end forwards; } }
+
   /* 振り返りの 20 の枠 */
   .jt-slot { @apply flex flex-col items-start justify-between gap-0.5 rounded-xl border p-2 min-h-20 font-bold hover:ring-2 hover:ring-brand-cyan/40; }
   .jt-slot--weak { @apply bg-red-50 border-red-200 text-ng; }
@@ -178,3 +182,5 @@
 
 @keyframes jt-hint-in { from { opacity: 0; transform: translateY(12px) scale(0.95); } to { opacity: 1; transform: none; } }
 @keyframes jt-hint-glow { 50% { color: #ffffff; text-shadow: 0 0 12px rgba(103, 232, 249, 0.9); } }
+@keyframes jt-toast { 0% { opacity: 0; transform: translateY(-16px) scale(0.9); } 10%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes jt-toast-fade { 0% { opacity: 1; } 100% { opacity: 0; } }

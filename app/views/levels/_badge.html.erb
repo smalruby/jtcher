@@ -1,0 +1,8 @@
+<%# レベル。次のレベルまでのポイントを細い棒で。LV60 から合格圏内 %>
+<div id="<%= local_assigns[:id] || "level_badge" %>" class="grid gap-1 <%= local_assigns[:class] %>" title="合計 <%= level.points %> pt">
+  <p class="flex items-baseline gap-2">
+    <b class="text-title tabular-nums <%= level.pass_zone? ? "text-brand-mint-strong" : "text-brand-navy" %>">LV<%= level.number %></b>
+    <span class="text-caption text-sub font-normal"><%= level.max? ? "最大" : "次まで #{level.to_next} pt" %><%= " ・ 合格圏内" if level.pass_zone? %></span>
+  </p>
+  <span class="jt-progress h-1.5"><span style="width: <%= (level.progress * 100).round %>%"></span></span>
+</div>
