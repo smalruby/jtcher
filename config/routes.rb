@@ -33,4 +33,6 @@ Rails.application.routes.draw do
   resources :questions, only: :show
 
   get "up" => "rails/health#show", :as => :rails_health_check
+  # ホーム画面に置くための manifest(アイコン・色)。service worker は使わない
+  get "manifest" => "rails/pwa#manifest", :as => :pwa_manifest
 end

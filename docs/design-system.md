@@ -6,6 +6,19 @@
 
 コンセプトボードとはじめの CSS 案は Gemini が作った(`design-system/concept.jpg`、`design-system/gemini-proposal.css`)。ボードの中の画面・英文・アイコン名は雰囲気の見本で、仕様ではない。
 
+## アイコン
+
+Gemini のファビコン案(`design-system/favicon-proposal.jpg`)の Option 3「つながる j とデジタルチェック」を採用。案の画像から切り出して、角を透明にした。
+
+| ファイル | 大きさ | 使うところ |
+|---|---|---|
+| `public/favicon.ico` | 16・32・48 | ブラウザのタブ |
+| `public/icon.png` | 512 | 大きなアイコン、manifest |
+| `public/icon-192.png` | 192 | manifest(Android のホーム画面) |
+| `public/apple-touch-icon.png` | 180 | iPhone のホーム画面(角は iPhone が丸めるので、四角いまま) |
+
+もとの絵が 235px ほどなので、512 は拡大している。きれいな原寸の絵ができたら差し替える。
+
 ## 表現するもの・しないもの
 
 | 表現するもの | 表現しないもの |
