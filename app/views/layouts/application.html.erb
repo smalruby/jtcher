@@ -30,6 +30,7 @@
         <% nav_items.each do |label, path, _short, icon| %>
           <%= link_to path, class: "jt-rail-link", "aria-current": (nav_current?(path) ? "page" : nil) do %><%= nav_icon(icon) %><%= label %><% end %>
         <% end %>
+        <p class="mt-auto px-3 text-caption font-normal text-sub/70 tabular-nums" title="版(コミットと日時)">版 <%= Rails.configuration.x.version %></p>
       </nav>
       <nav class="jt-tabbar" aria-label="メニュー">
         <% nav_items.each do |_label, path, short, icon| %>
