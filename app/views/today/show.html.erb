@@ -2,21 +2,23 @@
 <%# Turbo Streams: ほかの端末(スマホ)で記録が増えたら、この画面を描き直す %>
 <%= turbo_stream_from Current.user, :study %>
 
-<div class="grid gap-6">
-  <section class="jt-card flex flex-wrap items-center justify-between gap-4">
+<div class="jt-stack">
+  <%# 今日すること(jt-card--highlight) %>
+  <section class="jt-card jt-card--highlight grid gap-4">
     <div>
-      <h1>今日の朝の問題</h1>
+      <p class="jt-card-title"><span class="jt-badge jt-badge--primary">今日</span><span class="jt-muted"><%= l(Date.current, format: :long) %></span></p>
+      <h1 class="mt-2">朝の問題</h1>
       <p class="jt-muted">復習 <%= [@picker.due_reviews.size, Morning::Picker::MAX_REVIEWS].min %> 問 ＋ 新しい問題。合わせて <%= Morning::Picker::DEFAULT_COUNT %> 問まで</p>
     </div>
-    <%= button_to "朝の問題を始める", morning_path, class: "jt-btn jt-btn--primary" %>
+    <%= button_to "朝の問題を始める", morning_path, class: "jt-btn jt-btn--primary jt-btn--full" %>
   </section>
 
-  <section class="jt-card flex flex-wrap items-center justify-between gap-4">
+  <section class="jt-card grid gap-4">
     <div>
       <h2>風呂の暗記カード</h2>
       <p class="jt-muted">出番 <%= @schedule.due_count %> 枚 ＋ 新しいカード <%= [@schedule.new_today_left, @schedule.states.count(&:new?)].min %> 枚(1 日 <%= Cards::Schedule::NEW_PER_DAY %> 枚まで)</p>
     </div>
-    <%= button_to "暗記カードを始める", bath_path, class: "jt-btn" %>
+    <%= button_to "暗記カードを始める", bath_path, class: "jt-btn jt-btn--full" %>
   </section>
 
   <%# Turbo Frames: 数字は別のリクエストで遅れて読み込む(loading: :lazy で見えたときに)。refresh: :morph で、描き直しのときに中身も取り直す %>
@@ -29,9 +31,11 @@
     <% if @recent.any? %>
       <ul class="mt-2 divide-y divide-line">
         <% @recent.each do |s| %>
-          <li class="py-2 flex justify-between gap-4">
-            <%= link_to "#{l(s.started_at, format: :short)} #{s.kind_label}", study_session_path(s), class: "hover:underline" %>
-            <span class="jt-muted tabular-nums"><%= s.correct_count %> / <%= s.attempts.size %> 問正解<%= "(途中)" unless s.ended? %></span>
+          <li class="py-3 flex justify-between gap-4">
+            <%= link_to "#{l(s.started_at, format: :short)} #{s.kind_label}", study_session_path(s), class: "font-semibold hover:text-brand-cyan-strong min-w-0" %>
+            <span class="jt-muted tabular-nums shrink-0">
+              <% if s.kind == "bath" %><%= s.card_reviews.size %> 枚<% else %><%= s.correct_count %> / <%= s.attempts.size %> 問正解<% end %><%= "(途中)" unless s.ended? %>
+            </span>
           </li>
         <% end %>
       </ul>

@@ -1,7 +1,7 @@
 <div id="bath_undo" class="min-w-[6.5rem] text-right">
   <% if (last = study_session.last_review) %>
     <%= button_to "戻す", study_session_card_review_cancellation_path(study_session, last),
-          class: "px-3 py-2 rounded-lg border border-gray-700", form: {data: {turbo_frame: "card"}},
+          form: {data: {turbo_frame: "card"}},
           title: "直前の「#{last.remembered? ? "覚えた" : "まだ"}」を取り消す" %>
   <% end %>
 </div>

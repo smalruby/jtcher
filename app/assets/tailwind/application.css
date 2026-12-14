@@ -1,67 +1,124 @@
 @import "tailwindcss";
 
-/* jtcher の部品(jt-)。色・余白はここで決める。画面は部品を組み合わせて作る。 */
+/*
+ * jtcher のデザインシステム「IT スキルを、教育というフィールドへ」(docs/design-system.md、docs/adr/0007)。
+ * 色・角丸・影はここのトークンで決め、画面は jt- の部品を組み合わせて作る。
+ * もとの案は Gemini(docs/design-system/gemini-proposal.css)。Tailwind v4 と Turbo、文字の読みやすさに合わせて直した。
+ */
 @theme {
-  --color-ink: #1f2937;
-  --color-sub: #6b7280;
-  --color-line: #e5e7eb;
-  --color-paper: #fafaf7;
-  --color-accent: #2563eb;
-  --color-ok: #15803d;
-  --color-ng: #b91c1c;
+  /* ブランドの色(飾り・面・大きな文字) */
+  --color-brand-cyan: #0284c7;   /* IT と教育の爽やかさ(主役) */
+  --color-brand-teal: #0891b2;   /* 深いターコイズ(主役の補助) */
+  --color-brand-navy: #0f172a;   /* 信頼と知性(文字・見出し) */
+  --color-brand-orange: #ea580c; /* 試験・本番・熱意(差し色。模試と本番だけ) */
+  --color-brand-mint: #059669;   /* 毎日の進み・正解 */
+
+  /* 白地の上の小さな文字とボタンの地は、コントラスト 4.5:1 以上の濃い色を使う */
+  --color-brand-cyan-strong: #0369a1;
+  --color-brand-orange-strong: #c2410c;
+  --color-brand-mint-strong: #047857;
+
+  /* 意味の色 */
+  --color-ink: var(--color-brand-navy);
+  --color-sub: #64748b;
+  --color-line: #e2e8f0;
+  --color-paper: #f8fafc;        /* わずかに青みのある紙 */
+  --color-paper-mint: #f0fdfa;   /* 朝の問題・進み具合の面 */
+  --color-accent: var(--color-brand-cyan);
+  --color-ok: var(--color-brand-mint-strong);
+  --color-ng: #dc2626;
   --color-warn: #b45309;
+
   --font-sans: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* カードの影(シアンを少し含む) */
+  --shadow-card: 0 4px 6px -1px rgb(2 132 199 / 0.08), 0 2px 4px -2px rgb(2 132 199 / 0.08);
 }
 
 @layer base {
-  body { @apply bg-paper text-ink font-sans leading-relaxed; }
-  h1 { @apply text-xl font-bold; }
-  h2 { @apply text-lg font-bold; }
+  body { @apply bg-paper text-ink font-sans leading-relaxed antialiased; }
+  h1 { @apply text-xl font-bold text-brand-navy; }
+  h2 { @apply text-lg font-bold text-brand-navy; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-cyan; }
 }
 
 @layer components {
-  .jt-header { @apply sticky top-0 z-10 bg-white/90 backdrop-blur border-b border-line; }
-  .jt-header-inner { @apply max-w-4xl mx-auto px-4 h-12 flex items-center gap-4 text-sm; }
-  .jt-logo { @apply font-bold text-base text-ink; }
-  .jt-nav a { @apply text-sub hover:text-ink; }
-  .jt-nav a[aria-current="page"] { @apply text-ink font-bold; }
-  .jt-main { @apply max-w-4xl mx-auto px-4 py-6; }
+  /* ヘッダーとナビ(スマホ優先。PC では幅を広げる) */
+  .jt-header { @apply sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-line shadow-sm; }
+  .jt-header-inner { @apply max-w-md md:max-w-3xl mx-auto px-4 h-14 flex items-center gap-3 text-sm; }
+  .jt-logo { @apply font-extrabold text-base text-brand-navy flex items-center gap-1.5; }
+  .jt-logo::before { content: "✦"; @apply text-brand-cyan text-lg; }
+  .jt-nav { @apply flex items-center gap-1 flex-1 overflow-x-auto; }
+  .jt-nav a { @apply shrink-0 px-3 py-2 rounded-full text-sub text-sm font-semibold hover:text-brand-cyan-strong hover:bg-slate-50; }
+  .jt-nav a[aria-current="page"] { @apply bg-brand-cyan/10 text-brand-cyan-strong font-bold; }
+  .jt-main { @apply max-w-md md:max-w-3xl mx-auto px-4 py-5 pb-24; }
+  .jt-stack { @apply grid gap-5; }
 
-  .jt-card { @apply bg-white border border-line rounded-xl p-5; }
-  .jt-grid { @apply grid gap-4 sm:grid-cols-2; }
-  .jt-stat { @apply text-3xl font-bold tabular-nums; }
+  /* カード。強調は 2 種類だけ: 今日すること(highlight)と、模試・本番(exam) */
+  .jt-card { @apply bg-white border border-line rounded-2xl p-5 shadow-card; }
+  .jt-card--highlight { @apply border-brand-cyan/30 bg-linear-to-br from-white to-cyan-50/60; }
+  .jt-card--exam { @apply border-brand-orange/30 bg-linear-to-br from-white to-orange-50/50; }
+  .jt-card-title { @apply flex items-center gap-2; }
+  .jt-grid { @apply grid gap-4 md:grid-cols-2; }
+
+  /* 札 */
+  .jt-badge { @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold; }
+  .jt-badge--primary { @apply bg-brand-cyan/10 text-brand-cyan-strong; }
+  .jt-badge--accent { @apply bg-brand-orange/10 text-brand-orange-strong; }
+  .jt-badge--success { @apply bg-brand-mint/10 text-brand-mint-strong; }
+
+  /* 数字 */
+  .jt-stat-group { @apply grid grid-cols-3 gap-3; }
+  .jt-stat-box { @apply bg-paper-mint rounded-xl p-3 text-center border border-teal-100; }
+  .jt-stat { @apply text-2xl font-extrabold tabular-nums text-brand-navy; }
   .jt-muted { @apply text-sub text-sm; }
 
-  .jt-btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2 font-medium hover:bg-gray-50 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed; }
-  .jt-btn--primary { @apply bg-accent text-white border-accent hover:bg-blue-700; }
-  .jt-btn--danger { @apply text-ng border-red-200 hover:bg-red-50; }
-  .jt-input { @apply block w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-accent; }
+  /* ボタン(押せる大きさは 48px 以上) */
+  .jt-btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line bg-white px-5 py-3 font-semibold hover:bg-slate-50 active:bg-slate-100 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-sm; }
+  .jt-btn--primary { @apply bg-brand-cyan-strong text-white border-brand-cyan-strong hover:bg-sky-800 active:bg-sky-900; }
+  .jt-btn--accent { @apply bg-brand-orange-strong text-white border-brand-orange-strong hover:bg-orange-800 active:bg-orange-900; }
+  .jt-btn--danger { @apply text-ng border-red-200 bg-red-50/50 hover:bg-red-50; }
+  .jt-btn--full { @apply w-full; }
+  .jt-input { @apply block w-full min-h-12 rounded-xl border border-slate-300 bg-white px-3 py-2 text-base; }
 
-  .jt-flash { @apply rounded-lg px-4 py-2 mb-4 text-sm; }
-  .jt-flash--notice { @apply bg-green-50 text-ok; }
-  .jt-flash--alert { @apply bg-red-50 text-ng; }
+  .jt-flash { @apply rounded-xl px-4 py-3 mb-4 text-sm font-semibold; }
+  .jt-flash--notice { @apply bg-emerald-50 text-ok border border-emerald-200; }
+  .jt-flash--alert { @apply bg-red-50 text-ng border border-red-200; }
 
-  .jt-progress { @apply h-2 rounded-full bg-gray-100 overflow-hidden; }
-  .jt-progress > span { @apply block h-full bg-accent transition-all; }
+  /* 進み具合 */
+  .jt-progress { @apply h-2.5 rounded-full bg-slate-100 overflow-hidden; }
+  .jt-progress > span { @apply block h-full rounded-full bg-linear-to-r from-brand-cyan to-brand-teal transition-[width] duration-500 ease-out motion-reduce:transition-none; }
+  .jt-progress--accent > span { @apply from-brand-orange to-amber-500; }
 
   /* 問題 */
-  .jt-stem { @apply whitespace-pre-wrap text-base; }
-  .jt-stem pre { @apply bg-gray-50 border border-line rounded-lg p-3 text-sm overflow-x-auto whitespace-pre; }
-  .jt-choices { @apply grid gap-2 mt-4; }
-  .jt-choice { @apply w-full text-left flex gap-3 items-start rounded-lg border border-line bg-white px-4 py-3 hover:border-accent cursor-pointer; }
-  .jt-choice kbd { @apply shrink-0 inline-flex w-7 h-7 items-center justify-center rounded border border-line text-sm font-bold; }
-  .jt-choice--answer { @apply border-ok bg-green-50; }
-  .jt-choice--wrong { @apply border-ng bg-red-50; }
-  .jt-verdict { @apply text-lg font-bold; }
-  .jt-verdict--ok { @apply text-ok; }
-  .jt-verdict--ng { @apply text-ng; }
-  .jt-explanation { @apply mt-3 whitespace-pre-wrap text-sm bg-gray-50 rounded-lg p-4; }
+  .jt-question-header { @apply flex items-center justify-between gap-2 mb-3 border-b border-line pb-2.5; }
+  .jt-stem { @apply text-base font-medium leading-relaxed text-brand-navy; }
+  .jt-stem pre { @apply bg-slate-900 text-slate-100 font-mono rounded-xl p-3.5 my-3 text-sm overflow-x-auto leading-normal whitespace-pre; }
+  .jt-choices { @apply grid gap-2.5 mt-4; }
+  .jt-choice { @apply w-full min-h-12 text-left flex gap-3.5 items-center rounded-xl border border-line bg-white px-4 py-3.5 hover:border-brand-cyan hover:bg-sky-50/40 active:bg-sky-50 cursor-pointer; }
+  .jt-choice kbd { @apply shrink-0 inline-flex w-8 h-8 items-center justify-center rounded-lg border border-slate-200 text-sm font-extrabold text-slate-600 bg-slate-50 font-sans; }
+  .jt-choice--answer { @apply border-ok bg-emerald-50/60 text-brand-mint-strong font-semibold; }
+  .jt-choice--answer kbd { @apply border-ok bg-ok text-white; }
+  .jt-choice--wrong { @apply border-ng bg-red-50/60 text-ng; }
+  .jt-choice--wrong kbd { @apply border-ng bg-ng text-white; }
+  .jt-verdict-banner { @apply flex items-center gap-3 p-4 rounded-xl mt-4 font-bold text-base border; }
+  .jt-verdict-banner--ok { @apply bg-emerald-50 text-ok border-emerald-200; }
+  .jt-verdict-banner--ng { @apply bg-red-50 text-ng border-red-200; }
+  .jt-explanation { @apply mt-3 whitespace-pre-wrap text-sm leading-relaxed bg-slate-50 text-slate-700 rounded-xl p-4 border border-slate-100; }
+  .jt-mark { @apply w-8 h-8 rounded-full inline-flex items-center justify-center text-sm font-bold; }
+  .jt-mark--ok { @apply bg-emerald-100 text-ok; }
+  .jt-mark--ng { @apply bg-red-100 text-ng; }
 
-  /* 風呂の暗記カード(暗い画面・大きな字・下 40% がボタン) */
-  .jt-bath { @apply fixed inset-0 bg-black text-gray-100 flex flex-col select-none; touch-action: manipulation; }
-  .jt-bath-face { @apply flex-1 flex flex-col items-center justify-center px-6 text-center text-2xl leading-relaxed; }
-  .jt-bath-buttons { @apply h-[40vh] grid grid-cols-2 gap-2 p-2; }
-  .jt-bath-buttons button { @apply rounded-2xl text-2xl font-bold; }
+  /* 風呂の暗記カード: 夜の風呂なので、ここだけ暗い画面(デザインシステムの例外)。下 40% がボタン */
+  .jt-bath { @apply fixed inset-0 z-50 bg-slate-950 text-slate-100 flex flex-col select-none; touch-action: manipulation; }
+  .jt-bath-header { @apply px-3 py-2 flex items-center justify-between gap-2 border-b border-slate-900 text-base text-slate-400; }
+  .jt-bath-header button { @apply min-h-12 px-4 rounded-xl border border-slate-700; }
+  .jt-bath-face { @apply flex-1 flex flex-col items-center justify-center px-6 text-center text-2xl font-bold leading-relaxed; }
+  .jt-bath-buttons { @apply h-[40vh] grid grid-cols-2 gap-3 p-3 bg-slate-900/60 border-t border-slate-800; }
+  .jt-bath-buttons button { @apply w-full h-full rounded-2xl text-2xl font-bold active:scale-95 motion-reduce:active:scale-100; }
+  .jt-bath-btn-ok { @apply bg-emerald-700 text-white; }
+  .jt-bath-btn-ng { @apply bg-slate-700 text-slate-100; }
 
   .jt-signin { @apply max-w-sm mx-auto mt-16 grid gap-4; }
   .jt-error { @apply text-ng text-sm; }

@@ -1,4 +1,4 @@
-<ol id="session_tally" class="flex flex-wrap gap-1" aria-label="答えた結果">
+<ol id="session_tally" class="flex flex-wrap gap-1.5" aria-label="答えた結果">
   <% study_session.attempts.sort_by(&:answered_at).each do |a| %>
     <%= render "study_sessions/mark", attempt: a %>
   <% end %>

@@ -2,12 +2,12 @@
 <% content_for :bare, true %>
 <%# 風呂の暗記カード: 黒い画面・大きな字・片手。下 40% が「覚えた」「まだ」。画面を消さないのは Stimulus の wake-lock %>
 <div class="jt-bath" data-controller="wake-lock">
-  <div class="flex items-center justify-between gap-2 px-3 py-2 text-base text-gray-400">
-    <%= button_to "終える", study_session_end_path(@study_session), class: "px-3 py-2 rounded-lg border border-gray-700" %>
+  <div class="jt-bath-header">
+    <%= button_to "終える", study_session_end_path(@study_session) %>
     <%= render "study_sessions/bath_status", study_session: @study_session %>
     <%= render "study_sessions/bath_undo", study_session: @study_session %>
   </div>
-  <p class="px-3 text-xs text-gray-500" data-wake-lock-target="note" hidden></p>
+  <p class="px-3 text-xs text-slate-500 pt-1" data-wake-lock-target="note" hidden></p>
 
   <%# Turbo Frames: カードはこの枠の中だけで入れ替わる %>
   <%= turbo_frame_tag "card", class: "flex-1 flex flex-col" do %>

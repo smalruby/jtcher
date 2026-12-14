@@ -46,6 +46,10 @@ bin/local user                       # 使う人を作る(EMAIL / PASSWORD / NAM
 bin/local                            # 動かす。Mac は http://localhost:3500、スマホは同じ Wi-Fi から http://<Mac の IP>:3500
 ```
 
+## 見た目
+
+デザインシステム「IT スキルを、教育というフィールドへ」(シアン・ネイビー・ミント、模試と本番だけコーラルオレンジ)。決まりは `docs/design-system.md`、トークンと部品は `app/assets/tailwind/application.css`。
+
 ## 技術構成
 
 Rails 8.1 / Ruby 4 / SQLite / Solid Queue・Cache・Cable / Hotwire / Tailwind CSS。いまは手元の Mac で動かす。将来は Kamal で AWS Lightsail(`jtcher.smalruby.app`)に載せる。構成は [n-bato](https://github.com/smalruby/n-bato) にならう。設計の決定は `docs/adr/`。

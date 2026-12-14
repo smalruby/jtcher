@@ -1,6 +1,6 @@
 <section class="jt-card">
-  <p class="jt-muted"><%= question.label %></p>
-  <div class="jt-stem mt-2"><%= stem_html(question.stem) %></div>
+  <div class="jt-question-header"><span class="jt-badge jt-badge--primary"><%= question.label %></span><span class="jt-muted"><%= question.chapter&.name %></span></div>
+  <div class="jt-stem"><%= stem_html(question.stem) %></div>
   <ul class="jt-choices">
     <% Question::CHOICE_KEYS.each do |k| %>
       <li class="jt-choice <%= "jt-choice--answer" if k == question.answer %> <%= "jt-choice--wrong" if k == attempt.chosen && !attempt.correct? %>">
@@ -8,8 +8,9 @@
       </li>
     <% end %>
   </ul>
-  <p class="jt-verdict mt-4 <%= attempt.correct? ? "jt-verdict--ok" : "jt-verdict--ng" %>">
-    <%= attempt.correct? ? "正解" : "不正解(正解は #{question.answer})" %><%= "・あやしい印つき" if attempt.unsure? %>
+  <p class="jt-verdict-banner <%= attempt.correct? ? "jt-verdict-banner--ok" : "jt-verdict-banner--ng" %>" role="status">
+    <span class="text-2xl" aria-hidden="true"><%= attempt.correct? ? "○" : "×" %></span>
+    <span><%= attempt.correct? ? "正解" : "不正解(正解は #{question.answer})" %><%= "・あやしい印つき" if attempt.unsure? %></span>
   </p>
   <% if question.explanation.present? %>
     <div class="jt-explanation"><%= question.explanation %></div>

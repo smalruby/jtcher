@@ -27,9 +27,8 @@
           <nav class="jt-nav flex gap-4 flex-1">
             <%= nav_link "今日", root_path %>
             <%= nav_link "朝の問題", new_morning_path %>
-            <%= nav_link "ログインのしかた", passkeys_path %>
+            <%= nav_link "設定", passkeys_path %>
           </nav>
-          <%= button_to "ログアウト", session_path, method: :delete, class: "text-sub hover:text-ink" %>
         </div>
       </header>
     <% end %>

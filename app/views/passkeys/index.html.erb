@@ -1,5 +1,5 @@
-<% content_for :title, "ログインのしかた" %>
-<div class="grid gap-6">
+<% content_for :title, "設定" %>
+<div class="jt-stack">
   <% unless @verified %>
     <section class="jt-card grid gap-2" data-controller="passkey" data-passkey-mode-value="get"
              data-passkey-options-url-value="<%= verify_options_passkeys_path %>" data-passkey-url-value="<%= verify_passkeys_path %>">
@@ -17,7 +17,8 @@
   <% end %>
 
   <section class="jt-card grid gap-3">
-    <h1>パスキー <small class="jt-muted font-normal">この端末の指紋・顔・PIN でログインする。パソコンとスマホの両方に作れる</small></h1>
+    <h1>ログインのしかた</h1>
+    <p class="jt-muted">パスキー: この端末の指紋・顔・PIN でログインする。パソコンとスマホの両方に作れる</p>
     <ul id="passkeys" class="divide-y divide-line">
       <% @passkeys.each do |pk| %>
         <%= render "passkeys/passkey", passkey: pk, verified: @verified %>
@@ -32,5 +33,10 @@
       <p class="jt-muted" data-passkey-target="unsupported" hidden>このブラウザはパスキーに対応していません。</p>
       <p class="jt-error w-full" data-passkey-target="error" role="alert" hidden></p>
     </div>
+  </section>
+  <section class="jt-card grid gap-3">
+    <h2>ログアウト</h2>
+    <p class="jt-muted">この端末からログアウトします。記録は消えません。</p>
+    <%= button_to "ログアウト", session_path, method: :delete, class: "jt-btn jt-btn--full" %>
   </section>
 </div>

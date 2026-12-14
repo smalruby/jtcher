@@ -2,24 +2,24 @@
   <%# 答えを見るのは JavaScript を使わない: チェックボックス(peer)と label。叩くと裏が出る %>
   <input type="checkbox" id="reveal-<%= card.id %>" class="peer sr-only">
   <label for="reveal-<%= card.id %>" class="jt-bath-face cursor-pointer">
-    <span class="text-sm text-gray-500 mb-4">第<%= card.chapter_number %>章</span>
+    <span class="text-sm text-slate-500 mb-4">第<%= card.chapter_number %>章</span>
     <span><%= card.front %></span>
   </label>
-  <div class="hidden peer-checked:block px-6 pb-4 text-center text-xl text-amber-200 leading-relaxed"><%= card.back %></div>
-  <p class="peer-checked:hidden text-center text-gray-500 pb-4">叩くと答え</p>
+  <div class="hidden peer-checked:block px-6 pb-4 text-center text-xl text-cyan-200 leading-relaxed"><%= card.back %></div>
+  <p class="peer-checked:hidden text-center text-slate-500 pb-4">叩くと答え</p>
   <div class="jt-bath-buttons">
     <%= button_to "まだ", study_session_card_reviews_path(study_session), params: {card_id: card.id, result: "forgot"},
-          class: "w-full h-full bg-gray-800 text-gray-200", form_class: "contents" %>
+          class: "jt-bath-btn-ng", form_class: "contents" %>
     <%= button_to "覚えた", study_session_card_reviews_path(study_session), params: {card_id: card.id, result: "remembered"},
-          class: "w-full h-full bg-emerald-800 text-white", form_class: "contents" %>
+          class: "jt-bath-btn-ok", form_class: "contents" %>
   </div>
 <% else %>
   <div class="jt-bath-face">
     <p>今日の分は終わりです</p>
-    <p class="text-base text-gray-400 mt-4">おつかれさまでした</p>
+    <p class="text-base text-slate-400 mt-4">おつかれさまでした</p>
   </div>
   <div class="jt-bath-buttons !grid-cols-1">
-    <%= button_to "終える", study_session_end_path(study_session), class: "w-full h-full bg-emerald-800 text-white",
+    <%= button_to "終える", study_session_end_path(study_session), class: "jt-bath-btn-ok",
           form_class: "contents", form: {data: {turbo_frame: "_top"}} %>
   </div>
 <% end %>

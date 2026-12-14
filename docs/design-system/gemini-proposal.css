@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* jtcher デザインシステム トークン設計 (Inspired by NITS 案内ポスター) */
+@theme {
+  /* ブランドカラー */
+  --color-brand-cyan: #0284c7;       /* IT・教育の爽やかさ (メイン) */
+  --color-brand-teal: #0891b2;       /* 深みのあるターコイズ (プライマリ補助) */
+  --color-brand-navy: #0f172a;       /* 信頼と知性 (テキスト・ヘッダー) */
+  --color-brand-orange: #ea580c;     /* 試験対策・熱意・アクセント */
+  --color-brand-mint: #059669;       /* 毎日の学習進度・正解 */
+
+  /* UIセマンティックカラー */
+  --color-ink: var(--color-brand-navy);
+  --color-sub: #64748b;
+  --color-line: #e2e8f0;
+  --color-paper: #f8fafc;            /* わずかに青み・緑みを含んだ清潔な紙色 */
+  --color-paper-light: #f0fdfa;      /* 朝の学習・進捗用ソフトグリーン */
+  
+  --color-accent: var(--color-brand-cyan);
+  --color-accent-warm: var(--color-brand-orange);
+  
+  --color-ok: var(--color-brand-mint);
+  --color-ng: #dc2626;
+  --color-warn: #d97706;
+
+  --font-sans: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+
+  /* モバイル向けシャドウ・丸み */
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(2 132 199 / 0.08), 0 2px 4px -2px rgb(2 132 199 / 0.08);
+}
+
+@layer base {
+  body { @apply bg-paper text-ink font-sans leading-relaxed antialiased; }
+  h1 { @apply text-xl font-bold tracking-tight text-brand-navy; }
+  h2 { @apply text-lg font-bold tracking-tight text-brand-navy; }
+}
+
+@layer components {
+  /* ナビゲーション & ヘッダー */
+  .jt-header { @apply sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-line shadow-sm; }
+  .jt-header-inner { @apply max-w-md mx-auto px-4 h-14 flex items-center justify-between text-sm; }
+  .jt-logo { @apply font-extrabold text-base text-brand-navy flex items-center gap-2; }
+  .jt-logo::before { content: "✦"; @apply text-brand-cyan text-lg; }
+  
+  /* タブ & ナビ */
+  .jt-nav { @apply flex items-center gap-1; }
+  .jt-nav a { @apply px-3 py-1.5 rounded-full text-sub text-xs font-semibold transition-colors hover:text-brand-cyan hover:bg-slate-50; }
+  .jt-nav a[aria-current="page"] { @apply bg-brand-cyan/10 text-brand-cyan font-bold; }
+
+  .jt-main { @apply max-w-md mx-auto px-4 py-5 space-y-5 pb-24; }
+
+  /* カード（陰影と余白を豊かに） */
+  .jt-card { @apply bg-white border border-line rounded-2xl p-5 shadow-md transition-all active:scale-[0.99]; }
+  .jt-card--highlight { @apply border-brand-cyan/30 bg-gradient-to-br from-white to-cyan-50/30; }
+  .jt-card--exam { @apply border-brand-orange/20 bg-gradient-to-br from-white to-orange-50/20; }
+
+  /* ステータス・進捗 */
+  .jt-badge { @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold; }
+  .jt-badge--primary { @apply bg-brand-cyan/10 text-brand-cyan; }
+  .jt-badge--accent { @apply bg-brand-orange/10 text-brand-orange; }
+  .jt-badge--success { @apply bg-brand-mint/10 text-brand-mint; }
+
+  .jt-stat-group { @apply grid grid-cols-3 gap-3; }
+  .jt-stat-box { @apply bg-slate-50/80 rounded-xl p-3 text-center border border-slate-100; }
+  .jt-stat { @apply text-2xl font-extrabold tabular-nums text-brand-navy; }
+  .jt-muted { @apply text-sub text-xs font-medium; }
+
+  /* ボタン */
+  .jt-btn { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-3 font-semibold text-sm hover:bg-slate-50 active:bg-slate-100 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm; }
+  .jt-btn--primary { @apply bg-brand-cyan text-white border-brand-cyan hover:bg-sky-600 active:bg-sky-700 shadow-brand-cyan/10; }
+  .jt-btn--accent { @apply bg-brand-orange text-white border-brand-orange hover:bg-orange-600 active:bg-orange-700 shadow-brand-orange/10; }
+  .jt-btn--danger { @apply text-ng border-red-200 bg-red-50/50 hover:bg-red-50; }
+  .jt-btn--full { @apply w-full; }
+
+  /* プログレスバー */
+  .jt-progress-container { @apply space-y-1.5; }
+  .jt-progress { @apply h-2.5 rounded-full bg-slate-100 overflow-hidden; }
+  .jt-progress > span { @apply block h-full bg-gradient-to-r from-brand-cyan to-brand-teal rounded-full transition-all duration-500 ease-out; }
+  .jt-progress--accent > span { @apply bg-gradient-to-r from-brand-orange to-amber-500; }
+
+  /* 朝の問題 / 問題演習 */
+  .jt-question-header { @apply flex items-center justify-between mb-3 border-b border-line pb-2.5; }
+  .jt-stem { @apply whitespace-pre-wrap text-[15px] font-medium leading-relaxed text-brand-navy; }
+  .jt-stem pre { @apply bg-slate-900 text-slate-100 font-mono rounded-xl p-3.5 mt-3 text-xs overflow-x-auto leading-normal border border-slate-800; }
+  .jt-choices { @apply grid gap-2.5 mt-4; }
+  .jt-choice { @apply w-full text-left flex gap-3.5 items-center rounded-xl border border-line bg-white px-4 py-3.5 hover:border-brand-cyan hover:bg-sky-50/20 active:bg-sky-50/50 cursor-pointer transition-all; }
+  .jt-choice kbd { @apply shrink-0 inline-flex w-7 h-7 items-center justify-center rounded-lg border border-slate-200 text-sm font-extrabold text-slate-600 bg-slate-50; }
+  
+  /* 正解・誤答ステート */
+  .jt-choice--answer { @apply border-ok bg-emerald-50/40 text-brand-mint font-semibold; }
+  .jt-choice--answer kbd { @apply border-ok bg-brand-mint text-white; }
+  .jt-choice--wrong { @apply border-ng bg-red-50/40 text-ng; }
+  .jt-choice--wrong kbd { @apply border-ng bg-ng text-white; }
+  
+  .jt-verdict-banner { @apply flex items-center gap-3 p-4 rounded-xl mt-4 font-bold text-base; }
+  .jt-verdict-banner--ok { @apply bg-emerald-50 text-ok border border-emerald-200; }
+  .jt-verdict-banner--ng { @apply bg-red-50 text-ng border border-red-200; }
+  .jt-explanation { @apply mt-3 whitespace-pre-wrap text-sm leading-relaxed bg-slate-50 text-slate-700 rounded-xl p-4 border border-slate-100; }
+
+  /* 入浴時暗記モード (jt-bath: フルスクリーン・タッチ最適化) */
+  .jt-bath { @apply fixed inset-0 bg-slate-950 text-slate-100 flex flex-col select-none z-50; touch-action: manipulation; }
+  .jt-bath-header { @apply p-4 flex items-center justify-between border-b border-slate-900 text-xs text-slate-400; }
+  .jt-bath-face { @apply flex-1 flex flex-col items-center justify-center px-6 text-center text-xl font-bold leading-relaxed space-y-4; }
+  .jt-bath-buttons { @apply h-[35vh] grid grid-cols-2 gap-3 p-3 bg-slate-900/60 border-t border-slate-800/80; }
+  .jt-bath-buttons button { @apply rounded-2xl text-lg font-bold flex flex-col items-center justify-center gap-1 transition-all active:scale-95; }
+  .jt-bath-btn-ok { @apply bg-emerald-600/90 hover:bg-emerald-600 text-white border border-emerald-500/20 shadow-lg shadow-emerald-950/20; }
+  .jt-bath-btn-ng { @apply bg-red-600/90 hover:bg-red-600 text-white border border-red-500/20 shadow-lg shadow-red-950/20; }
+  .jt-bath-btn-flip { @apply col-span-2 bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700; }
+}
