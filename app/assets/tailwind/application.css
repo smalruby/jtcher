@@ -58,7 +58,7 @@
   .jt-explanation { @apply mt-3 whitespace-pre-wrap text-sm bg-gray-50 rounded-lg p-4; }
 
   /* 風呂の暗記カード(暗い画面・大きな字・下 40% がボタン) */
-  .jt-bath { @apply fixed inset-0 bg-black text-gray-100 flex flex-col select-none; }
+  .jt-bath { @apply fixed inset-0 bg-black text-gray-100 flex flex-col select-none; touch-action: manipulation; }
   .jt-bath-face { @apply flex-1 flex flex-col items-center justify-center px-6 text-center text-2xl leading-relaxed; }
   .jt-bath-buttons { @apply h-[40vh] grid grid-cols-2 gap-2 p-2; }
   .jt-bath-buttons button { @apply rounded-2xl text-2xl font-bold; }

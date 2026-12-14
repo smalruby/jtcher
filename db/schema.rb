@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_120200) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_140000) do
   create_table "attempts", force: :cascade do |t|
     t.integer "study_session_id", null: false
     t.integer "question_id", null: false
@@ -170,6 +170,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120200) do
     t.datetime "started_at", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.json "card_keys", default: [], null: false
     t.index ["user_id"], name: "index_study_sessions_on_user_id"
   end
 

@@ -26,5 +26,24 @@ class StudySession < ApplicationRecord
   def answered_keys = attempts.includes(:question).map { it.question.key }
   def next_question = questions.find { !answered_keys.include?(it.key) }
   def correct_count = attempts.count(&:correct?)
+
+  # --- 暗記カード(kind: bath) ---
+  def cards
+    by_key = Card.where(key: card_keys).index_by(&:key)
+    card_keys.filter_map { by_key[it] }
+  end
+
+  # 次のカード: まだ押していないカードを順に。全部押したら、この回で最後に「まだ」だったカードをもう一度
+  def next_card
+    latest = card_reviews.effective.order(:reviewed_at, :id).group_by(&:card_id).transform_values(&:last)
+    cards.find { !latest.key?(it.id) } || cards.find { latest[it.id]&.result == "forgot" }
+  end
+
+  def remaining_cards
+    latest = card_reviews.effective.order(:reviewed_at, :id).group_by(&:card_id).transform_values(&:last)
+    cards.count { latest[it.id].nil? || latest[it.id].result == "forgot" }
+  end
+
+  def last_review = card_reviews.effective.order(:reviewed_at, :id).last
   def finished_all? = attempts.size >= question_keys.size
 end

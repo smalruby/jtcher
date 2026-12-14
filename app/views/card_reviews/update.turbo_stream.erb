@@ -1,0 +1,6 @@
+<%# Turbo Streams: 押す・取り消すたびに 3 か所を書き換える %>
+<%= turbo_stream.update "card" do %>
+  <%= render "study_sessions/card", study_session: @study_session, card: @study_session.next_card %>
+<% end %>
+<%= turbo_stream.replace "bath_status", partial: "study_sessions/bath_status", locals: {study_session: @study_session} %>
+<%= turbo_stream.replace "bath_undo", partial: "study_sessions/bath_undo", locals: {study_session: @study_session} %>

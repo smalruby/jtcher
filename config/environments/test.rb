@@ -50,4 +50,7 @@ Rails.application.configure do
 
   # Raise error when a before_action's only/except options reference missing actions.
   config.action_controller.raise_on_missing_callback_actions = true
+
+  # bin/local(手元の本番のモード)が public/assets に作ったものを使わない(作り直した CSS が出なくなるため)
+  config.assets.manifest_path = Rails.root.join("tmp/no-assets-manifest.json")
 end

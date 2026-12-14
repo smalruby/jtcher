@@ -20,7 +20,12 @@ Rails.application.routes.draw do
 
   # 朝の問題: 始める(new → create)と、1 問ずつ解く(study_sessions/:id)
   resource :morning, only: %i[new create]
+  # 風呂の暗記カード: 始める(create)と、1 枚ずつ押す(study_sessions/:id の card_reviews)
+  resource :bath, only: :create
   resources :study_sessions, only: :show do
+    resources :card_reviews, only: :create do  # 覚えた・まだ(Turbo Stream で返す)
+      resource :cancellation, only: :create, module: :card_reviews  # 押し間違いを取り消す
+    end
     resource :current_question, only: :show   # Turbo Frame「question」の中身
     resources :attempts, only: :create        # 答える(Turbo Stream で返す)
     resource :end, only: :create, controller: "study_session_ends"

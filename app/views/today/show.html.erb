@@ -11,6 +11,14 @@
     <%= button_to "朝の問題を始める", morning_path, class: "jt-btn jt-btn--primary" %>
   </section>
 
+  <section class="jt-card flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h2>風呂の暗記カード</h2>
+      <p class="jt-muted">出番 <%= @schedule.due_count %> 枚 ＋ 新しいカード <%= [@schedule.new_today_left, @schedule.states.count(&:new?)].min %> 枚(1 日 <%= Cards::Schedule::NEW_PER_DAY %> 枚まで)</p>
+    </div>
+    <%= button_to "暗記カードを始める", bath_path, class: "jt-btn" %>
+  </section>
+
   <%# Turbo Frames: 数字は別のリクエストで遅れて読み込む(loading: :lazy で見えたときに)。refresh: :morph で、描き直しのときに中身も取り直す %>
   <%= turbo_frame_tag "today_summary", src: today_summary_path, loading: :lazy, refresh: :morph do %>
     <p class="jt-muted">数字を読み込んでいます…</p>
