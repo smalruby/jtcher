@@ -1,12 +1,13 @@
 # 1 回の勉強のまとまり(朝の問題・風呂のカード・週テスト・模試・診断)。出す問題は始めるときに決めて残す。
 # 終わりは StudySession::End を足して表す(記録は書き換えない。docs/adr/0002)。
 class StudySession < ApplicationRecord
-  KINDS = {"morning" => "朝の問題", "review" => "今日の復習", "bath" => "風呂の暗記カード", "weekly_test" => "週テスト", "mock" => "模試", "diagnostic" => "診断"}.freeze
+  KINDS = {"morning" => "朝の問題", "review" => "今日の復習", "bath" => "風呂の暗記カード", "weekly_test" => "週テスト", "essay" => "論述の練習", "mock" => "模試", "diagnostic" => "診断"}.freeze
 
   belongs_to :user
   has_many :attempts, dependent: :destroy
   has_many :card_reviews, dependent: :destroy
   has_many :exam_answers, dependent: :destroy
+  has_many :essay_drafts, dependent: :destroy
   has_one :end_record, class_name: "StudySession::End", dependent: :destroy
 
   validates :kind, inclusion: {in: KINDS.keys}
@@ -39,6 +40,14 @@ class StudySession < ApplicationRecord
   end
 
   def deadline = started_at + time_limit_minutes.to_i.minutes
+
+  # --- 論述の練習 ---
+  def essay? = kind == "essay"
+
+  def current_drafts
+    latest = essay_drafts.order(:saved_at, :id).group_by(&:number).transform_values(&:last)
+    (1..Essay::COUNT).map { latest[it] || essay_drafts.build(number: it) }
+  end
 
   def next_question
     answered = answered_keys

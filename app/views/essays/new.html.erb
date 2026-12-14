@@ -1,0 +1,24 @@
+<% content_for :title, "論述の練習" %>
+<h1 class="mb-4">論述の練習</h1>
+<div class="grid gap-4 lg:grid-cols-2 items-start">
+  <section class="jt-card jt-card--highlight grid gap-3">
+    <div>
+      <h2>第 2 次の論述に向けて</h2>
+      <p class="jt-muted"><%= Essay::MIN_CHARS %>〜<%= Essay::MAX_CHARS %> 字を <%= Essay::COUNT %> 問、<%= Essay::MINUTES %> 分。テーマは自分で書き入れます。書いた答案は 30 秒ごとに残します。</p>
+      <p class="jt-muted">書き終えたら「講評を頼む文」をコピーして Claude に貼ります。答案はあなたが書き、Claude は講評だけをします。</p>
+    </div>
+    <%= button_to "論述の練習を始める", essay_path, class: "jt-btn jt-btn--primary jt-btn--full", form: {data: {turbo_confirm: "#{Essay::MINUTES} 分を計ります"}} %>
+  </section>
+  <section class="jt-card grid gap-2">
+    <h2>これまで</h2>
+    <ul class="divide-y divide-line">
+      <% @past.each do |s| %>
+        <li class="py-2 flex justify-between gap-3">
+          <%= link_to "#{l(s.started_at, format: :short)} #{s.kind_label}", study_session_path(s), class: "font-semibold hover:text-brand-cyan-strong" %>
+          <span class="jt-muted"><%= s.ended? ? "書き終えた" : "途中" %></span>
+        </li>
+      <% end %>
+      <% if @past.empty? %><li class="jt-muted py-2">まだありません</li><% end %>
+    </ul>
+  </section>
+</div>

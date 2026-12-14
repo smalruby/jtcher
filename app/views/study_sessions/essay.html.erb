@@ -1,0 +1,29 @@
+<% content_for :title, "論述の練習" %>
+<% content_for :fit, true %>
+<%# 論述: 字数と自動の保存は Stimulus の essay、時間は exam-timer。保存の結果は Turbo Streams で「保存しました」だけを書き換える %>
+<%= form_with url: study_session_essay_drafts_path(@study_session), id: "essay_form", class: "flex flex-col gap-4 jt-fill",
+      data: {controller: "essay", essay_min_value: Essay::MIN_CHARS, essay_max_value: Essay::MAX_CHARS, action: "input->essay#changed"} do %>
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <h1>論述の練習 <small class="jt-muted font-normal"><%= l(@study_session.started_at, format: :short) %></small></h1>
+    <p class="tabular-nums font-bold text-brand-cyan-strong" data-controller="exam-timer"
+       data-exam-timer-deadline-value="<%= @study_session.deadline.iso8601 %>" data-exam-timer-form-value="essay_form">残り --:--</p>
+    <p id="essay_saved" class="jt-muted">まだ保存していません</p>
+    <div class="flex gap-2 lg:ml-auto">
+      <%= submit_tag "保存する", class: "jt-btn" %>
+      <%= submit_tag "書き終える", name: "finish", class: "jt-btn jt-btn--primary", data: {turbo_confirm: "書き終えます。このあとは直せません"} %>
+    </div>
+  </div>
+  <div class="grid gap-4 jt-fill lg:grid-cols-2">
+    <% @drafts.each do |d| %>
+      <section class="jt-card flex flex-col gap-2 lg:min-h-0">
+        <label class="grid gap-1">
+          <span class="text-heading">問<%= d.number %> のテーマ</span>
+          <%= text_field_tag "drafts[#{d.number}][theme]", d.theme, class: "jt-input", placeholder: "例: 情報Ⅰで、問題解決の力を育てる授業をどう組み立てるか" %>
+        </label>
+        <%= text_area_tag "drafts[#{d.number}][body]", d.body, class: "jt-input flex-1 min-h-72 lg:min-h-0 resize-none leading-relaxed",
+              "aria-label": "問#{d.number} の答案", data: {essay_target: "body"} %>
+        <p class="text-small text-sub text-right tabular-nums" data-essay-target="count"><%= d.length %> 字</p>
+      </section>
+    <% end %>
+  </div>
+<% end %>

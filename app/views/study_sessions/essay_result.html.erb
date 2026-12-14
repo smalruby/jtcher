@@ -1,0 +1,21 @@
+<% content_for :title, "論述の練習" %>
+<% content_for :fit, true %>
+<div class="jt-page-head">
+  <h1>論述の練習 <small class="jt-muted font-normal"><%= l(@study_session.started_at, format: :short) %> ・ <%= ((@study_session.end_record.ended_at - @study_session.started_at) / 60).round %> 分</small></h1>
+  <div class="flex gap-2">
+    <%# 講評を頼む文: 答案を書き直させず、講評だけを頼む %>
+    <div data-controller="clipboard" data-clipboard-text-value="<%= Essay.review_request(@drafts) %>" class="grid">
+      <button type="button" class="jt-btn jt-btn--primary" data-action="clipboard#copy" data-clipboard-target="button">講評を頼む文をコピー</button>
+    </div>
+    <%= link_to "もう一度", new_essay_path, class: "jt-btn" %>
+  </div>
+</div>
+<div class="grid gap-4 jt-fill lg:grid-cols-2">
+  <% @drafts.each do |d| %>
+    <section class="jt-card jt-scroll grid gap-2 content-start">
+      <h2>問<%= d.number %> <%= d.theme.presence || "(テーマ未記入)" %></h2>
+      <p class="text-small font-bold <%= d.length.between?(Essay::MIN_CHARS, Essay::MAX_CHARS) ? "text-ok" : "text-ng" %>"><%= d.length %> 字(<%= Essay::MIN_CHARS %>〜<%= Essay::MAX_CHARS %> 字)</p>
+      <div class="whitespace-pre-wrap leading-relaxed"><%= d.body %></div>
+    </section>
+  <% end %>
+</div>

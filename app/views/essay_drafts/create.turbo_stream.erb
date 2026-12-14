@@ -1,0 +1,2 @@
+<%# Turbo Streams: 書いている欄は書き換えず、「保存しました」だけを書き換える %>
+<%= turbo_stream.update "essay_saved" do %>保存しました <%= l(Time.current, format: "%H:%M:%S") %><% end %>

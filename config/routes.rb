@@ -24,6 +24,8 @@ Rails.application.routes.draw do
   resource :review, only: :create
   # 模試・診断を始める(kind: mock / diagnostic)
   resource :exam, only: %i[new create]
+  # 論述の練習を始める
+  resource :essay, only: %i[new create]
   # 振り返り: 20 の枠の見込みと弱いところ。枠を押すと Turbo Frame「slot_detail」にその枠の問題
   resource :reflection, only: :show do
     resources :slots, only: :show, controller: "reflections/slots"
@@ -40,6 +42,7 @@ Rails.application.routes.draw do
     end
     resource :current_question, only: :show   # Turbo Frame「question」の中身
     resources :exam_answers, only: :create     # 模試・診断で選ぶ(Turbo Streams)
+    resources :essay_drafts, only: :create     # 論述の答案を残す(Turbo Streams で「保存しました」)
     resource :submission, only: :create, controller: "exam_submissions"  # 模試・診断を提出する
     resources :questions, only: :show, param: :key, controller: "session_questions"  # 番号から開く(Turbo Frame「question」)
     resources :attempts, only: :create        # 答える(Turbo Stream で返す)
