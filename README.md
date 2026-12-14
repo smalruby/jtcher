@@ -34,9 +34,19 @@ bin/rails content:import[DIR]   # 教材パックの取り込み(DIR を省く�
 EMAIL=... PASSWORD=... NAME=... bin/rails users:create
 ```
 
+## 毎日使う(手元の Mac で動かす)
+
+試験(2027 年 5 月)までは本番には出さず、手元の Mac で動かす(docs/adr/0005)。
+
+```bash
+bin/local import ~/path/to/content   # 教材パックを取り込む(はじめと、教材を直したとき)
+bin/local user                       # 使う人を作る(EMAIL / PASSWORD / NAME を環境変数で。はじめの一度)
+bin/local                            # 動かす。Mac は http://localhost:3500、スマホは同じ Wi-Fi から http://<Mac の IP>:3500
+```
+
 ## 技術構成
 
-Rails 8.1 / Ruby 4 / SQLite / Solid Queue・Cache・Cable / Hotwire / Tailwind CSS。本番は Kamal で AWS Lightsail(`jtcher.smalruby.app`)に載せる。構成は [n-bato](https://github.com/smalruby/n-bato) にならう。設計の決定は `docs/adr/`。
+Rails 8.1 / Ruby 4 / SQLite / Solid Queue・Cache・Cable / Hotwire / Tailwind CSS。いまは手元の Mac で動かす。将来は Kamal で AWS Lightsail(`jtcher.smalruby.app`)に載せる。構成は [n-bato](https://github.com/smalruby/n-bato) にならう。設計の決定は `docs/adr/`。
 
 ## ライセンス
 
