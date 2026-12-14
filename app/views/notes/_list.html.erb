@@ -1,0 +1,11 @@
+<ul id="notes_list" class="grid gap-0.5">
+  <% notes.each do |n| %>
+    <%# Turbo Frames: 押すと右の枠「note」だけを入れ替え、アドレスも変える(turbo_action: advance) %>
+    <li><%= link_to note_path(n), data: {turbo_frame: "note", turbo_action: "advance"}, "aria-current": (n == current ? "page" : nil),
+          class: "flex flex-col min-h-12 justify-center rounded-lg px-3 hover:bg-slate-50 aria-[current=page]:bg-brand-cyan/10 aria-[current=page]:text-brand-cyan-strong" do %>
+      <% if n.chapter_number %><span class="text-caption text-sub">第<%= n.chapter_number %>章</span><% end %>
+      <span class="font-semibold"><%= n.title.sub(/\A第\d+章\s*/, "").sub(/\s*のまとめ\z/, "") %></span>
+    <% end %></li>
+  <% end %>
+  <% if notes.empty? %><li class="jt-muted">まだノートはありません(教材パックの notes/ に置いて取り込みます)</li><% end %>
+</ul>

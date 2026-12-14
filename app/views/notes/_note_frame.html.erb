@@ -7,4 +7,8 @@
   <% else %>
     <p class="jt-muted">ノートを選んでください</p>
   <% end %>
+  <%# 枠だけを入れ替えたときは、左の一覧の「いま開いているノート」の印も Turbo Stream で直す %>
+  <% unless local_assigns[:initial] %>
+    <%= turbo_stream.replace "notes_list", partial: "notes/list", locals: {notes: Note.active.ordered, current: note} %>
+  <% end %>
 <% end %>

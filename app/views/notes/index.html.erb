@@ -7,16 +7,7 @@
 <div class="grid gap-4 jt-fill lg:grid-cols-[var(--spacing-col-side)_minmax(0,1fr)]">
   <%# スマホでノートを開いているときは一覧を隠す(本文を先に) %>
   <nav class="jt-card jt-scroll <%= "hidden lg:block" if params[:key] %>" aria-label="ノートの一覧">
-    <ul class="grid gap-0.5">
-      <% @notes.each do |n| %>
-        <%# Turbo Frames: 押すと右の枠「note」だけを入れ替え、アドレスも変える(turbo_action: advance) %>
-        <li><%= link_to note_path(n), data: {turbo_frame: "note", turbo_action: "advance"}, class: "flex flex-col min-h-12 justify-center rounded-lg px-3 hover:bg-slate-50 #{"bg-brand-cyan/10 text-brand-cyan-strong" if n == @note}" do %>
-          <% if n.chapter_number %><span class="text-caption text-sub">第<%= n.chapter_number %>章</span><% end %>
-          <span class="font-semibold"><%= n.title.sub(/\A第\d+章\s*/, "").sub(/\s*のまとめ\z/, "") %></span>
-        <% end %></li>
-      <% end %>
-      <% if @notes.empty? %><li class="jt-muted">まだノートはありません(教材パックの notes/ に置いて取り込みます)</li><% end %>
-    </ul>
+    <%= render "notes/list", notes: @notes, current: @note %>
   </nav>
-  <%= render "notes/note_frame", note: @note %>
+  <%= render "notes/note_frame", note: @note, initial: true %>
 </div>

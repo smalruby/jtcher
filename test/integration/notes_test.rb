@@ -17,4 +17,14 @@ class NotesTest < ActionDispatch::IntegrationTest
     get note_path(note)
     assert_select "nav[aria-label=ノートの一覧]"
   end
+
+  test "枠だけで開いたときも、一覧の印が開いたノートに付く" do
+    first = Note.active.ordered.first
+    other = Note.create!(key: "ch10-other", title: "第10章 見本その2", chapter_number: 10, body: "# 見本その2\n本文", content_version: "test")
+    get note_path(other), headers: {"Turbo-Frame" => "note"}
+    assert_select "turbo-stream[action=replace][target=notes_list]"
+    list = Nokogiri::HTML(Nokogiri::HTML(response.body).at("turbo-stream template").inner_html)
+    assert_equal [note_path(other)], list.css("a[aria-current=page]").pluck("href")
+    assert_not_equal note_path(first), note_path(other)
+  end
 end
