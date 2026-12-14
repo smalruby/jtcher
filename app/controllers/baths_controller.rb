@@ -1,5 +1,9 @@
 # 風呂の暗記カードを始める。今日の出番のカードを決めて StudySession(kind: bath)に残す。
 class BathsController < ApplicationController
+  def new
+    @schedule = Cards::Schedule.new(Current.user)
+  end
+
   def create
     deck = Cards::Schedule.new(Current.user).deck
     if deck.empty?

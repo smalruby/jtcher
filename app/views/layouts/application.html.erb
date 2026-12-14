@@ -22,21 +22,23 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
+  <body class="<%= "lg:pl-rail pb-tabbar lg:pb-0" if authenticated? && !content_for?(:bare) %>">
     <% if authenticated? && !content_for?(:bare) %>
-      <header class="jt-header">
-        <div class="jt-header-inner">
-          <%= link_to "jtcher", root_path, class: "jt-logo" %>
-          <nav class="jt-nav flex gap-4 flex-1">
-            <%= nav_link "今日", root_path %>
-            <%= nav_link "朝の問題", new_morning_path %>
-            <%= nav_link "設定", passkeys_path %>
-          </nav>
-        </div>
-      </header>
+      <%# PC(lg 以上)は左の縦のナビ、スマホは下のタブ(docs/design-system.md「画面の大きさ」) %>
+      <nav class="jt-rail" aria-label="メニュー">
+        <%= link_to "jtcher", root_path, class: "jt-logo mb-4 px-3" %>
+        <% nav_items.each do |label, path, _short, icon| %>
+          <%= link_to path, class: "jt-rail-link", "aria-current": (nav_current?(path) ? "page" : nil) do %><%= nav_icon(icon) %><%= label %><% end %>
+        <% end %>
+      </nav>
+      <nav class="jt-tabbar" aria-label="メニュー">
+        <% nav_items.each do |_label, path, short, icon| %>
+          <%= link_to path, class: "jt-tab", "aria-current": (nav_current?(path) ? "page" : nil) do %><%= nav_icon(icon) %><%= short %><% end %>
+        <% end %>
+      </nav>
     <% end %>
-    <main class="<%= content_for?(:bare) ? "" : "jt-main" %>">
-      <%# Turbo Streams: お知らせはこの枠を書き換えて出す(flash_stream) %>
+    <main class="<%= content_for?(:bare) ? "" : (content_for?(:fit) ? "jt-main jt-main--fit" : "jt-main") %>">
+      <%# Turbo Streams: お知らせはこの枠を書き換えて出す %>
       <div id="flash"><%= render "layouts/flash" %></div>
       <%= yield %>
     </main>

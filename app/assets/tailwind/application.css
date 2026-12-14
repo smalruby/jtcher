@@ -32,38 +32,59 @@
   --font-sans: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
+  /* 文字(6 段。12px より小さくしない) */
+  --text-display: 1.75rem;  --text-display--line-height: 1.2;  --text-display--font-weight: 800;
+  --text-title: 1.25rem;    --text-title--line-height: 1.3;    --text-title--font-weight: 700;
+  --text-heading: 1.0625rem; --text-heading--line-height: 1.4; --text-heading--font-weight: 700;
+  --text-body: 1rem;        --text-body--line-height: 1.6;
+  --text-small: 0.875rem;   --text-small--line-height: 1.5;
+  --text-caption: 0.75rem;  --text-caption--line-height: 1.4;  --text-caption--font-weight: 700;
+
+  /* 画面の寸法(PC 1366×768 で縦スクロールなし、スマホは縦。docs/design-system.md) */
+  --spacing-rail: 12.5rem;      /* PC の左の縦ナビ 200px */
+  --spacing-tabbar: 4rem;       /* スマホの下のタブ 64px */
+  --spacing-col-main: 45rem;    /* PC の真ん中の列 720px */
+  --spacing-col-side: 25rem;    /* PC の右の列 400px */
+
   /* カードの影(シアンを少し含む) */
   --shadow-card: 0 4px 6px -1px rgb(2 132 199 / 0.08), 0 2px 4px -2px rgb(2 132 199 / 0.08);
 }
 
 @layer base {
   body { @apply bg-paper text-ink font-sans leading-relaxed antialiased; }
-  h1 { @apply text-xl font-bold text-brand-navy; }
-  h2 { @apply text-lg font-bold text-brand-navy; }
+  h1 { @apply text-title text-brand-navy; }
+  h2 { @apply text-heading text-brand-navy; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-brand-cyan; }
 }
 
 @layer components {
-  /* ヘッダーとナビ(スマホ優先。PC では幅を広げる) */
-  .jt-header { @apply sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-line shadow-sm; }
-  .jt-header-inner { @apply max-w-md md:max-w-3xl mx-auto px-4 h-14 flex items-center gap-3 text-sm; }
-  .jt-logo { @apply font-extrabold text-base text-brand-navy flex items-center gap-1.5; }
-  .jt-logo::before { content: "✦"; @apply text-brand-cyan text-lg; }
-  .jt-nav { @apply flex items-center gap-1 flex-1 overflow-x-auto; }
-  .jt-nav a { @apply shrink-0 px-3 py-2 rounded-full text-sub text-sm font-semibold hover:text-brand-cyan-strong hover:bg-slate-50; }
-  .jt-nav a[aria-current="page"] { @apply bg-brand-cyan/10 text-brand-cyan-strong font-bold; }
-  .jt-main { @apply max-w-md md:max-w-3xl mx-auto px-4 py-5 pb-24; }
-  .jt-stack { @apply grid gap-5; }
+  /* ナビ: PC(lg 以上)は左の縦のナビ、スマホは下のタブ */
+  .jt-logo { @apply font-extrabold text-title text-brand-navy flex items-center gap-1.5; }
+  .jt-logo::before { content: "✦"; @apply text-brand-cyan; }
+  .jt-rail { @apply hidden lg:flex fixed inset-y-0 left-0 z-20 w-rail flex-col gap-1 bg-white border-r border-line px-3 py-4; }
+  .jt-rail-link { @apply flex min-h-12 items-center gap-3 rounded-full px-3 text-sub font-semibold hover:text-brand-cyan-strong hover:bg-slate-50; }
+  .jt-rail-link[aria-current="page"] { @apply bg-brand-cyan/10 text-brand-cyan-strong font-bold; }
+  .jt-tabbar { @apply lg:hidden fixed inset-x-0 bottom-0 z-20 h-tabbar grid grid-cols-4 bg-white/95 backdrop-blur-md border-t border-line; padding-bottom: env(safe-area-inset-bottom); }
+  .jt-tab { @apply flex flex-col items-center justify-center gap-0.5 text-caption text-sub; }
+  .jt-tab[aria-current="page"] { @apply text-brand-cyan-strong; }
+
+  /* 中身。fit は PC で 1 画面(縦スクロールなし)に収める画面: 枠の中だけスクロールする */
+  .jt-main { @apply mx-auto max-w-md lg:max-w-none px-4 py-4 lg:px-6; }
+  .jt-main--fit { @apply lg:h-dvh lg:flex lg:flex-col lg:overflow-hidden; }
+  .jt-fill { @apply lg:flex-1 lg:min-h-0; }
+  .jt-scroll { @apply lg:overflow-y-auto lg:min-h-0; }
+  .jt-stack { @apply grid gap-4 content-start; }
+  .jt-page-head { @apply flex flex-wrap items-center justify-between gap-3 mb-4; }
 
   /* カード。強調は 2 種類だけ: 今日すること(highlight)と、模試・本番(exam) */
-  .jt-card { @apply bg-white border border-line rounded-2xl p-5 shadow-card; }
+  .jt-card { @apply bg-white border border-line rounded-2xl p-4 shadow-card; }
   .jt-card--highlight { @apply border-brand-cyan/30 bg-linear-to-br from-white to-cyan-50/60; }
   .jt-card--exam { @apply border-brand-orange/30 bg-linear-to-br from-white to-orange-50/50; }
   .jt-card-title { @apply flex items-center gap-2; }
-  .jt-grid { @apply grid gap-4 md:grid-cols-2; }
+  .jt-grid { @apply grid gap-4 lg:grid-cols-3; }
 
   /* 札 */
-  .jt-badge { @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold; }
+  .jt-badge { @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-caption; }
   .jt-badge--primary { @apply bg-brand-cyan/10 text-brand-cyan-strong; }
   .jt-badge--accent { @apply bg-brand-orange/10 text-brand-orange-strong; }
   .jt-badge--success { @apply bg-brand-mint/10 text-brand-mint-strong; }
@@ -71,8 +92,8 @@
   /* 数字 */
   .jt-stat-group { @apply grid grid-cols-3 gap-3; }
   .jt-stat-box { @apply bg-paper-mint rounded-xl p-3 text-center border border-teal-100; }
-  .jt-stat { @apply text-2xl font-extrabold tabular-nums text-brand-navy; }
-  .jt-muted { @apply text-sub text-sm; }
+  .jt-stat { @apply text-display tabular-nums text-brand-navy; }
+  .jt-muted { @apply text-sub text-small; }
 
   /* ボタン(押せる大きさは 48px 以上) */
   .jt-btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line bg-white px-5 py-3 font-semibold hover:bg-slate-50 active:bg-slate-100 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-sm; }
@@ -93,7 +114,7 @@
 
   /* 問題 */
   .jt-question-header { @apply flex items-center justify-between gap-2 mb-3 border-b border-line pb-2.5; }
-  .jt-stem { @apply text-base font-medium leading-relaxed text-brand-navy; }
+  .jt-stem { @apply text-body font-medium leading-relaxed text-brand-navy; }
   .jt-stem pre { @apply bg-slate-900 text-slate-100 font-mono rounded-xl p-3.5 my-3 text-sm overflow-x-auto leading-normal whitespace-pre; }
   .jt-choices { @apply grid gap-2.5 mt-4; }
   .jt-choice { @apply w-full min-h-12 text-left flex gap-3.5 items-center rounded-xl border border-line bg-white px-4 py-3.5 hover:border-brand-cyan hover:bg-sky-50/40 active:bg-sky-50 cursor-pointer; }
@@ -102,10 +123,10 @@
   .jt-choice--answer kbd { @apply border-ok bg-ok text-white; }
   .jt-choice--wrong { @apply border-ng bg-red-50/60 text-ng; }
   .jt-choice--wrong kbd { @apply border-ng bg-ng text-white; }
-  .jt-verdict-banner { @apply flex items-center gap-3 p-4 rounded-xl mt-4 font-bold text-base border; }
+  .jt-verdict-banner { @apply flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-body border; }
   .jt-verdict-banner--ok { @apply bg-emerald-50 text-ok border-emerald-200; }
   .jt-verdict-banner--ng { @apply bg-red-50 text-ng border-red-200; }
-  .jt-explanation { @apply mt-3 whitespace-pre-wrap text-sm leading-relaxed bg-slate-50 text-slate-700 rounded-xl p-4 border border-slate-100; }
+  .jt-explanation { @apply whitespace-pre-wrap text-small leading-relaxed bg-slate-50 text-slate-700 rounded-xl p-4 border border-slate-100; }
   .jt-mark { @apply w-8 h-8 rounded-full inline-flex items-center justify-center text-sm font-bold; }
   .jt-mark--ok { @apply bg-emerald-100 text-ok; }
   .jt-mark--ng { @apply bg-red-100 text-ng; }

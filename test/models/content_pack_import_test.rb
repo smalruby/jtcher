@@ -6,10 +6,10 @@ class ContentPackImportTest < ActiveSupport::TestCase
   test "見本を取り込む。2 回取り込んでも増えない" do
     pack = ContentPack::Import.new(SAMPLE).run!
     assert_equal "sample-1", pack.version
-    assert_equal 12, Question.count
+    assert_equal 13, Question.count
     assert_equal 20, Slot.count
     ContentPack::Import.new(SAMPLE).run!
-    assert_equal 12, Question.count
+    assert_equal 13, Question.count
     assert_equal 2, ContentPack.count
   end
 
@@ -21,8 +21,8 @@ class ContentPackImportTest < ActiveSupport::TestCase
       File.write("#{dir}/questions.json", JSON.generate(qs.drop(1)))
       ContentPack::Import.new(dir).run!
     end
-    assert_equal 12, Question.count
-    assert_equal 11, Question.active.count
+    assert_equal 13, Question.count
+    assert_equal 12, Question.active.count
   end
 
   test "正答が選択肢にない問題は取り込まない" do

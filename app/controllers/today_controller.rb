@@ -4,6 +4,6 @@ class TodayController < ApplicationController
   def show
     @picker = Morning::Picker.new(Current.user)
     @schedule = Cards::Schedule.new(Current.user)
-    @recent = Current.user.study_sessions.recent.includes(:attempts, :end_record).limit(5)
+    @recent = Current.user.study_sessions.recent.includes(:attempts, :end_record).limit(8)
   end
 end

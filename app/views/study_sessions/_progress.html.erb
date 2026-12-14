@@ -1,5 +1,5 @@
 <% done = study_session.attempts.size; all = study_session.question_keys.size %>
-<div id="session_progress" class="w-full sm:w-48 grid gap-1">
-  <div class="jt-progress"><span style="width: <%= all.zero? ? 0 : done * 100 / all %>%"></span></div>
-  <p class="jt-muted text-right tabular-nums"><%= done %> / <%= all %> 問 ・ 正解 <%= study_session.correct_count %></p>
+<div id="session_progress" class="flex items-center gap-3 w-full lg:w-auto lg:flex-1 lg:max-w-sm">
+  <div class="jt-progress flex-1"><span style="width: <%= all.zero? ? 0 : done * 100 / all %>%"></span></div>
+  <p class="jt-muted tabular-nums shrink-0"><%= done %> / <%= all %> 問 ・ 正解 <%= study_session.correct_count %></p>
 </div>

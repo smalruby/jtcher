@@ -1,17 +1,24 @@
-<section class="jt-card">
-  <div class="jt-question-header"><span class="jt-badge jt-badge--primary"><%= question.label %></span><span class="jt-muted"><%= question.chapter&.name %></span></div>
-  <div class="jt-stem"><%= stem_html(question.stem) %></div>
-  <%# 選ぶとすぐ送る。答えは Turbo Stream(attempts/create.turbo_stream.erb)で返る %>
-  <%= form_with url: study_session_attempts_path(study_session), class: "jt-choices" do |f| %>
-    <%= hidden_field_tag :question_id, question.id %>
-    <%= hidden_field_tag :shown_at, Time.current.to_i %>
-    <% Question::CHOICE_KEYS.each_with_index do |k, i| %>
-      <button type="submit" name="chosen" value="<%= k %>" class="jt-choice" data-answer-key="<%= i + 1 %>">
-        <kbd><%= k %></kbd><span><%= question.choices[k] %></span>
-      </button>
+<%= render layout: "current_questions/columns" do %>
+  <section class="jt-card jt-scroll">
+    <div class="jt-question-header"><span class="jt-badge jt-badge--primary"><%= question.label %></span><span class="jt-muted"><%= question.chapter&.name %></span></div>
+    <div class="jt-stem"><%= stem_html(question.stem) %></div>
+    <%# 選ぶとすぐ送る。答えは Turbo Stream(attempts/create.turbo_stream.erb)で返る %>
+    <%= form_with url: study_session_attempts_path(study_session), class: "jt-choices" do |f| %>
+      <%= hidden_field_tag :question_id, question.id %>
+      <%= hidden_field_tag :shown_at, Time.current.to_i %>
+      <% Question::CHOICE_KEYS.each_with_index do |k, i| %>
+        <button type="submit" name="chosen" value="<%= k %>" class="jt-choice" data-answer-key="<%= i + 1 %>">
+          <kbd><%= k %></kbd><span><%= question.choices[k] %></span>
+        </button>
+      <% end %>
+      <label class="jt-muted inline-flex min-h-12 items-center gap-2">
+        <%= check_box_tag :unsure, "1", false, class: "size-5 accent-brand-cyan" %> あやしい(自信がない)…選ぶ前に印を付ける
+      </label>
     <% end %>
-    <label class="jt-muted inline-flex min-h-12 items-center gap-2">
-      <%= check_box_tag :unsure, "1", false, class: "size-5 accent-brand-cyan" %> あやしい(自信がない)…選ぶ前に印を付ける
-    </label>
-  <% end %>
-</section>
+  </section>
+  <aside class="hidden lg:grid jt-card content-start gap-2 text-small text-sub">
+    <p class="text-heading text-ink">答えると、ここに正誤と解説が出ます</p>
+    <p>キーボードの <kbd>1</kbd>〜<kbd>4</kbd> で ア〜エ を選びます。<kbd>Enter</kbd> で次の問題へ。</p>
+    <p>自信がないときは、選ぶ前に「あやしい」に印を付けます。3 日後と 10 日後にもう一度出ます。</p>
+  </aside>
+<% end %>

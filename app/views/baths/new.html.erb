@@ -1,0 +1,19 @@
+<% content_for :title, "暗記カード" %>
+<div class="jt-stack lg:max-w-col-main">
+  <section class="jt-card jt-card--highlight grid gap-4">
+    <div>
+      <h1>風呂の暗記カード</h1>
+      <p class="jt-muted">出番 <%= @schedule.due_count %> 枚 ＋ 新しいカード <%= [@schedule.new_today_left, @schedule.states.count(&:new?)].min %> 枚(1 日 <%= Cards::Schedule::NEW_PER_DAY %> 枚まで)。始めると暗い画面になります。</p>
+    </div>
+    <%= button_to "暗記カードを始める", bath_path, class: "jt-btn jt-btn--primary jt-btn--full" %>
+  </section>
+  <section class="jt-card">
+    <h2>箱ごとの枚数</h2>
+    <% counts = @schedule.box_counts %>
+    <ul class="mt-3 grid grid-cols-6 gap-2 text-center">
+      <% [[0, "新しい"], [1, "翌日"], [2, "3 日"], [3, "7 日"], [4, "14 日"], [5, "30 日"]].each do |box, label| %>
+        <li class="jt-stat-box p-2"><p class="text-heading tabular-nums"><%= counts[box].to_i %></p><p class="text-caption text-sub"><%= label %></p></li>
+      <% end %>
+    </ul>
+  </section>
+</div>

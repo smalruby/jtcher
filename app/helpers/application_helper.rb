@@ -1,5 +1,28 @@
 module ApplicationHelper
-  def nav_link(label, path)
-    link_to label, path, "aria-current": (current_page?(path) ? "page" : nil)
+  # メニュー: [PC の名前, 行き先, スマホのタブの名前, アイコン]。振り返りができたら、スマホの 4 つ目は振り返りにする(設定は今日の画面から)
+  def nav_items
+    [
+      ["今日", root_path, "今日", :today],
+      ["朝の問題", new_morning_path, "問題", :question],
+      ["暗記カード", new_bath_path, "カード", :cards],
+      ["設定", passkeys_path, "設定", :settings]
+    ]
+  end
+
+  def nav_current?(path)
+    path == root_path ? current_page?(path) : request.path.start_with?(path.sub(%r{/new\z}, ""))
+  end
+
+  # 線のアイコン(24px の枠、currentColor)。絵文字は使わない(docs/design-system.md)
+  NAV_ICONS = {
+    today: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    question: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    cards: '<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>',
+    settings: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'
+  }.freeze
+
+  def nav_icon(name)
+    tag.svg(NAV_ICONS.fetch(name).html_safe, viewBox: "0 0 24 24", class: "size-6 shrink-0", fill: "none", stroke: "currentColor",
+      "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": true)
   end
 end

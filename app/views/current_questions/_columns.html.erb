@@ -1,0 +1,4 @@
+<%# PC は 2 列(左に問題、右に正誤と解説)。それぞれの枠の中だけスクロールする。スマホは縦に並べる %>
+<div class="grid gap-4 lg:h-full lg:grid-cols-[minmax(0,1fr)_var(--spacing-col-side)]">
+  <%= yield %>
+</div>

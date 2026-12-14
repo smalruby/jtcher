@@ -1,22 +1,35 @@
-<section class="jt-card">
-  <div class="jt-question-header"><span class="jt-badge jt-badge--primary"><%= question.label %></span><span class="jt-muted"><%= question.chapter&.name %></span></div>
-  <div class="jt-stem"><%= stem_html(question.stem) %></div>
-  <ul class="jt-choices">
-    <% Question::CHOICE_KEYS.each do |k| %>
-      <li class="jt-choice <%= "jt-choice--answer" if k == question.answer %> <%= "jt-choice--wrong" if k == attempt.chosen && !attempt.correct? %>">
-        <kbd><%= k %></kbd><span><%= question.choices[k] %></span>
-      </li>
+<%= render layout: "current_questions/columns" do %>
+  <section class="jt-card jt-scroll">
+    <div class="jt-question-header"><span class="jt-badge jt-badge--primary"><%= question.label %></span><span class="jt-muted"><%= question.chapter&.name %></span></div>
+    <div class="jt-stem"><%= stem_html(question.stem) %></div>
+    <%# スマホは選んだものと正解だけ残し、ほかは畳む(docs/design-system.md「答えたあと」) %>
+    <% shown = [question.answer, attempt.chosen].uniq %>
+    <ul class="jt-choices">
+      <% Question::CHOICE_KEYS.each do |k| %>
+        <li class="jt-choice <%= "jt-choice--answer" if k == question.answer %> <%= "jt-choice--wrong" if k == attempt.chosen && !attempt.correct? %> <%= "hidden lg:flex" unless shown.include?(k) %>">
+          <kbd><%= k %></kbd><span><%= question.choices[k] %></span>
+        </li>
+      <% end %>
+    </ul>
+    <details class="lg:hidden mt-2">
+      <summary class="jt-muted min-h-12 flex items-center cursor-pointer">ほかの選択肢を見る</summary>
+      <ul class="jt-choices mt-0">
+        <% (Question::CHOICE_KEYS - shown).each do |k| %>
+          <li class="jt-choice"><kbd><%= k %></kbd><span><%= question.choices[k] %></span></li>
+        <% end %>
+      </ul>
+    </details>
+  </section>
+  <aside class="flex flex-col gap-3 lg:min-h-0">
+    <p class="jt-verdict-banner <%= attempt.correct? ? "jt-verdict-banner--ok" : "jt-verdict-banner--ng" %>" role="status">
+      <span class="text-title" aria-hidden="true"><%= attempt.correct? ? "○" : "×" %></span>
+      <span><%= attempt.correct? ? "正解" : "不正解(正解は #{question.answer})" %><%= "・あやしい印つき" if attempt.unsure? %></span>
+    </p>
+    <% if question.explanation.present? %>
+      <%# 長い解説は、この枠の中だけスクロールする %>
+      <div class="jt-explanation max-h-[40vh] overflow-y-auto lg:max-h-none lg:flex-1 lg:min-h-0"><%= question.explanation %></div>
     <% end %>
-  </ul>
-  <p class="jt-verdict-banner <%= attempt.correct? ? "jt-verdict-banner--ok" : "jt-verdict-banner--ng" %>" role="status">
-    <span class="text-2xl" aria-hidden="true"><%= attempt.correct? ? "○" : "×" %></span>
-    <span><%= attempt.correct? ? "正解" : "不正解(正解は #{question.answer})" %><%= "・あやしい印つき" if attempt.unsure? %></span>
-  </p>
-  <% if question.explanation.present? %>
-    <div class="jt-explanation"><%= question.explanation %></div>
-  <% end %>
-  <div class="mt-4 flex justify-end">
-    <%# Turbo Frames: このリンクは枠「question」の中だけを次の問題に入れ替える %>
-    <%= link_to "次へ(Enter)", study_session_current_question_path(study_session), class: "jt-btn jt-btn--primary", data: {answer_keys_next: true} %>
-  </div>
-</section>
+    <%# Turbo Frames: このリンクは枠「question」の中だけを次の問題に入れ替える。スマホではタブの上に貼り付ける %>
+    <%= link_to "次へ(Enter)", study_session_current_question_path(study_session), class: "jt-btn jt-btn--primary jt-btn--full sticky bottom-[calc(var(--spacing-tabbar)+0.5rem)] lg:static shadow-card", data: {answer_keys_next: true} %>
+  </aside>
+<% end %>

@@ -11,7 +11,7 @@
     </section>
     <section class="jt-card">
       <h2>問題集の 1 周目</h2>
-      <ul class="mt-3 grid gap-2 text-sm">
+      <ul class="mt-3 grid gap-1.5 text-small">
         <% @chapters.each do |c| %>
           <% done = @answered_by_chapter[c.number].to_i; all = @questions_by_chapter[c.number].to_i %>
           <li class="grid grid-cols-[4.5em_minmax(0,1fr)_4.5em] items-center gap-2">

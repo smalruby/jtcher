@@ -1,14 +1,15 @@
 <% content_for :title, @study_session.kind_label %>
+<% content_for :fit, true %>
 <%# キーボード(1〜4 で答える、Enter で次へ)は Stimulus の answer-keys。枠の中身が入れ替わっても効く %>
-<div class="jt-stack" data-controller="answer-keys" data-action="keydown@window->answer-keys#press">
-  <div class="flex flex-wrap items-center justify-between gap-3">
+<div class="flex flex-col gap-4 jt-fill" data-controller="answer-keys" data-action="keydown@window->answer-keys#press">
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
     <h1><%= @study_session.kind_label %> <small class="jt-muted font-normal"><%= l(@study_session.started_at, format: :short) %></small></h1>
     <%= render "study_sessions/progress", study_session: @study_session %>
+    <%= render "study_sessions/tally", study_session: @study_session %>
   </div>
-  <%= render "study_sessions/tally", study_session: @study_session %>
 
   <%# Turbo Frames: 問題はこの枠の中だけで入れ替わる。答えると Turbo Stream で、次へを押すと枠の中の移動で %>
-  <%= turbo_frame_tag "question" do %>
+  <%= turbo_frame_tag "question", class: "block jt-fill" do %>
     <%= render "current_questions/frame_body", study_session: @study_session, question: @question %>
   <% end %>
 </div>
