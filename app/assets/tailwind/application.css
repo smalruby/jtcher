@@ -78,11 +78,12 @@
 
   /* ノートの中身(Markdown) */
   .jt-note { @apply grid gap-3 text-body; }
-  .jt-note h2 { @apply text-title; }
-  .jt-note h3 { @apply text-heading mt-2; }
+  .jt-note h2 { @apply text-heading mt-3 pt-3 border-t border-line; }
+  .jt-note h2.jt-note-title { @apply text-title mt-0 pt-0 border-0; }
+  .jt-note h3 { @apply text-body font-bold mt-1; }
   .jt-note ul { @apply list-disc pl-6 grid gap-1; }
   .jt-note ol { @apply list-decimal pl-6 grid gap-1; }
-  .jt-note table { @apply border-collapse text-small; }
+  .jt-note table { @apply block overflow-x-auto border-collapse text-small; }
   .jt-note th, .jt-note td { @apply border border-line px-2 py-1 text-left; }
   .jt-note th { @apply bg-slate-50; }
   .jt-note code { @apply font-mono text-small bg-slate-100 rounded px-1; }
