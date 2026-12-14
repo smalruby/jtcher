@@ -1,0 +1,51 @@
+<% content_for :title, "振り返り" %>
+<% content_for :fit, true %>
+<div class="jt-page-head">
+  <h1>振り返り</h1>
+  <p class="jt-muted">
+    見込み <b class="text-ink tabular-nums"><%= number_with_precision(@meter.expected_score, precision: 1) %></b> / 20 問
+    ・ 合格(<%= PassMeter::PASS_LINE %> 問以上)の見込み <b class="text-ink tabular-nums"><%= number_to_percentage(@meter.probability * 100, precision: 0) %></b>
+    ・ 目標 <%= PassMeter::TARGET %> 問
+  </p>
+</div>
+
+<div class="grid gap-4 jt-fill lg:grid-cols-[minmax(0,1fr)_var(--spacing-col-side)]">
+  <section class="jt-card jt-scroll flex flex-col gap-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2>本番の 20 問の枠</h2>
+      <p class="text-caption text-sub flex gap-3">
+        <span><i class="jt-slot-key jt-slot--weak"></i>60% 未満</span><span><i class="jt-slot-key jt-slot--fair"></i>80% 未満</span><span><i class="jt-slot-key jt-slot--good"></i>80% 以上</span>
+      </p>
+    </div>
+    <ol class="grid grid-cols-4 lg:grid-cols-5 gap-2 lg:flex-1 lg:auto-rows-fr">
+      <% @meter.slots.each do |e| %>
+        <li class="contents"><%= render "reflections/tile", estimate: e %></li>
+      <% end %>
+    </ol>
+    <p class="text-caption text-sub">見込みは、その枠の問題の記録から計算します(新しい記録ほど重く、記録が少ないときははじめの見込みに寄せる)。問1〜問15 は教職、問16〜問20 は情報。</p>
+  </section>
+
+  <%= turbo_frame_tag "slot_detail", class: "flex flex-col gap-3 lg:min-h-0" do %>
+    <section class="jt-card">
+      <h2>弱いところ</h2>
+      <ol class="mt-2 grid gap-1">
+        <% @meter.weakest.each do |e| %>
+          <li><%= link_to reflection_slot_path(e.slot.number), class: "flex justify-between gap-3 min-h-10 items-center hover:text-brand-cyan-strong" do %>
+            <span class="truncate">問<%= e.slot.number %> <%= e.slot.name %></span><b class="tabular-nums text-ng shrink-0"><%= (e.probability * 100).round %>%</b>
+          <% end %></li>
+        <% end %>
+      </ol>
+    </section>
+    <section class="jt-card jt-scroll lg:flex-1">
+      <h2>最近まちがえた問題</h2>
+      <ul class="mt-2 grid gap-1 text-small">
+        <% @missed.each do |a| %>
+          <li><%= link_to question_path(a.question), data: {turbo_frame: "_top"}, class: "flex justify-between gap-3 min-h-10 items-center hover:text-brand-cyan-strong" do %>
+            <span class="truncate"><%= a.question.label %> <%= a.question.chapter&.name %></span><span class="jt-muted shrink-0"><%= l(a.answered_at, format: :short) %></span>
+          <% end %></li>
+        <% end %>
+        <% if @missed.empty? %><li class="jt-muted">まだありません</li><% end %>
+      </ul>
+    </section>
+  <% end %>
+</div>

@@ -1,0 +1,18 @@
+<%= turbo_frame_tag "slot_detail", class: "flex flex-col gap-3 lg:min-h-0" do %>
+  <section class="jt-card jt-scroll lg:flex-1 flex flex-col gap-2">
+    <div class="flex items-center justify-between gap-2">
+      <h2>問<%= @estimate.slot.number %> <%= @estimate.slot.name %></h2>
+      <%= link_to "戻る", reflection_path, class: "jt-muted underline underline-offset-4 shrink-0" %>
+    </div>
+    <p class="jt-muted">見込み <b class="text-ink"><%= (@estimate.probability * 100).round %>%</b> ・ 解いた <%= @estimate.attempts %> 回(正解 <%= @estimate.correct %>)</p>
+    <ul class="grid gap-1 text-small lg:overflow-y-auto lg:min-h-0">
+      <% @questions.each do |q| %>
+        <% a = @last[q.id] %>
+        <li><%= link_to question_path(q), data: {turbo_frame: "_top"}, class: "flex justify-between gap-3 min-h-10 items-center hover:text-brand-cyan-strong" do %>
+          <span class="truncate"><%= q.label %></span>
+          <b class="shrink-0 <%= a.nil? ? "text-sub font-normal" : (a.correct? ? "text-ok" : "text-ng") %>"><%= a.nil? ? "まだ" : (a.correct? ? "○" : "×") %></b>
+        <% end %></li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

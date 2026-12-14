@@ -33,6 +33,7 @@
       </nav>
       <nav class="jt-tabbar" aria-label="メニュー">
         <% nav_items.each do |_label, path, short, icon| %>
+          <% next unless short %>
           <%= link_to path, class: "jt-tab", "aria-current": (nav_current?(path) ? "page" : nil) do %><%= nav_icon(icon) %><%= short %><% end %>
         <% end %>
       </nav>

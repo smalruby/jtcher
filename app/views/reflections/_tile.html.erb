@@ -1,0 +1,9 @@
+<% pct = (estimate.probability * 100).round %>
+<%# Turbo Frames: 押すと右の枠「slot_detail」だけにこの枠の問題を出す %>
+<%= link_to reflection_slot_path(estimate.slot.number), data: {turbo_frame: "slot_detail"},
+      class: "jt-slot jt-slot--#{estimate.level}", title: estimate.slot.name do %>
+  <span class="text-caption">問<%= estimate.slot.number %></span>
+  <span class="text-heading tabular-nums"><%= pct %>%</span>
+  <span class="text-caption font-normal truncate w-full"><%= estimate.slot.name %></span>
+  <span class="text-caption font-normal opacity-80 tabular-nums"><%= estimate.attempts.zero? ? "まだ" : "#{estimate.correct}/#{estimate.attempts}" %></span>
+<% end %>

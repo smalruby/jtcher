@@ -1,0 +1,30 @@
+<% content_for :title, @question.label %>
+<% content_for :fit, true %>
+<div class="jt-page-head">
+  <h1><%= @question.label %> <span class="jt-muted font-normal"><%= @question.chapter&.name %></span></h1>
+  <%= link_to "振り返りへ", reflection_path, class: "jt-btn" %>
+</div>
+<div class="grid gap-4 jt-fill lg:grid-cols-[minmax(0,1fr)_var(--spacing-col-side)]">
+  <section class="jt-card jt-scroll">
+    <div class="jt-stem"><%= stem_html(@question.stem) %></div>
+    <ul class="jt-choices">
+      <% Question::CHOICE_KEYS.each do |k| %>
+        <li class="jt-choice <%= "jt-choice--answer" if k == @question.answer %>"><kbd><%= k %></kbd><span><%= @question.choices[k] %></span></li>
+      <% end %>
+    </ul>
+  </section>
+  <aside class="flex flex-col gap-3 lg:min-h-0">
+    <% if @question.explanation.present? %>
+      <div class="jt-explanation overflow-y-auto lg:flex-1 lg:min-h-0"><%= @question.explanation %></div>
+    <% end %>
+    <section class="jt-card">
+      <h2>これまでの記録</h2>
+      <ul class="mt-2 grid gap-1 text-small">
+        <% @attempts.each do |a| %>
+          <li class="flex justify-between"><span><%= l(a.answered_at, format: :short) %> <%= a.study_session.kind_label %></span><span class="<%= a.correct? ? "text-ok" : "text-ng" %> font-bold"><%= a.correct? ? "○" : "× #{a.chosen}" %><%= " あやしい" if a.unsure? %></span></li>
+        <% end %>
+        <% if @attempts.empty? %><li class="jt-muted">まだ解いていません</li><% end %>
+      </ul>
+    </section>
+  </aside>
+</div>

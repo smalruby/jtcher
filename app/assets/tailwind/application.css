@@ -76,6 +76,13 @@
   .jt-stack { @apply grid gap-4 content-start; }
   .jt-page-head { @apply flex flex-wrap items-center justify-between gap-3 mb-4; }
 
+  /* 振り返りの 20 の枠 */
+  .jt-slot { @apply flex flex-col items-start justify-between gap-0.5 rounded-xl border p-2 min-h-20 font-bold hover:ring-2 hover:ring-brand-cyan/40; }
+  .jt-slot--weak { @apply bg-red-50 border-red-200 text-ng; }
+  .jt-slot--fair { @apply bg-amber-50 border-amber-200 text-amber-800; }
+  .jt-slot--good { @apply bg-emerald-50 border-emerald-200 text-brand-mint-strong; }
+  .jt-slot-key { @apply inline-block size-3 rounded-sm border mr-1 align-[-1px]; }
+
   /* カード。強調は 2 種類だけ: 今日すること(highlight)と、模試・本番(exam) */
   .jt-card { @apply bg-white border border-line rounded-2xl p-4 shadow-card; }
   .jt-card--highlight { @apply border-brand-cyan/30 bg-linear-to-br from-white to-cyan-50/60; }

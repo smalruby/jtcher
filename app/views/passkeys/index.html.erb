@@ -1,11 +1,15 @@
 <% content_for :title, "設定" %>
-<div class="jt-stack lg:max-w-col-main">
-  <h1>設定</h1>
+<h1 class="mb-4">設定</h1>
+<div class="grid gap-4 lg:grid-cols-2 items-start">
+<div class="jt-stack">
+
   <section class="jt-card grid gap-3">
     <h2>出題の順番</h2>
     <p class="jt-muted">朝の問題で、新しい問題をどの順に出すか。復習の問題は、いつも先に出ます。</p>
     <%= render "courses/form", user: Current.user %>
   </section>
+</div>
+<div class="jt-stack">
 
   <% unless @verified %>
     <section class="jt-card grid gap-2" data-controller="passkey" data-passkey-mode-value="get"
@@ -46,4 +50,5 @@
     <p class="jt-muted">この端末からログアウトします。記録は消えません。</p>
     <%= button_to "ログアウト", session_path, method: :delete, class: "jt-btn jt-btn--full" %>
   </section>
+</div>
 </div>
