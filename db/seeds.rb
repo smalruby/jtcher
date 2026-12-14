@@ -5,4 +5,7 @@ return if Rails.env.production?
 ContentPack::Import.new(Rails.root.join("db/sample_content")).run!
 path = Rails.root.join("tmp/dev_password")
 File.write(path, SecureRandom.alphanumeric(16)) unless path.exist?
-User.find_or_create_by!(email_address: "ai@example.com") { it.password = path.read.strip; it.name = "見本" }
+User.find_or_create_by!(email_address: "ai@example.com") {
+  it.password = path.read.strip
+  it.name = "見本"
+}

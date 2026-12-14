@@ -41,3 +41,4 @@
 /content/
 /tmp/dev_password
 .private-patterns
+/log/local.out

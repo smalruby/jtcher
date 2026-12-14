@@ -10,7 +10,7 @@
 
 ## 問題データについて
 
-**問題集などの教材はこのリポジトリに入れない。** 教材は「教材パック」(問題・暗記カード・ノートの JSON と Markdown)にして非公開の置き場所から取り込む。リポジトリには、仕組みを試すための架空の見本(`db/sample_content/`)だけを置く。教材パックの形は `docs/content-pack.md`。
+**問題集などの教材はこのリポジトリに入れない。** 教材は「教材パック」(問題・暗記カード・ノートの JSON と Markdown)にして非公開の置き場所から取り込む。リポジトリには、仕組みを試すための架空の見本(`db/sample_content/`)だけを置く。コミットの前(pre-commit フック)と CI で `bin/check-private` が鍵や個人情報らしい形を調べ、手元では教材の文の断片(`.private-patterns`、git 管理外)も調べる。教材パックの形は `docs/content-pack.md`。
 
 ## Hotwire(Turbo)の見本として
 
@@ -30,6 +30,8 @@ bin/setup --skip-server
 bin/rails db:seed          # 見本の教材と、架空の利用者 ai@example.com(パスワードは tmp/dev_password)
 bin/dev                    # http://localhost:3000
 bin/rails test
+bundle exec standardrb && bin/brakeman --no-pager
+bin/check-private --install-hook   # はじめの一度
 bin/rails content:import[DIR]   # 教材パックの取り込み(DIR を省くと見本)
 EMAIL=... PASSWORD=... NAME=... bin/rails users:create
 ```
