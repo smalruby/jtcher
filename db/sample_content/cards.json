@@ -1,6 +1,6 @@
 [
  {
-  "key": "card-001",
+  "key": "sample-card-001",
   "chapter": 9,
   "slot": 18,
   "position": 1,
@@ -8,7 +8,7 @@
   "back": "13"
  },
  {
-  "key": "card-002",
+  "key": "sample-card-002",
   "chapter": 9,
   "slot": 18,
   "position": 2,
@@ -16,7 +16,7 @@
   "back": "8 ビット"
  },
  {
-  "key": "card-003",
+  "key": "sample-card-003",
   "chapter": 9,
   "slot": 18,
   "position": 3,
@@ -24,7 +24,7 @@
   "back": "-1 から 1 まで"
  },
  {
-  "key": "card-004",
+  "key": "sample-card-004",
   "chapter": 9,
   "slot": 18,
   "position": 4,

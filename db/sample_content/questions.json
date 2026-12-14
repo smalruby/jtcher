@@ -1,6 +1,6 @@
 [
  {
-  "key": "book-001",
+  "key": "sample-001",
   "source": "book",
   "chapter": 1,
   "slots": [
@@ -21,7 +21,7 @@
   ]
  },
  {
-  "key": "book-002",
+  "key": "sample-002",
   "source": "book",
   "chapter": 2,
   "slots": [
@@ -42,7 +42,7 @@
   ]
  },
  {
-  "key": "book-003",
+  "key": "sample-003",
   "source": "book",
   "chapter": 3,
   "slots": [
@@ -63,7 +63,7 @@
   ]
  },
  {
-  "key": "book-004",
+  "key": "sample-004",
   "source": "book",
   "chapter": 4,
   "slots": [
@@ -84,7 +84,7 @@
   ]
  },
  {
-  "key": "book-005",
+  "key": "sample-005",
   "source": "book",
   "chapter": 5,
   "slots": [
@@ -105,7 +105,7 @@
   ]
  },
  {
-  "key": "book-006",
+  "key": "sample-006",
   "source": "book",
   "chapter": 6,
   "slots": [
@@ -126,7 +126,7 @@
   ]
  },
  {
-  "key": "book-007",
+  "key": "sample-007",
   "source": "book",
   "chapter": 7,
   "slots": [
@@ -147,7 +147,7 @@
   ]
  },
  {
-  "key": "book-008",
+  "key": "sample-008",
   "source": "book",
   "chapter": 8,
   "slots": [
@@ -168,7 +168,7 @@
   ]
  },
  {
-  "key": "book-009",
+  "key": "sample-009",
   "source": "book",
   "chapter": 9,
   "slots": [
@@ -189,7 +189,7 @@
   ]
  },
  {
-  "key": "book-010",
+  "key": "sample-010",
   "source": "book",
   "chapter": 9,
   "slots": [
@@ -210,7 +210,7 @@
   ]
  },
  {
-  "key": "book-011",
+  "key": "sample-011",
   "source": "book",
   "chapter": 10,
   "slots": [
@@ -231,7 +231,7 @@
   ]
  },
  {
-  "key": "book-012",
+  "key": "sample-012",
   "source": "book",
   "chapter": 10,
   "slots": [
