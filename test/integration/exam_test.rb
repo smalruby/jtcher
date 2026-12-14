@@ -44,4 +44,14 @@ class ExamTest < ActionDispatch::IntegrationTest
     post study_session_exam_answers_path(s), params: {question_id: q2.id, chosen: "ア"}, as: :turbo_stream
     assert_equal 0, s.exam_answers.where(question: q2).count
   end
+
+  test "週テスト: 20 の枠から 1 問ずつと、弱い枠から多めに。105 分" do
+    post exam_path, params: {kind: "weekly_test"}
+    s = @user.study_sessions.last
+    assert_equal "weekly_test", s.kind
+    assert_equal 105, s.time_limit_minutes
+    one_each = Exam::Picker.new(@user).pick(per_slot: 1).size
+    assert_operator s.question_keys.size, :>=, one_each
+    assert_equal s.question_keys.uniq, s.question_keys
+  end
 end

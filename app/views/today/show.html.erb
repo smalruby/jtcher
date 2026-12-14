@@ -43,6 +43,12 @@
       </div>
       <%= button_to "暗記カードを始める", bath_path, class: "jt-btn jt-btn--full" %>
     </section>
+    <% if Date.current.sunday? %>
+      <section class="jt-card jt-card--exam grid gap-3">
+        <div><h2>週テスト</h2><p class="jt-muted">日曜の 30 問 105 分。弱い枠を多めに出します</p></div>
+        <%= link_to "週テストへ", new_exam_path, class: "jt-btn jt-btn--accent jt-btn--full" %>
+      </section>
+    <% end %>
   </div>
 
   <%# Turbo Frames: 数字は別のリクエストで遅れて読み込む(loading: :lazy で見えたときに)。refresh: :morph で、描き直しのときに中身も取り直す %>

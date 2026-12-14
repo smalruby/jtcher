@@ -6,7 +6,7 @@ module ApplicationHelper
       ["朝の問題", new_morning_path, "問題", :question],
       ["暗記カード", new_bath_path, "カード", :cards],
       ["振り返り", reflection_path, "振り返り", :reflection],
-      ["模試・診断", new_exam_path, nil, :exam],
+      ["テスト・模試", new_exam_path, nil, :exam],
       ["設定", passkeys_path, nil, :settings]
     ]
   end
