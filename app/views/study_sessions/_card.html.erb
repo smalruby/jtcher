@@ -8,7 +8,7 @@
     <span><%= card.front %></span>
   </label>
   <div class="hidden peer-checked:block px-6 pb-4 text-center text-xl text-cyan-200 leading-relaxed"><%= card.back %></div>
-  <p class="peer-checked:hidden text-center text-slate-500 pb-4 tabular-nums" data-reveal-timer-target="hint" aria-live="polite">叩くと答え</p>
+  <p class="peer-checked:hidden text-center text-cyan-300 font-bold pb-4 tabular-nums" data-reveal-timer-target="hint" aria-live="polite">叩くと答え</p>
   <div class="jt-bath-buttons">
     <%= button_to "まだ", study_session_card_reviews_path(study_session), params: {card_id: card.id, result: "forgot"},
           class: "jt-bath-btn-ng", form_class: "contents" %>

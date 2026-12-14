@@ -1,7 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
 
 // 暗記カードの答えを出す時間。
-// はじめの 5 秒は叩けない(表をきちんと読む)。そのあと 10 秒数えて、叩かなくても答えを出す。叩けばすぐ出す。
+// はじめの 5 秒は叩けない(表をきちんと読む)。その間は案内を出さない(叩いても出ないので、こわれていると思わせない)。
+// 叩けるようになったら、案内を動きをつけて出し、10 秒数えて、叩かなくても答えを出す。叩けばすぐ出す。
 // 答えを出すのはチェックボックス(peer)なので、JavaScript が動かないときは、いつでも叩いて出せる。
 export default class extends Controller {
   static targets = ["toggle", "hint"]
@@ -38,8 +39,14 @@ export default class extends Controller {
   }
 
   render() {
-    this.hintTarget.textContent = this.phase === "lock"
-      ? `よく読んで… あと ${this.left} 秒で叩けます`
-      : `叩くと答え(${this.left} 秒で自動で出ます)`
+    if (this.phase === "lock") {
+      this.hintTarget.classList.add("invisible")
+      return
+    }
+    if (this.hintTarget.classList.contains("invisible")) {
+      this.hintTarget.classList.remove("invisible")
+      this.hintTarget.classList.add("jt-bath-hint-in")
+    }
+    this.hintTarget.textContent = `叩くと答え(${this.left} 秒で自動で出ます)`
   }
 }

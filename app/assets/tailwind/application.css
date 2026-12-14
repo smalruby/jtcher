@@ -145,9 +145,15 @@
   .jt-bath-face { @apply flex-1 flex flex-col items-center justify-center px-6 text-center text-2xl font-bold leading-relaxed; }
   .jt-bath-buttons { @apply h-[40vh] grid grid-cols-2 gap-3 p-3 bg-slate-900/60 border-t border-slate-800; }
   .jt-bath-buttons button { @apply w-full h-full rounded-2xl text-2xl font-bold active:scale-95 motion-reduce:active:scale-100; }
+  /* 叩けるようになった合図: 下からふわっと出て、2 回明るくなる。動きを減らす設定のときは出すだけ */
+  .jt-bath-hint-in { animation: jt-hint-in 0.5s ease-out, jt-hint-glow 0.8s ease-in-out 0.5s 2; }
+  @media (prefers-reduced-motion: reduce) { .jt-bath-hint-in { animation: none; } }
   .jt-bath-btn-ok { @apply bg-emerald-700 text-white; }
   .jt-bath-btn-ng { @apply bg-slate-700 text-slate-100; }
 
   .jt-signin { @apply max-w-sm mx-auto mt-16 grid gap-4; }
   .jt-error { @apply text-ng text-sm; }
 }
+
+@keyframes jt-hint-in { from { opacity: 0; transform: translateY(12px) scale(0.95); } to { opacity: 1; transform: none; } }
+@keyframes jt-hint-glow { 50% { color: #ffffff; text-shadow: 0 0 12px rgba(103, 232, 249, 0.9); } }
