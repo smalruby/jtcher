@@ -1,0 +1,21 @@
+<%# 今週の計画との差: 毎日、朝の問題(●)と暗記カード(●)。まだ来ていない日は薄く %>
+<section class="jt-card grid gap-2">
+  <div class="flex items-baseline justify-between gap-2">
+    <h2>今週</h2>
+    <p class="jt-muted"><%= week.missed.zero? ? "計画どおり" : "計画より #{week.missed} 回少ない" %></p>
+  </div>
+  <table class="w-full text-center text-small tabular-nums">
+    <thead><tr><th class="w-16"></th><% week.days.each do |d| %><th class="text-caption <%= "text-brand-cyan-strong" if d.date == Date.current %>"><%= l(d.date, format: "%a") %></th><% end %></tr></thead>
+    <tbody>
+      <% [[:morning, "朝"], [:bath, "カード"]].each do |key, label| %>
+        <tr>
+          <th class="text-left text-caption text-sub font-normal"><%= label %></th>
+          <% week.days.each do |d| %>
+            <td><span class="inline-block size-3.5 rounded-full <%= d.future? ? "bg-slate-100" : (d.public_send(key) ? "bg-brand-mint" : "border-2 border-ng/50") %>"
+                      title="<%= l(d.date, format: :short) %> <%= label %> <%= d.future? ? "" : (d.public_send(key) ? "した" : "していない") %>"></span></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</section>

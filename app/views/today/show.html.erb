@@ -43,6 +43,7 @@
       </div>
       <%= button_to "暗記カードを始める", bath_path, class: "jt-btn jt-btn--full" %>
     </section>
+    <%= render "today/week", week: @week %>
     <% if Date.current.sunday? %>
       <section class="jt-card jt-card--exam grid gap-3">
         <div><h2>週テスト</h2><p class="jt-muted">日曜の 30 問 105 分。弱い枠を多めに出します</p></div>

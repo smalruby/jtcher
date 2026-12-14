@@ -10,6 +10,7 @@ class TodayController < ApplicationController
     @morning_count = latest.size
     @morning_correct = latest.count(&:correct?)
     @to_review = latest.count(&:needs_review?)
+    @week = WeekPlan.new(Current.user)
     @recent = Current.user.study_sessions.recent.includes(:attempts, :end_record).limit(8)
   end
 end
