@@ -10,7 +10,7 @@ module ApplicationHelper
   end
 
   def nav_current?(path)
-    path == root_path ? current_page?(path) : request.path.start_with?(path.sub(%r{/new\z}, ""))
+    (path == root_path) ? current_page?(path) : request.path.start_with?(path.sub(%r{/new\z}, ""))
   end
 
   # 線のアイコン(24px の枠、currentColor)。絵文字は使わない(docs/design-system.md)
