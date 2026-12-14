@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_110000) do
   create_table "attempts", force: :cascade do |t|
     t.integer "study_session_id", null: false
     t.integer "question_id", null: false
@@ -112,6 +112,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_100000) do
     t.json "by_slot", default: {}, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["user_id"], name: "index_pass_estimates_on_user_id"
   end
 
   create_table "passkeys", force: :cascade do |t|
@@ -205,6 +207,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_100000) do
   add_foreign_key "card_reviews", "study_sessions"
   add_foreign_key "exam_answers", "questions"
   add_foreign_key "exam_answers", "study_sessions"
+  add_foreign_key "pass_estimates", "users"
   add_foreign_key "passkeys", "users"
   add_foreign_key "sessions", "users"
   add_foreign_key "study_session_ends", "study_sessions"

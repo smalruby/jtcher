@@ -34,4 +34,12 @@ class PassMeterTest < ActiveSupport::TestCase
     assert_in_delta 1.0, meter.probability, 1e-9
     assert_in_delta 20.0, meter.expected_score, 1e-9
   end
+
+  test "見込みは 1 日 1 回残す" do
+    assert PassEstimate.record_daily!(@user)
+    assert_no_difference -> { PassEstimate.count } do
+      PassEstimate.record_daily!(@user)
+    end
+    assert_equal 20, PassEstimate.last.by_slot.size
+  end
 end

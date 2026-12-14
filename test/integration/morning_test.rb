@@ -11,7 +11,7 @@ class MorningTest < ActionDispatch::IntegrationTest
     get root_path
     assert_select "turbo-frame#today_summary[src][loading=lazy]"
     get today_summary_path
-    assert_select "turbo-frame#today_summary .jt-stat-box", text: /解いた問題/
+    assert_select "turbo-frame#today_summary dt", text: "解いた"
 
     post morning_path
     s = StudySession.last

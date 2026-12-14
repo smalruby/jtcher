@@ -9,5 +9,8 @@ class Today::SummariesController < ApplicationController
     @chapters = Chapter.ordered
     @questions_by_chapter = Question.active.where(source: "book").group(:chapter_number).count
     @reviews = Morning::Picker.new(Current.user).due_reviews.size
+    @meter = PassMeter.new(Current.user)
+    PassEstimate.record_daily!(Current.user, meter: @meter)
+    @history = Current.user.pass_estimates.chronological.last(30)
   end
 end

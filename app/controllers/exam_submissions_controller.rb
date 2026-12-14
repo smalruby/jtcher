@@ -10,6 +10,7 @@ class ExamSubmissionsController < ApplicationController
         end
         study_session.create_end_record!(ended_at: Time.current)
       end
+      PassEstimate.record!(Current.user)
     end
     redirect_to study_session_path(study_session)
   end

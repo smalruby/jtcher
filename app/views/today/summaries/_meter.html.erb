@@ -1,0 +1,26 @@
+<%# 合格率メーター(PassMeter)。推移は残した PassEstimate の折れ線(SVG) %>
+<% pct = (meter.probability * 100).round; score = meter.expected_score %>
+<section class="jt-card grid gap-2">
+  <div class="flex items-baseline justify-between gap-2">
+    <h2>合格の見込み</h2>
+    <%= link_to "振り返りへ", reflection_path, class: "jt-muted underline underline-offset-4 text-small", data: {turbo_frame: "_top"} %>
+  </div>
+  <div class="flex items-end gap-4">
+    <p class="jt-stat <%= pct >= 80 ? "text-ok" : (pct >= 50 ? "text-amber-700" : "text-ng") %>"><%= pct %>%</p>
+    <p class="jt-muted pb-1">見込みの点 <b class="text-ink tabular-nums"><%= number_with_precision(score, precision: 1) %></b> / 20 ・ 合格 <%= PassMeter::PASS_LINE %> 問 ・ 目標 <%= PassMeter::TARGET %> 問</p>
+  </div>
+  <%# 見込みの点のものさし: 合格の線と目標の線 %>
+  <div class="relative h-3 rounded-full bg-slate-100" role="img" aria-label="見込みの点 <%= number_with_precision(score, precision: 1) %> / 20">
+    <span class="absolute inset-y-0 left-0 rounded-full bg-brand-cyan" style="width: <%= (score / 20 * 100).round(1) %>%"></span>
+    <span class="absolute -inset-y-1 w-0.5 bg-ink" style="left: <%= PassMeter::PASS_LINE * 5 %>%" title="合格"></span>
+    <span class="absolute -inset-y-1 w-0.5 bg-ok" style="left: <%= PassMeter::TARGET * 5 %>%" title="目標"></span>
+  </div>
+  <% if history.size >= 2 %>
+    <% w = 300; h = 40; pts = history.each_with_index.map { |e, i| "#{(i * w / (history.size - 1.0)).round(1)},#{(h - e.probability * h).round(1)}" }.join(" ") %>
+    <svg viewBox="0 0 <%= w %> <%= h %>" class="w-full h-8" preserveAspectRatio="none" role="img" aria-label="合格の見込みの推移(<%= history.size %> 日)">
+      <polyline points="<%= pts %>" fill="none" stroke="currentColor" stroke-width="2" class="text-brand-cyan" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <p class="text-caption text-sub">推移 <%= l(history.first.computed_at.to_date, format: :short) %> 〜 今日</p>
+  <% end %>
+  <%= local_assigns[:stats] %>
+</section>

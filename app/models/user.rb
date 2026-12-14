@@ -1,5 +1,6 @@
 # 使うのは本人だけ(docs/adr/0003)。作るのは bin/rails users:create。
 class User < ApplicationRecord
+  has_many :pass_estimates, dependent: :destroy
   validates :course, inclusion: {in: Course::KINDS.keys}
   has_secure_password
   has_many :sessions, dependent: :destroy

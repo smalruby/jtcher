@@ -1,17 +1,18 @@
 <%= turbo_frame_tag "today_summary" do %>
   <div class="jt-stack">
-    <section class="jt-card">
-      <h2>学習の記録</h2>
-      <div class="jt-stat-group mt-3">
-        <div class="jt-stat-box"><p class="jt-stat"><%= @total %></p><p class="jt-muted">解いた問題</p></div>
-        <div class="jt-stat-box"><p class="jt-stat"><%= @total.zero? ? "—" : number_to_percentage(@correct * 100.0 / @total, precision: 0) %></p><p class="jt-muted">正答率</p></div>
-        <div class="jt-stat-box"><p class="jt-stat"><%= @reviews %></p><p class="jt-muted">復習待ち</p></div>
-      </div>
-      <p class="jt-muted mt-2">今日 <%= @today %> 問</p>
-    </section>
+    <% stats = capture do %>
+      <%# 学習の記録(小さく 1 行で) %>
+      <dl class="grid grid-cols-4 gap-2 text-center border-t border-line pt-2">
+        <div><dt class="text-caption text-sub">解いた</dt><dd class="text-heading tabular-nums"><%= @total %></dd></div>
+        <div><dt class="text-caption text-sub">正答率</dt><dd class="text-heading tabular-nums"><%= @total.zero? ? "—" : number_to_percentage(@correct * 100.0 / @total, precision: 0) %></dd></div>
+        <div><dt class="text-caption text-sub">今日</dt><dd class="text-heading tabular-nums"><%= @today %></dd></div>
+        <div><dt class="text-caption text-sub">復習待ち</dt><dd class="text-heading tabular-nums"><%= @reviews %></dd></div>
+      </dl>
+    <% end %>
+    <%= render "today/summaries/meter", meter: @meter, history: @history, stats: %>
     <section class="jt-card">
       <h2>問題集の 1 周目</h2>
-      <ul class="mt-3 grid gap-1.5 text-small">
+      <ul class="mt-2 grid gap-1 text-small">
         <% @chapters.each do |c| %>
           <% done = @answered_by_chapter[c.number].to_i; all = @questions_by_chapter[c.number].to_i %>
           <li class="grid grid-cols-[4.5em_minmax(0,1fr)_4.5em] items-center gap-2">
