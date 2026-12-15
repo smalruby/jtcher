@@ -31,7 +31,8 @@
         <% nav_items.each do |label, path, _short, icon| %>
           <%= link_to path, class: "jt-rail-link", "aria-current": (nav_current?(path) ? "page" : nil) do %><%= nav_icon(icon) %><%= label %><% end %>
         <% end %>
-        <p class="mt-auto px-1 text-caption font-normal text-sub/70 tabular-nums whitespace-nowrap" title="版(コミットと日時)">版 <%= Rails.configuration.x.version %></p>
+        <%= render "layouts/account_menu", id: "account_menu_rail", place: :bottom, class: "mt-auto" %>
+        <p class="px-1 text-caption font-normal text-sub/70 tabular-nums whitespace-nowrap" title="版(コミットと日時)">版 <%= Rails.configuration.x.version %></p>
       </nav>
       <nav class="jt-tabbar" aria-label="メニュー">
         <% nav_items.each do |_label, path, short, icon| %>

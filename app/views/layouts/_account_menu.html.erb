@@ -1,0 +1,18 @@
+<%# アカウントのメニュー(要望 #4、docs/design-system.md)。押すと、設定・AI への要望・ログアウト・版を出す。
+    開け閉めはブラウザの popover(JavaScript を使わない。外を押すと閉じる)。
+    place: :top はスマホの今日の画面の右上(下へ開く)、:bottom は PC の左のメニューの下(上へ開く) %>
+<% menu_id = local_assigns.fetch(:id) %>
+<% place = local_assigns.fetch(:place, :top) %>
+<div class="<%= local_assigns[:class] %>">
+  <button type="button" popovertarget="<%= menu_id %>" class="jt-account-btn <%= "jt-account-btn--wide" if place == :bottom %>" aria-label="アカウントのメニュー">
+    <%= nav_icon(:account) %>
+    <% if place == :bottom %><span class="truncate"><%= Current.user.name.presence || Current.user.email_address %></span><% end %>
+  </button>
+  <div id="<%= menu_id %>" popover class="jt-account-menu jt-account-menu--<%= place %>">
+    <p class="px-3 pb-2 text-caption text-sub truncate border-b border-line mb-1"><%= Current.user.email_address %></p>
+    <%= link_to passkeys_path, class: "jt-account-item" do %><%= nav_icon(:settings) %>設定<% end %>
+    <%= link_to new_feedback_path, class: "jt-account-item" do %><%= nav_icon(:feedback) %>AI への要望を書く<% end %>
+    <%= button_to session_path, method: :delete, class: "jt-account-item w-full", form_class: "contents" do %><%= nav_icon(:logout) %>ログアウト<% end %>
+    <p class="px-3 pt-2 mt-1 border-t border-line text-caption font-normal text-sub/70 tabular-nums whitespace-nowrap">版 <%= Rails.configuration.x.version %></p>
+  </div>
+</div>

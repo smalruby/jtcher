@@ -1,5 +1,6 @@
 module ApplicationHelper
-  # メニュー: [PC の名前, 行き先, スマホのタブの名前(nil はタブに出さない), アイコン]。スマホの設定は今日の画面から
+  # メニュー: [PC の名前, 行き先, スマホのタブの名前(nil はタブに出さない), アイコン]。
+  # スマホの設定・要望・ログアウトは、今日の画面の右上のアカウントのメニューから(layouts/_account_menu)
   def nav_items
     [
       ["今日", root_path, "今日", :today],
@@ -26,7 +27,10 @@ module ApplicationHelper
     exam: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h2M8 12h2M8 16h2M13 8h3M13 12h3M13 16h3"/>',
     note: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>',
     essay: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
-    settings: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'
+    settings: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+    account: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    feedback: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    logout: '<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>'
   }.freeze
 
   def nav_icon(name)

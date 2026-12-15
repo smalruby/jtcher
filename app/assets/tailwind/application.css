@@ -63,6 +63,13 @@
   .jt-logo::before { content: "✦"; @apply text-brand-cyan; }
   .jt-rail { @apply hidden lg:flex fixed inset-y-0 left-0 z-20 w-rail flex-col gap-1 bg-white border-r border-line px-3 py-4; }
   .jt-rail-link { @apply flex min-h-12 items-center gap-3 rounded-full px-3 text-sub font-semibold hover:text-brand-cyan-strong hover:bg-slate-50; }
+  /* アカウントのメニュー(layouts/_account_menu)。popover なので最前面に出る。位置は place で決める */
+  .jt-account-btn { @apply inline-flex size-12 items-center justify-center rounded-full border border-line bg-white text-sub hover:text-brand-cyan-strong hover:bg-slate-50; }
+  .jt-account-btn--wide { @apply w-full justify-start gap-3 px-3 border-0 bg-transparent font-semibold; }
+  .jt-account-menu { @apply m-0 w-64 rounded-2xl border border-line bg-white p-2 shadow-card text-ink; inset: auto; position: fixed; }
+  .jt-account-menu--top { top: 4.5rem; right: 1rem; }
+  .jt-account-menu--bottom { bottom: 4rem; left: 0.75rem; }
+  .jt-account-item { @apply flex min-h-12 items-center gap-3 rounded-xl px-3 font-semibold text-sub hover:text-brand-cyan-strong hover:bg-slate-50 cursor-pointer; }
   .jt-rail-link[aria-current="page"] { @apply bg-brand-cyan/10 text-brand-cyan-strong font-bold; }
   .jt-tabbar { @apply lg:hidden fixed inset-x-0 bottom-0 z-20 h-tabbar grid grid-cols-4 bg-white/95 backdrop-blur-md border-t border-line; padding-bottom: env(safe-area-inset-bottom); }
   .jt-tab { @apply flex flex-col items-center justify-center gap-0.5 text-caption text-sub; }
