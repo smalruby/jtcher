@@ -10,7 +10,35 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_130001) do
+  create_table "active_storage_attachments", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "record_type", null: false
+    t.bigint "record_id", null: false
+    t.bigint "blob_id", null: false
+    t.datetime "created_at", null: false
+    t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
+    t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
+  end
+
+  create_table "active_storage_blobs", force: :cascade do |t|
+    t.string "key", null: false
+    t.string "filename", null: false
+    t.string "content_type"
+    t.text "metadata"
+    t.string "service_name", null: false
+    t.bigint "byte_size", null: false
+    t.string "checksum"
+    t.datetime "created_at", null: false
+    t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
+  end
+
+  create_table "active_storage_variant_records", force: :cascade do |t|
+    t.bigint "blob_id", null: false
+    t.string "variation_digest", null: false
+    t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
   create_table "attempts", force: :cascade do |t|
     t.integer "study_session_id", null: false
     t.integer "question_id", null: false
@@ -104,6 +132,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
     t.index ["study_session_id"], name: "index_exam_answers_on_study_session_id"
   end
 
+  create_table "feedbacks", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "category", null: false
+    t.json "answers", default: {}, null: false
+    t.json "timeline", default: [], null: false
+    t.integer "question_id"
+    t.string "reproducibility"
+    t.string "version"
+    t.datetime "created_at", null: false
+    t.index ["question_id"], name: "index_feedbacks_on_question_id"
+    t.index ["user_id"], name: "index_feedbacks_on_user_id"
+  end
+
   create_table "notes", force: :cascade do |t|
     t.string "key", null: false
     t.string "title", null: false
@@ -114,6 +155,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["key"], name: "index_notes_on_key", unique: true
+  end
+
+  create_table "page_visits", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "path", null: false
+    t.string "frame"
+    t.datetime "visited_at", null: false
+    t.index ["user_id", "visited_at"], name: "index_page_visits_on_user_id_and_visited_at"
+    t.index ["user_id"], name: "index_page_visits_on_user_id"
+    t.index ["visited_at"], name: "index_page_visits_on_visited_at"
   end
 
   create_table "pass_estimates", force: :cascade do |t|
@@ -211,6 +262,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
     t.index ["webauthn_id"], name: "index_users_on_webauthn_id", unique: true
   end
 
+  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "attempts", "questions"
   add_foreign_key "attempts", "study_sessions"
   add_foreign_key "card_review_cancellations", "card_reviews"
@@ -219,6 +272,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
   add_foreign_key "essay_drafts", "study_sessions"
   add_foreign_key "exam_answers", "questions"
   add_foreign_key "exam_answers", "study_sessions"
+  add_foreign_key "feedbacks", "questions"
+  add_foreign_key "feedbacks", "users"
+  add_foreign_key "page_visits", "users"
   add_foreign_key "pass_estimates", "users"
   add_foreign_key "passkeys", "users"
   add_foreign_key "sessions", "users"

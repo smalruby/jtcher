@@ -6,6 +6,7 @@
 #   bin/local                     動かす(止めるのは Ctrl-C)
 #   bin/local import DIR          教材パック(DIR)を取り込む
 #   bin/local user                使う人を作る(EMAIL / PASSWORD / NAME を環境変数で)
+#   bin/local rails TASK...       毎日使う記録に対して bin/rails を走らせる(例: feedbacks:new)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export RAILS_ENV=production SOLID_QUEUE_IN_PUMA=1 PORT="${PORT:-3500}"
@@ -14,6 +15,7 @@ export JTCHER_LOCAL=1
 case "${1:-serve}" in
   import) bin/rails db:prepare >/dev/null && exec bin/rails "content:import[${2:?教材パックのディレクトリを指定してください}]" ;;
   user)   bin/rails db:prepare >/dev/null && exec bin/rails users:create ;;
+  rails)  shift; exec bin/rails "$@" ;;
   serve)
     bin/rails db:prepare
     bin/rails assets:precompile >/dev/null
@@ -22,5 +24,5 @@ case "${1:-serve}" in
     echo "スマホ: http://${ip}:${PORT}  (同じ Wi-Fi から)"
     exec bin/rails server -b 0.0.0.0 -p "$PORT"
     ;;
-  *) sed -n 2,10p "$0"; exit 1 ;;
+  *) sed -n 2,11p "$0"; exit 1 ;;
 esac

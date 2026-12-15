@@ -1,0 +1,8 @@
+<li id="<%= dom_id(feedback) %>" class="py-2 grid gap-0.5">
+  <p class="flex gap-2 items-baseline text-small">
+    <span class="jt-badge"><%= feedback.category_label %></span>
+    <span class="jt-muted tabular-nums"><%= l(feedback.created_at, format: :short) %></span>
+    <% if feedback.screenshot.attached? %><span class="jt-muted">画像あり</span><% end %>
+  </p>
+  <p class="line-clamp-2"><%= feedback.summary %></p>
+</li>

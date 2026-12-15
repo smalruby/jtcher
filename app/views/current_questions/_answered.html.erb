@@ -29,9 +29,13 @@
       <%# 長い解説は、この枠の中だけスクロールする %>
       <div class="jt-explanation max-h-[40vh] overflow-y-auto lg:max-h-none lg:flex-1 lg:min-h-0"><%= question.explanation %></div>
     <% end %>
-    <% if (note = Note.active.where(chapter_number: question.chapter_number).ordered.first) %>
-      <%= link_to "第#{question.chapter_number}章のノートを見る", note_path(note), class: "jt-muted underline underline-offset-4 text-small", data: {turbo_frame: "_top"} %>
-    <% end %>
+    <p class="flex flex-wrap gap-x-4">
+      <% if (note = Note.active.where(chapter_number: question.chapter_number).ordered.first) %>
+        <%= link_to "第#{question.chapter_number}章のノートを見る", note_path(note), class: "jt-muted underline underline-offset-4 text-small", data: {turbo_frame: "_top"} %>
+      <% end %>
+      <%# 問題・解説のまちがいは、どの問題かが確実に分かるここから(docs/adr/0013) %>
+      <%= link_to "この問題について伝える", new_feedback_path(category: "content", question: question.key), class: "jt-muted underline underline-offset-4 text-small", data: {turbo_frame: "_top"} %>
+    </p>
     <%# Turbo Frames: このリンクは枠「question」の中だけを次の問題に入れ替える。スマホではタブの上に貼り付ける %>
     <%# 今日の復習は、正解した問題も順に見直す(暗記カードのように)。ほかは、まだ解いていない次の問題へ %>
     <% after = study_session.question_after(question) if study_session.review? %>

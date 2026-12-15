@@ -32,6 +32,8 @@ Rails.application.routes.draw do
   end
   # ノート: 左に一覧、右の Turbo Frame「note」に中身
   resources :notes, only: %i[index show], param: :key
+  # AI への要望: 種類ごとのテンプレートと、直近の流れ(docs/adr/0013)
+  resources :feedbacks, only: %i[new create]
   # 設定: 出題の順番
   resource :course, only: :update
   # 風呂の暗記カード: 始める(create)と、1 枚ずつ押す(study_sessions/:id の card_reviews)

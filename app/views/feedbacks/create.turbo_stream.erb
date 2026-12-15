@@ -1,0 +1,4 @@
+<%# Turbo Streams: 欄を空にし、これまでの要望に 1 行足し、「残しました」を出す %>
+<%= turbo_stream.replace "feedback_form", partial: "feedbacks/form_frame", locals: {feedback: @fresh, opened_at: Time.current} %>
+<%= turbo_stream.prepend "feedback_list", partial: "feedbacks/feedback", locals: {feedback: @feedback} %>
+<%= turbo_stream.update "toast" do %><p class="jt-toast" role="status">要望を残しました</p><% end %>

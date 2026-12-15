@@ -1,0 +1,60 @@
+<%# Turbo Frames: 種類のタブを押すと、この枠の中だけ入れ替わる(turbo_action: advance で URL も変わる) %>
+<%= turbo_frame_tag "feedback_form", class: "jt-card jt-scroll block" do %>
+  <nav class="flex flex-wrap gap-2" aria-label="要望の種類">
+    <% Feedback::CATEGORIES.each do |key, c| %>
+      <%= link_to c[:label], new_feedback_path(category: key, question: feedback.question&.key),
+            class: "jt-btn #{"jt-btn--primary" if key == feedback.category}", aria: {current: (key == feedback.category ? "page" : nil)},
+            data: {turbo_frame: "feedback_form", turbo_action: "advance"} %>
+    <% end %>
+  </nav>
+
+  <%= form_with model: feedback, url: feedbacks_path, class: "grid gap-4 mt-4" do |f| %>
+    <%= f.hidden_field :category %>
+    <%= hidden_field_tag :opened_at, opened_at.iso8601(6) %>
+    <% if feedback.errors.any? %><p class="jt-error" role="alert"><%= feedback.errors.full_messages.join("。") %></p><% end %>
+
+    <% if feedback.question %>
+      <%= f.hidden_field :question_id %>
+      <p class="jt-muted">対象の問題: <b class="text-ink"><%= feedback.question.label %></b>(<%= feedback.question.key %>)</p>
+    <% end %>
+
+    <% if feedback.category == "trouble" %>
+      <%# 直近の流れ: 記録と開いた画面から作る。関係する行に印を付ける %>
+      <% lines = Feedback::Timeline.new(Current.user, until_at: opened_at).lines %>
+      <fieldset class="grid gap-1">
+        <legend class="font-semibold">直近 60 分の流れ <span class="jt-muted font-normal text-small">関係する行に印を付けてください</span></legend>
+        <% if lines.empty? %><p class="jt-muted">この 60 分の記録はありません。</p><% end %>
+        <% lines.each_with_index do |l, i| %>
+          <label class="flex items-start gap-2 min-h-10 py-1">
+            <%= check_box_tag "picked[]", i, feedback.timeline.dig(i, "picked"), id: "picked_#{i}", class: "size-5 mt-0.5 accent-brand-cyan shrink-0" %>
+            <span class="tabular-nums jt-muted shrink-0 w-24"><%= Time.zone.parse(l["at"]).strftime("%H:%M") %><%= "〜#{Time.zone.parse(l["until"]).strftime("%H:%M")}" if l["until"] %></span>
+            <span><%= l["text"] %></span>
+          </label>
+        <% end %>
+      </fieldset>
+    <% end %>
+
+    <% feedback.fields.each do |name, label, example| %>
+      <div class="grid gap-1">
+        <%= label_tag "feedback_answers_#{name}", label, class: "font-semibold" %>
+        <%= text_area_tag "feedback[answers][#{name}]", feedback.answers[name], id: "feedback_answers_#{name}", rows: 2, placeholder: example, class: "jt-input leading-relaxed" %>
+      </div>
+    <% end %>
+
+    <% if feedback.category == "trouble" %>
+      <fieldset class="flex flex-wrap gap-x-4 gap-y-1 items-center">
+        <legend class="font-semibold mb-1">もう一度やると</legend>
+        <% Feedback::REPRODUCIBILITY.each do |key, label| %>
+          <label class="inline-flex items-center gap-2 min-h-10"><%= f.radio_button :reproducibility, key, class: "size-5 accent-brand-cyan" %><%= label %></label>
+        <% end %>
+      </fieldset>
+    <% end %>
+
+    <div class="grid gap-1">
+      <%= f.label :screenshot, "スクリーンショット(任意・1 枚)", class: "font-semibold" %>
+      <%= f.file_field :screenshot, accept: "image/*", class: "text-small" %>
+    </div>
+
+    <%= f.submit "残す", class: "jt-btn jt-btn--primary jt-btn--full" %>
+  <% end %>
+<% end %>

@@ -6,6 +6,8 @@ class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
   has_many :passkeys, dependent: :destroy
   has_many :study_sessions, dependent: :destroy
+  has_many :page_visits, dependent: :delete_all
+  has_many :feedbacks, dependent: :destroy
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 

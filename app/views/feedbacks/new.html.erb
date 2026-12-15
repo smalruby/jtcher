@@ -1,0 +1,17 @@
+<% content_for :title, "AI への要望" %>
+<% content_for :fit, true %>
+<div class="jt-page-head">
+  <h1>AI への要望</h1>
+  <%= link_to "設定へ", passkeys_path, class: "jt-muted underline underline-offset-4 min-h-12 inline-flex items-center" %>
+</div>
+<%# PC は 2 列(左に書く欄、右にこれまでの要望)。それぞれの枠の中だけスクロールする %>
+<div class="grid gap-4 jt-fill lg:grid-cols-[minmax(0,1fr)_var(--spacing-col-side)]">
+  <%= render "feedbacks/form_frame", feedback: @feedback, opened_at: @opened_at %>
+  <section class="jt-card jt-scroll">
+    <h2>これまでの要望</h2>
+    <p class="jt-muted text-small">書き残すだけです。AI は /jtcher-feedback を走らせたときに、新しいものから読みます。</p>
+    <ul id="feedback_list" class="mt-2 divide-y divide-line">
+      <%= render partial: "feedbacks/feedback", collection: @feedbacks %>
+    </ul>
+  </section>
+</div>
