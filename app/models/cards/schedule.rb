@@ -47,6 +47,7 @@ module Cards
       today = StudyDay.start(StudyDay.today(@now))
       states.count { it.box == 1 && first_ever.fetch(it.card.id) < today }
     end
+
     def box_counts = states.group_by(&:box).transform_values(&:size)
 
     private
