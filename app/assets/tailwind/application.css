@@ -172,6 +172,10 @@
   .jt-bath-buttons { @apply h-[40vh] grid grid-cols-2 gap-3 p-3 bg-slate-900/60 border-t border-slate-800; }
   .jt-bath-buttons button { @apply w-full h-full rounded-2xl text-2xl font-bold active:scale-95 motion-reduce:active:scale-100; }
   /* 叩けるようになった合図: 下からふわっと出て、2 回明るくなる。動きを減らす設定のときは出すだけ */
+  /* レベルが上がってからはじめて今日の画面に来たとき: Lv がはずみ、ひとこと出る */
+  .jt-level-up { display: inline-block; animation: jt-level-pop 0.9s ease-out 0.2s 2, jt-level-glow 1.6s ease-in-out 0.2s; }
+  .jt-level-up-note { @apply text-caption font-bold text-brand-cyan-strong whitespace-nowrap; animation: jt-hint-in 0.5s ease-out 0.4s both; }
+  @media (prefers-reduced-motion: reduce) { .jt-level-up, .jt-level-up-note { animation: none; } }
   .jt-bath-hint-in { animation: jt-hint-in 0.5s ease-out, jt-hint-glow 0.8s ease-in-out 0.5s 2; }
   @media (prefers-reduced-motion: reduce) { .jt-bath-hint-in { animation: none; } }
   .jt-bath-btn-ok { @apply bg-emerald-700 text-white; }
@@ -184,4 +188,6 @@
 @keyframes jt-hint-in { from { opacity: 0; transform: translateY(12px) scale(0.95); } to { opacity: 1; transform: none; } }
 @keyframes jt-hint-glow { 50% { color: #ffffff; text-shadow: 0 0 12px rgba(103, 232, 249, 0.9); } }
 @keyframes jt-toast { 0% { opacity: 0; transform: translateY(-16px) scale(0.9); } 10%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes jt-level-pop { 0% { transform: scale(1); } 30% { transform: scale(1.5) rotate(-4deg); } 55% { transform: scale(0.95); } 75% { transform: scale(1.1); } 100% { transform: scale(1); } }
+@keyframes jt-level-glow { 30%, 70% { text-shadow: 0 0 14px rgba(250, 204, 21, 0.95); color: #b45309; } }
 @keyframes jt-toast-fade { 0% { opacity: 1; } 100% { opacity: 0; } }

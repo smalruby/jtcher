@@ -27,7 +27,7 @@
       <%# PC(lg 以上)は左の縦のナビ、スマホは下のタブ(docs/design-system.md「画面の大きさ」) %>
       <nav class="jt-rail" aria-label="メニュー">
         <%= link_to "jtcher", root_path, class: "jt-logo mb-3 px-3" %>
-        <%= render "levels/badge", level: Points.new(Current.user).level, class: "px-3 mb-2" %>
+        <%= render "levels/badge", level: Points.new(Current.user).level, class: "px-3 mb-2", celebrate: @level_up_from %>
         <% nav_items.each do |label, path, _short, icon| %>
           <%= link_to path, class: "jt-rail-link", "aria-current": (nav_current?(path) ? "page" : nil) do %><%= nav_icon(icon) %><%= label %><% end %>
         <% end %>

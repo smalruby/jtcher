@@ -14,6 +14,18 @@ class TodayController < ApplicationController
     @cards_today = Cards::Today.new(Current.user)
     @points = Points.new(Current.user)
     @week = WeekPlan.new(Current.user, points: @points)
+    @level_up_from = level_up_from(@points.level.number)
     @recent = Current.user.study_sessions.recent.includes(:attempts, :end_record).limit(8)
+  end
+
+  private
+
+  # レベルが上がってからはじめて今日の画面に来たら、上がる前のレベルを返す(演出に使う)。
+  # 見たレベルは端末ごとに cookie に残す。先読み(prefetch)では残さない
+  def level_up_from(now)
+    return if request.headers["X-Sec-Purpose"] == "prefetch"
+    seen = cookies.permanent[:seen_level]&.to_i
+    cookies.permanent[:seen_level] = now
+    seen if seen && seen < now
   end
 end

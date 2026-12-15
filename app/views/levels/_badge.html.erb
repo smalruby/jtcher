@@ -1,8 +1,16 @@
-<%# レベル。次のレベルまでのポイントを細い棒で。LV60 から合格圏内 %>
+<%# レベル(ドラクエにならって Lv)。次のレベルまでは右寄せの「あと N pt」と細い棒で。Lv60 から合格圏内。
+    celebrate: 上がる前のレベル。今日の画面に、レベルが上がってからはじめて来たときに演出する(docs/adr/0012) %>
+<% from = local_assigns[:celebrate] %>
 <div id="<%= local_assigns[:id] || "level_badge" %>" class="grid gap-1 <%= local_assigns[:class] %>" title="合計 <%= level.points %> pt">
-  <p class="flex items-baseline gap-2">
-    <b class="text-title tabular-nums <%= level.pass_zone? ? "text-brand-mint-strong" : "text-brand-navy" %>">LV<%= level.number %></b>
-    <span class="text-caption text-sub font-normal"><%= level.max? ? "最大" : "次まで #{level.to_next} pt" %><%= " ・ 合格圏内" if level.pass_zone? %></span>
+  <p class="flex items-baseline justify-between gap-2">
+    <span class="flex items-baseline gap-2">
+      <b class="text-title tabular-nums <%= level.pass_zone? ? "text-brand-mint-strong" : "text-brand-navy" %> <%= "jt-level-up" if from %>">Lv<%= level.number %></b>
+      <% if level.pass_zone? %><span class="text-caption text-brand-mint-strong font-semibold">合格圏内</span><% end %>
+    </span>
+    <span class="text-caption text-sub font-normal tabular-nums"><%= level.max? ? "最大" : "あと #{level.to_next} pt" %></span>
   </p>
   <span class="jt-progress h-1.5"><span style="width: <%= (level.progress * 100).round %>%"></span></span>
+  <% if from %>
+    <p class="jt-level-up-note" role="status" data-turbo-temporary>レベルが あがった! <span class="tabular-nums">Lv<%= from %> → Lv<%= level.number %></span></p>
+  <% end %>
 </div>
