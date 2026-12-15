@@ -1,9 +1,9 @@
 <%# Turbo Frames: 種類のタブを押すと、この枠の中だけ入れ替わる(turbo_action: advance で URL も変わる) %>
 <%= turbo_frame_tag "feedback_form", class: "jt-card jt-scroll block" do %>
-  <nav class="flex flex-wrap gap-2" aria-label="要望の種類">
+  <nav class="grid grid-cols-3 gap-2" aria-label="要望の種類">
     <% Feedback::CATEGORIES.each do |key, c| %>
       <%= link_to c[:label], new_feedback_path(category: key, question: feedback.question&.key),
-            class: "jt-btn #{"jt-btn--primary" if key == feedback.category}", aria: {current: (key == feedback.category ? "page" : nil)},
+            class: "jt-btn px-1 text-small whitespace-nowrap #{"jt-btn--primary" if key == feedback.category}", aria: {current: (key == feedback.category ? "page" : nil)},
             data: {turbo_frame: "feedback_form", turbo_action: "advance"} %>
     <% end %>
   </nav>
@@ -22,15 +22,18 @@
       <%# 直近の流れ: 記録と開いた画面から作る。関係する行に印を付ける %>
       <% lines = Feedback::Timeline.new(Current.user, until_at: opened_at).lines %>
       <fieldset class="grid gap-1">
-        <legend class="font-semibold">直近 60 分の流れ <span class="jt-muted font-normal text-small">関係する行に印を付けてください</span></legend>
+        <legend class="font-semibold">直近 60 分の流れ <span class="jt-muted font-normal text-small">新しい順。関係する行に印を付けてください</span></legend>
         <% if lines.empty? %><p class="jt-muted">この 60 分の記録はありません。</p><% end %>
-        <% lines.each_with_index do |l, i| %>
-          <label class="flex items-start gap-2 min-h-10 py-1">
-            <%= check_box_tag "picked[]", i, feedback.timeline.dig(i, "picked"), id: "picked_#{i}", class: "size-5 mt-0.5 accent-brand-cyan shrink-0" %>
-            <span class="tabular-nums jt-muted shrink-0 w-24"><%= Time.zone.parse(l["at"]).strftime("%H:%M") %><%= "〜#{Time.zone.parse(l["until"]).strftime("%H:%M")}" if l["until"] %></span>
-            <span><%= l["text"] %></span>
-          </label>
-        <% end %>
+        <%# 番号(i)は古い順のまま。見せるのは新しい順で、長いときはこの枠の中だけスクロールする %>
+        <div class="max-h-64 overflow-y-auto lg:max-h-none">
+          <% lines.each_with_index.reverse_each do |l, i| %>
+            <label class="flex items-start gap-2 min-h-10 py-1">
+              <%= check_box_tag "picked[]", i, feedback.timeline.dig(i, "picked"), id: "picked_#{i}", class: "size-5 mt-0.5 accent-brand-cyan shrink-0" %>
+              <span class="tabular-nums jt-muted shrink-0"><%= Time.zone.parse(l["at"]).strftime("%H:%M") %><%= "〜#{Time.zone.parse(l["until"]).strftime("%H:%M")}" if l["until"] %></span>
+              <span><%= l["text"] %></span>
+            </label>
+          <% end %>
+        </div>
       </fieldset>
     <% end %>
 
