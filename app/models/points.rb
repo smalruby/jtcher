@@ -24,6 +24,7 @@ class Points
       .sum { CARD + (it.remembered? ? REMEMBERED : 0) }
     questions + cards
   end
+
   def level = Level.new(total)
 
   # 日ごとのポイント(range の中だけ)
