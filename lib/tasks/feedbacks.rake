@@ -21,6 +21,8 @@ namespace :feedbacks do
     end
     out << ""
     fb.fields.each { |name, label, _| out << "### #{label}" << (fb.answers[name].presence || "(空)") << "" }
+    # 欄をなくす前に書いた欄(例: こうしてほしい の「理由」)も出す
+    (fb.answers.keys - fb.fields.map(&:first)).each { out << "### #{{"reason" => "理由(いまはない欄)"}.fetch(it, it)}" << fb.answers[it].to_s << "" }
     if fb.timeline.any?
       out << "### 直近の流れ(★ が本人が印を付けた行。ref は記録の手がかり)"
       fb.timeline.each do |l|

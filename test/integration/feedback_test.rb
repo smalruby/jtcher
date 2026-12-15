@@ -48,7 +48,8 @@ class FeedbackTest < ActionDispatch::IntegrationTest
     assert_match "どれか 1 つの欄に書いてください", response.body
 
     get new_feedback_path(category: "request"), headers: {"Turbo-Frame" => "feedback_form"}
-    assert_select "turbo-frame#feedback_form label", text: "こうしてほしい"
+    assert_select "turbo-frame#feedback_form label", text: "こうしてほしい(理由も一緒に)"
+    assert_select "turbo-frame#feedback_form label", text: "理由", count: 0
     assert_select "h1", count: 0
   end
 
