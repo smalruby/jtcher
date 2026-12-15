@@ -94,6 +94,8 @@
   /* レベルが上がった知らせ: 上から出て、3 秒で消える */
   .jt-toast { @apply rounded-full bg-brand-navy text-white font-bold px-5 py-2.5 shadow-card; animation: jt-toast 3.5s ease-in-out forwards; }
   @media (prefers-reduced-motion: reduce) { .jt-toast { animation: jt-toast-fade 3.5s step-end forwards; } }
+  /* 勉強を終えた知らせは読む字が多いので長めに出す */
+  .jt-toast--long { @apply rounded-2xl max-w-md; animation-duration: 6s; }
 
   /* 振り返りの 20 の枠 */
   .jt-slot { @apply flex flex-col items-start justify-between gap-0.5 rounded-xl border p-2 min-h-20 font-bold hover:ring-2 hover:ring-brand-cyan/40; }
@@ -181,7 +183,8 @@
   /* 叩けるようになった合図: 下からふわっと出て、2 回明るくなる。動きを減らす設定のときは出すだけ */
   /* レベルが上がってからはじめて今日の画面に来たとき: Lv がはずみ、ひとこと出る */
   .jt-level-up { display: inline-block; animation: jt-level-pop 0.9s ease-out 0.2s 2, jt-level-glow 1.6s ease-in-out 0.2s; }
-  .jt-level-up-note { @apply text-caption font-bold text-brand-cyan-strong whitespace-nowrap; animation: jt-hint-in 0.5s ease-out 0.4s both; }
+  /* 幅が足りないときは「レベルが あがった!」と「LvX → LvY」の間で折り返す(はみ出さない) */
+  .jt-level-up-note { @apply text-caption font-bold text-brand-cyan-strong; animation: jt-hint-in 0.5s ease-out 0.4s both; }
   @media (prefers-reduced-motion: reduce) { .jt-level-up, .jt-level-up-note { animation: none; } }
   .jt-bath-hint-in { animation: jt-hint-in 0.5s ease-out, jt-hint-glow 0.8s ease-in-out 0.5s 2; }
   @media (prefers-reduced-motion: reduce) { .jt-bath-hint-in { animation: none; } }

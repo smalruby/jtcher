@@ -1,3 +1,5 @@
+<%# お知らせ。toast は今日の画面などの上に数秒だけ出す(レイアウトの #toast に入れる) %>
 <% flash.each do |type, message| %>
+  <% next if type == "toast" %>
   <p class="jt-flash jt-flash--<%= type == "alert" ? "alert" : "notice" %>" role="<%= type == "alert" ? "alert" : "status" %>"><%= message %></p>
 <% end %>

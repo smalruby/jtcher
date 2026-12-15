@@ -40,6 +40,11 @@ class BathTest < ActionDispatch::IntegrationTest
 
     post study_session_end_path(s)
     assert_redirected_to root_path
+    follow_redirect!
+    # 終えた知らせはトーストで、めくった枚数・覚えた枚数・もらったポイントを出す(問題の数は出さない)
+    assert_select "#toast .jt-toast", text: /風呂の暗記カードを終えました\s*#{Card.count} 枚めくって、覚えた #{Card.count} 枚・\+\d+ pt/
+    assert_select ".jt-flash", count: 0
+    assert_no_match "問中", response.body
   end
 
   test "ほかの人の記録は取り消せない" do

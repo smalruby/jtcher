@@ -16,6 +16,14 @@ class Points
   end
 
   def total = events.sum(&:last)
+
+  # 1 回の勉強でもらったポイント(終えたときのトーストに出す)。数え方は上と同じ
+  def self.for_session(study_session)
+    questions = study_session.attempts.sum { QUESTION + (it.correct? ? CORRECT : 0) }
+    cards = study_session.card_reviews.effective.order(:reviewed_at, :id).to_a.uniq(&:card_id)
+      .sum { CARD + (it.remembered? ? REMEMBERED : 0) }
+    questions + cards
+  end
   def level = Level.new(total)
 
   # 日ごとのポイント(range の中だけ)

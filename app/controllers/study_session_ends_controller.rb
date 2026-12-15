@@ -1,8 +1,22 @@
-# 勉強のまとまりを終える(終わりの出来事を足す)
+# 勉強のまとまりを終える(終わりの出来事を足す)。
+# 終えたことと、その回でもらったポイントを、今日の画面の上にトーストで出す(flash[:toast]。docs/adr/0013 の要望 3)
 class StudySessionEndsController < ApplicationController
   def create
     study_session = Current.user.study_sessions.find(params[:study_session_id])
     study_session.create_end_record!(ended_at: Time.current) unless study_session.ended?
-    redirect_to root_path, notice: "おつかれさまでした。#{study_session.attempts.size} 問中 #{study_session.correct_count} 問正解です"
+    flash[:toast] = summary(study_session)
+    redirect_to root_path
+  end
+
+  private
+
+  def summary(s)
+    detail = if s.cards?
+      "#{s.card_reviews.effective.distinct.count(:card_id)} 枚めくって、覚えた #{s.remembered_cards} 枚"
+    elsif s.attempts.any?
+      "#{s.attempts.size} 問中 #{s.correct_count} 問正解"
+    end
+    # 1 行目: 何を終えたか。2 行目: 中身ともらったポイント
+    ["#{s.kind_label}を終えました", [detail, "+#{Points.for_session(s)} pt"].compact.join("・")]
   end
 end
