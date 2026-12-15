@@ -12,7 +12,7 @@ class StudySessionsController < ApplicationController
       @question = @study_session.questions.find { !@study_session.exam_choices.key?(it.id) } || @study_session.questions.first
       render(@study_session.ended? ? :exam_result : :exam)
     else
-      @question = @study_session.next_question
+      @question = @study_session.first_question
     end
   end
 end

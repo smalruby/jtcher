@@ -1,5 +1,9 @@
 <% done = study_session.attempts.size; all = study_session.required_count %>
 <div id="session_progress" class="flex items-center gap-3 w-full lg:w-auto lg:flex-1 lg:max-w-sm">
-  <div class="jt-progress flex-1"><span style="width: <%= all.zero? ? 0 : done * 100 / all %>%"></span></div>
-  <p class="jt-muted tabular-nums shrink-0"><%= study_session.review? ? "解き直し " : "" %><%= done %> / <%= all %> 問 ・ 正解 <%= study_session.correct_count %></p>
+  <div class="jt-progress flex-1"><span style="width: <%= all.zero? ? (study_session.review? ? 100 : 0) : done * 100 / all %>%"></span></div>
+  <% if study_session.review? && all.zero? %>
+    <p class="jt-muted tabular-nums shrink-0">見直し <%= study_session.question_keys.size %> 問 ・ 全部正解</p>
+  <% else %>
+    <p class="jt-muted tabular-nums shrink-0"><%= study_session.review? ? "解き直し " : "" %><%= done %> / <%= all %> 問 ・ 正解 <%= study_session.correct_count %></p>
+  <% end %>
 </div>

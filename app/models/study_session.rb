@@ -58,6 +58,22 @@ class StudySession < ApplicationRecord
 
   def attempt_for(question) = attempts.find { it.question_id == question.id }
 
+  # 途中でやめた朝の問題(終えておらず、まだ解いていない問題がある)。その日のいちばん新しいもの
+  def self.unfinished_morning(date = Date.current)
+    where(kind: "morning").on(date).where.missing(:end_record).recent.detect(&:next_question)
+  end
+
+  # 最初に出す問題。今日の復習は、暗記カードのように 1 問目から順に見直す(正解した問題も解説を見られる)
+  def first_question
+    (review? && attempts.empty?) ? questions.first : next_question
+  end
+
+  # 順番で次の問題(今日の復習の「次へ」)。最後の問題なら nil
+  def question_after(question)
+    i = question_keys.index(question.key)
+    i && questions.find { it.key == question_keys[i + 1] }
+  end
+
   # --- 今日の復習(kind: review) ---
   # その日の朝の問題で、最後に解いた記録(問題ごと)
   def previous_attempts

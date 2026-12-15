@@ -12,7 +12,18 @@
 <%# PC は 3 列(今日すること / 学習の記録 / 最近の勉強)、スマホは縦に並べる %>
 <div class="jt-grid jt-fill">
   <div class="jt-stack jt-scroll">
-    <% if @morning_attempts.empty? %>
+    <% if (s = @unfinished_morning) %>
+      <%# 途中でやめた朝の問題: 続きから解くのが主。ここまでで終えると、解いた問題で今日の復習ができる %>
+      <section class="jt-card jt-card--highlight grid gap-3">
+        <div>
+          <p class="jt-card-title"><span class="jt-badge jt-badge--primary">朝の問題 途中</span></p>
+          <h2 class="mt-2">朝の問題の続き</h2>
+          <p class="jt-muted"><%= s.question_keys.size %> 問中 <%= s.attempts.size %> 問 解きました(正解 <%= s.correct_count %>)。</p>
+        </div>
+        <%= link_to "続きから解く(あと #{s.question_keys.size - s.attempts.size} 問)", study_session_path(s), class: "jt-btn jt-btn--primary jt-btn--full" %>
+        <%= button_to "ここまでで終える", study_session_end_path(s), class: "jt-muted underline underline-offset-4 hover:text-brand-cyan-strong min-h-12 w-full" %>
+      </section>
+    <% elsif @morning_attempts.empty? %>
       <section class="jt-card jt-card--highlight grid gap-3">
         <div>
           <p class="jt-card-title"><span class="jt-badge jt-badge--primary">今日</span></p>

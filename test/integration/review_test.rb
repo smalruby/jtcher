@@ -18,6 +18,7 @@ class ReviewTest < ActionDispatch::IntegrationTest
     post study_session_attempts_path(morning), params: {question_id: q1.id, chosen: q1.answer}, as: :turbo_stream
     wrong = (Question::CHOICE_KEYS - [q2.answer]).first
     post study_session_attempts_path(morning), params: {question_id: q2.id, chosen: wrong}, as: :turbo_stream
+    post study_session_end_path(morning)
 
     get root_path
     assert_select "button", text: "今日の復習を始める"
@@ -29,14 +30,15 @@ class ReviewTest < ActionDispatch::IntegrationTest
     assert_equal "review", review.kind
     assert_equal [q1.key, q2.key], review.question_keys
     follow_redirect!
-    # 最初に出るのは間違えた問題で、前回の答えは × で押せない
+    # 1 問目から順に見直す。正解した問題ははじめから正解で、解説を見られる。「次へ」は順番で次の問題
+    assert_select ".jt-verdict-banner", text: /朝の問題で正解/
+    assert_select "#session_tally a", text: "○"
+    assert_select "a[href=?]", study_session_question_path(review, q2.key), text: /次へ/
+
+    # 間違えた問題は、前回の答えが × で押せない
+    get study_session_question_path(review, q2.key)
     assert_select "button[disabled]", text: /前回の答え/
     assert_select "button[name=chosen][value=?]", wrong, count: 0
-    assert_select "#session_tally a", text: "○"
-
-    # 正解した問題を番号から開くと、はじめから正解
-    get study_session_question_path(review, q1.key)
-    assert_select ".jt-verdict-banner", text: /朝の問題で正解/
 
     post study_session_attempts_path(review), params: {question_id: q2.id, chosen: q2.answer}, as: :turbo_stream
     get study_session_current_question_path(review)
@@ -46,5 +48,49 @@ class ReviewTest < ActionDispatch::IntegrationTest
     travel 3.days + 1.minute do
       assert_includes Morning::Picker.new(@user).due_reviews, q2
     end
+  end
+
+  test "全部正解でも、今日の問題を 1 問目から見直せる" do
+    post morning_path
+    morning = @user.study_sessions.last
+    q1, q2 = morning.questions.first(2)
+    [q1, q2].each { post study_session_attempts_path(morning), params: {question_id: it.id, chosen: it.answer}, as: :turbo_stream }
+    post study_session_end_path(morning)
+
+    get root_path
+    assert_select "button", text: "今日の問題を見直す"
+    post review_path
+    review = @user.study_sessions.last
+    follow_redirect!
+    assert_select "#session_progress", text: /見直し 2 問/
+    assert_select ".jt-verdict-banner", text: /朝の問題で正解/
+    assert_select ".jt-badge", text: q1.label
+    get study_session_question_path(review, q2.key)
+    assert_select "a[href=?]", study_session_current_question_path(review), text: /次へ/
+    get study_session_current_question_path(review)
+    assert_select "h2", text: "見直しが終わりました"
+    assert_select "a", text: "もう一度 1 問目から見直す"
+  end
+
+  test "朝の問題を途中でやめたら、続きから解くか、ここまでで終えるかを選べる" do
+    post morning_path
+    morning = @user.study_sessions.last
+    q1 = morning.questions.first
+    post study_session_attempts_path(morning), params: {question_id: q1.id, chosen: q1.answer}, as: :turbo_stream
+
+    # 下のタブで暗記カードへ移ってから、今日の画面に戻る
+    get new_bath_path
+    get root_path
+    assert_select "h2", text: "朝の問題の続き"
+    assert_select "a[href=?]", study_session_path(morning), text: /続きから解く/
+    assert_select "button", text: "今日の復習を始める", count: 0
+    # 「問題」のタブも続きへ
+    get new_morning_path
+    assert_redirected_to study_session_path(morning)
+
+    post study_session_end_path(morning)
+    get root_path
+    assert_select "h2", text: "朝の問題の続き", count: 0
+    assert_select "button", text: "今日の問題を見直す"
   end
 end

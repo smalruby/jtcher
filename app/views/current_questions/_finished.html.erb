@@ -1,6 +1,13 @@
 <section class="jt-card grid gap-3 text-center lg:max-w-col-main">
-  <h2><%= study_session.review? ? "復習が終わりました" : "全部解きました" %></h2>
+  <h2><%= if study_session.review?
+          study_session.required_count.zero? ? "見直しが終わりました" : "復習が終わりました"
+        else
+          "全部解きました"
+        end %></h2>
   <p class="jt-stat"><%= study_session.correct_count %> / <%= study_session.required_count %></p>
+  <% if study_session.review? %>
+    <%= link_to "もう一度 1 問目から見直す", study_session_question_path(study_session, study_session.question_keys.first), class: "jt-muted underline underline-offset-4 min-h-12 inline-flex items-center justify-center" %>
+  <% end %>
   <% if study_session.ended? %>
     <p class="jt-muted">終えています。</p>
   <% else %>

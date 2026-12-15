@@ -33,6 +33,8 @@
       <%= link_to "第#{question.chapter_number}章のノートを見る", note_path(note), class: "jt-muted underline underline-offset-4 text-small", data: {turbo_frame: "_top"} %>
     <% end %>
     <%# Turbo Frames: このリンクは枠「question」の中だけを次の問題に入れ替える。スマホではタブの上に貼り付ける %>
-    <%= link_to "次へ(Enter)", study_session_current_question_path(study_session), class: "jt-btn jt-btn--primary jt-btn--full sticky bottom-[calc(var(--spacing-tabbar)+0.5rem)] lg:static shadow-card", data: {answer_keys_next: true} %>
+    <%# 今日の復習は、正解した問題も順に見直す(暗記カードのように)。ほかは、まだ解いていない次の問題へ %>
+    <% after = study_session.question_after(question) if study_session.review? %>
+    <%= link_to "次へ(Enter)", (after ? study_session_question_path(study_session, after.key) : study_session_current_question_path(study_session)), class: "jt-btn jt-btn--primary jt-btn--full sticky bottom-[calc(var(--spacing-tabbar)+0.5rem)] lg:static shadow-card", data: {answer_keys_next: true} %>
   </aside>
 <% end %>
