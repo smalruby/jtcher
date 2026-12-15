@@ -48,12 +48,19 @@
         <%= button_to "新しい朝の問題に挑戦する", morning_path, class: "jt-muted underline underline-offset-4 hover:text-brand-cyan-strong min-h-12 w-full" %>
       </section>
     <% end %>
+    <%# 今日の暗記カード。今日の出番を全部めくったら「済み」にして、やり終えたことが分かるようにする(見返しだけできる) %>
+    <% cards_done = @schedule.deck.empty? && @cards_today.any? %>
     <section class="jt-card grid gap-3">
       <div>
-        <h2>風呂の暗記カード</h2>
-        <p class="jt-muted">出番 <%= @schedule.due_count %> 枚 ＋ 新しいカード <%= [@schedule.new_today_left, @schedule.states.count(&:new?)].min %> 枚</p>
+        <% if cards_done %><p class="jt-card-title"><span class="jt-badge jt-badge--success">暗記カード 済み</span></p><% end %>
+        <h2 class="<%= "mt-2" if cards_done %>">今日の暗記カード</h2>
+        <% if cards_done %>
+          <p class="jt-muted">今日は <%= @cards_today.latest.size %> 枚めくって、覚えた <%= @cards_today.remembered.size %> 枚。今日の分はおしまいです。</p>
+        <% else %>
+          <p class="jt-muted">出番 <%= @schedule.due_count %> 枚 ＋ 新しいカード <%= [@schedule.new_today_left, @schedule.states.count(&:new?)].min %> 枚</p>
+        <% end %>
       </div>
-      <%= button_to "暗記カードを始める", bath_path, class: "jt-btn jt-btn--full" %>
+      <% unless cards_done %><%= button_to "暗記カードを始める", bath_path, class: "jt-btn jt-btn--full" %><% end %>
       <% if @cards_today.any? %><%= render "bath_reviews/form", today: @cards_today %><% end %>
     </section>
     <%= render "today/week", week: @week %>

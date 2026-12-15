@@ -1,7 +1,7 @@
 # 1 回の勉強のまとまり(朝の問題・風呂のカード・週テスト・模試・診断)。出す問題は始めるときに決めて残す。
 # 終わりは StudySession::End を足して表す(記録は書き換えない。docs/adr/0002)。
 class StudySession < ApplicationRecord
-  KINDS = {"morning" => "朝の問題", "review" => "今日の復習", "bath" => "風呂の暗記カード", "bath_review" => "暗記カードの見返し", "weekly_test" => "週テスト", "check" => "理解度チェック", "essay" => "論述の練習", "mock" => "模試", "diagnostic" => "診断"}.freeze
+  KINDS = {"morning" => "朝の問題", "review" => "今日の復習", "bath" => "今日の暗記カード", "bath_review" => "暗記カードの見返し", "weekly_test" => "週テスト", "check" => "理解度チェック", "essay" => "論述の練習", "mock" => "模試", "diagnostic" => "診断"}.freeze
 
   belongs_to :user
   has_many :attempts, dependent: :destroy

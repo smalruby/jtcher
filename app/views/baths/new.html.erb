@@ -2,7 +2,7 @@
 <div class="jt-stack lg:max-w-col-main">
   <section class="jt-card jt-card--highlight grid gap-4">
     <div>
-      <h1>風呂の暗記カード</h1>
+      <h1>今日の暗記カード</h1>
       <p class="jt-muted">出番 <%= @schedule.due_count %> 枚 ＋ 新しいカード <%= [@schedule.new_today_left, @schedule.states.count(&:new?)].min %> 枚(1 日 <%= Cards::Schedule::NEW_PER_DAY %> 枚まで<% if @schedule.backlog.positive? %>。まだ覚えていない <%= @schedule.backlog %> 枚の分を減らしています<% end %>)。始めると暗い画面になります。</p>
     </div>
     <%= button_to "暗記カードを始める", bath_path, class: "jt-btn jt-btn--primary jt-btn--full" %>

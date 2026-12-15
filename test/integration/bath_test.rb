@@ -42,9 +42,13 @@ class BathTest < ActionDispatch::IntegrationTest
     assert_redirected_to root_path
     follow_redirect!
     # 終えた知らせはトーストで、めくった枚数・覚えた枚数・もらったポイントを出す(問題の数は出さない)
-    assert_select "#toast .jt-toast", text: /風呂の暗記カードを終えました\s*#{Card.count} 枚めくって、覚えた #{Card.count} 枚・\+\d+ pt/
+    assert_select "#toast .jt-toast", text: /今日の暗記カードを終えました\s*#{Card.count} 枚めくって、覚えた #{Card.count} 枚・\+\d+ pt/
     assert_select ".jt-flash", count: 0
     assert_no_match "問中", response.body
+    # 今日の出番を全部めくったので、今日の画面では「済み」。始めるボタンは出さず、見返しだけ
+    assert_select ".jt-badge--success", text: "暗記カード 済み"
+    assert_select "h2", text: "今日の暗記カード"
+    assert_select "form[action='#{bath_path}']", count: 0
   end
 
   test "ほかの人の記録は取り消せない" do
