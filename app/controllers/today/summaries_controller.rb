@@ -4,7 +4,7 @@ class Today::SummariesController < ApplicationController
     attempts = Attempt.joins(:study_session).merge(Current.user.study_sessions.counted)
     @total = attempts.count
     @correct = attempts.where(correct: true).count
-    @today = attempts.where(answered_at: Time.current.all_day).count
+    @today = attempts.where(answered_at: StudyDay.range).count
     @answered_by_chapter = attempts.joins(:question).group("questions.chapter_number").distinct.count(:question_id)
     @chapters = Chapter.ordered
     @questions_by_chapter = Question.active.where(source: "book").group(:chapter_number).count

@@ -2,6 +2,8 @@
 <p id="bath_status" class="flex-1 tabular-nums text-sm leading-tight text-center whitespace-nowrap">
   <% if (round = study_session.round) %>
     <%= round %>周目 あと <b class="text-slate-100"><%= study_session.current_round_cards.size %></b> 枚
+  <% elsif study_session.rounds_used_up? %>
+    今日はここまで
   <% else %>
     全部覚えた
   <% end %>

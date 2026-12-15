@@ -19,6 +19,10 @@
 <% else %>
   <div class="jt-bath-face">
     <p><%= study_session.kind == "bath_review" ? "全部覚えました" : "今日の分は終わりです" %></p>
+    <% if study_session.rounds_used_up? %>
+      <%# 3 周しても「まだ」のカードは、明日また出る。一晩おいて思い出すほうが残る %>
+      <p class="text-base text-slate-300 mt-4">「まだ」の <%= study_session.forgot_cards.size %> 枚は、明日また出ます。<br>一晩おいて思い出すほうが、よく残ります</p>
+    <% end %>
     <p class="text-base text-slate-400 mt-4">おつかれさまでした</p>
     <% today = Cards::Today.new(study_session.user) %>
     <% if today.forgot.any? %>

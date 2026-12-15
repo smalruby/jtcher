@@ -8,11 +8,11 @@ class WeekPlan
   WEEKLY_TEST = 30 * (Points::QUESTION + Points::CORRECT)
 
   Day = Data.define(:date, :points) do
-    def future? = date > Date.current
-    def today? = date == Date.current
+    def future? = date > StudyDay.today
+    def today? = date == StudyDay.today
   end
 
-  def initialize(user, today: Date.current, points: Points.new(user))
+  def initialize(user, today: StudyDay.today, points: Points.new(user))
     @user = user
     @today = today
     @points = points
@@ -33,7 +33,7 @@ class WeekPlan
     today += MORNING unless sessions.where(kind: "morning").joins(:attempts).exists?
     today += Cards::Schedule.new(@user).deck.size * (Points::CARD + Points::REMEMBERED)
     future = days.count(&:future?) * (MORNING + CARD_DAY)
-    weekly = @user.study_sessions.where(kind: "weekly_test", started_at: @today.all_week.first.beginning_of_day..).exists? ? 0 : WEEKLY_TEST
+    weekly = @user.study_sessions.where(kind: "weekly_test", started_at: StudyDay.start(@today.all_week.first)..).exists? ? 0 : WEEKLY_TEST
     today + future + weekly
   end
 end

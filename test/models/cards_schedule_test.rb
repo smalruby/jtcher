@@ -22,10 +22,10 @@ class CardsScheduleTest < ActiveSupport::TestCase
   test "覚えたで箱が上がり、出番が 1・3・7 日後と延びる。まだで箱 1 に戻る" do
     review("remembered", at: Time.zone.parse("2027-01-01 21:00"))
     assert_equal 1, state.box
-    assert_equal Time.zone.parse("2027-01-02"), state.due_at
+    assert_equal Time.zone.parse("2027-01-02 04:00"), state.due_at
     review("remembered", at: Time.zone.parse("2027-01-02 21:00"))
     assert_equal 2, state.box
-    assert_equal Time.zone.parse("2027-01-05"), state.due_at
+    assert_equal Time.zone.parse("2027-01-05 04:00"), state.due_at
     review("forgot", at: Time.zone.parse("2027-01-05 21:00"))
     assert_equal 1, state.box
   end
@@ -40,11 +40,30 @@ class CardsScheduleTest < ActiveSupport::TestCase
     assert_equal 1, CardReview.count - CardReview.effective.count
   end
 
-  test "新しいカードは 1 日 20 枚まで(今日始めた分を引く)" do
+  test "新しいカードは 1 日 10 枚まで(今日始めた分を引く)" do
     stub_const(Cards::Schedule, :NEW_PER_DAY, 2) do
       review("remembered", at: 1.minute.ago)
       assert_equal 1, Cards::Schedule.new(@user).new_today_left
     end
+  end
+
+  test "まだ覚えていないカード(箱 1)が多い日は、新しいカードを減らす" do
+    stub_const(Cards::Schedule, :NEW_PER_DAY, 3) do
+      cards = Card.ordered.first(2)
+      cards.each { review("forgot", at: 1.day.ago - 1.hour, card: it) }
+      assert_equal 2, Cards::Schedule.new(@user).backlog
+      assert_equal 1, Cards::Schedule.new(@user).new_today_left
+      review("remembered", at: 1.minute.ago, card: cards.first)
+      assert_equal 1, Cards::Schedule.new(@user).backlog
+      assert_equal 2, Cards::Schedule.new(@user).new_today_left
+    end
+  end
+
+  test "夜中 0 時を過ぎてからの記録は、前の晩の分として数える(区切りは朝 4 時)" do
+    review("forgot", at: Time.zone.parse("2027-01-02 00:30"))
+    assert_equal Time.zone.parse("2027-01-02 04:00"), state.due_at
+    assert_equal Date.new(2027, 1, 1), StudyDay.today(Time.zone.parse("2027-01-02 03:59"))
+    assert_equal Date.new(2027, 1, 2), StudyDay.today(Time.zone.parse("2027-01-02 04:00"))
   end
 
   private

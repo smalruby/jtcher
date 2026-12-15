@@ -19,7 +19,7 @@ class Points
   def level = Level.new(total)
 
   # 日ごとのポイント(range の中だけ)
-  def by_day(range) = events.select { range.cover?(it.first.to_date) }.group_by { it.first.to_date }.transform_values { it.sum(&:last) }
+  def by_day(range) = events.select { range.cover?(StudyDay.today(it.first)) }.group_by { StudyDay.today(it.first) }.transform_values { it.sum(&:last) }
 
   private
 

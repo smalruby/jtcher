@@ -11,6 +11,6 @@ class PassEstimate < ApplicationRecord
 
   # 今日の分がまだなら残す
   def self.record_daily!(user, meter: PassMeter.new(user), now: Time.current)
-    user.pass_estimates.where(computed_at: now.all_day).exists? || record!(user, meter:, now:)
+    user.pass_estimates.where(computed_at: StudyDay.range(StudyDay.today(now))).exists? || record!(user, meter:, now:)
   end
 end

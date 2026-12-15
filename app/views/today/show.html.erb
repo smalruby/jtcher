@@ -4,7 +4,7 @@
 <%= turbo_stream_from Current.user, :study %>
 
 <div class="jt-page-head">
-  <h1>今日 <span class="jt-muted font-normal"><%= l(Date.current, format: :long) %></span></h1>
+  <h1>今日 <span class="jt-muted font-normal"><%= l(StudyDay.today, format: :long) %></span></h1>
   <%= render "levels/badge", level: @points.level, id: "level_badge_today", class: "lg:hidden w-40", celebrate: @level_up_from %>
   <%= link_to "設定", passkeys_path, class: "lg:hidden jt-muted underline underline-offset-4 min-h-12 inline-flex items-center" %>
 </div>
@@ -57,7 +57,7 @@
       <% if @cards_today.any? %><%= render "bath_reviews/form", today: @cards_today %><% end %>
     </section>
     <%= render "today/week", week: @week %>
-    <% if Date.current.sunday? %>
+    <% if StudyDay.today.sunday? %>
       <section class="jt-card jt-card--exam grid gap-3">
         <div><h2>週テスト</h2><p class="jt-muted">日曜の 30 問 105 分。弱い枠を多めに出します</p></div>
         <%= link_to "週テストへ", new_exam_path, class: "jt-btn jt-btn--accent jt-btn--full" %>

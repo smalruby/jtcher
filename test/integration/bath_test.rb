@@ -65,6 +65,20 @@ class BathTest < ActionDispatch::IntegrationTest
     assert_equal [3, a], [s.round, s.next_card]
   end
 
+  test "風呂の暗記カードは 3 周まで。残った「まだ」は明日に回す" do
+    post bath_path
+    s = StudySession.last
+    a, *rest = s.cards
+    post study_session_card_reviews_path(s), params: {card_id: a.id, result: "forgot"}, as: :turbo_stream
+    rest.each { post study_session_card_reviews_path(s), params: {card_id: it.id, result: "remembered"}, as: :turbo_stream }
+    2.times { post study_session_card_reviews_path(s), params: {card_id: a.id, result: "forgot"}, as: :turbo_stream }
+    s = StudySession.find(s.id)
+    assert_nil s.next_card
+    assert s.rounds_used_up?
+    assert_match "明日また出ます", response.body
+    assert_match "今日はここまで", response.body
+  end
+
   test "今日のカードを見返す: 既定は「覚えた」をとばす。出番には数えない" do
     post bath_path
     s = StudySession.last

@@ -16,7 +16,7 @@ class StudySession < ApplicationRecord
   broadcasts_refreshes_to ->(s) { [s.user, :study] }
 
   scope :recent, -> { order(started_at: :desc) }
-  scope :on, ->(date) { where(started_at: date.all_day) }
+  scope :on, ->(date) { where(started_at: StudyDay.range(date)) }
   # 間隔反復と成績に数える勉強(その日のうちの復習は数えない。docs/adr/0009)
   scope :counted, -> { where.not(kind: "review") }
   # 暗記カードの出番(Cards::Schedule)に数える勉強。見返しは数えない
@@ -62,7 +62,7 @@ class StudySession < ApplicationRecord
   def attempt_for(question) = attempts.find { it.question_id == question.id }
 
   # 途中でやめた朝の問題(終えておらず、まだ解いていない問題がある)。その日のいちばん新しいもの
-  def self.unfinished_morning(date = Date.current)
+  def self.unfinished_morning(date = StudyDay.today)
     where(kind: "morning").on(date).where.missing(:end_record).recent.detect(&:next_question)
   end
 
@@ -81,7 +81,7 @@ class StudySession < ApplicationRecord
   # その日の朝の問題で、最後に解いた記録(問題ごと)
   def previous_attempts
     @previous_attempts ||= Attempt.joins(:study_session)
-      .merge(user.study_sessions.where(kind: "morning").on(started_at.to_date))
+      .merge(user.study_sessions.where(kind: "morning").on(StudyDay.today(started_at)))
       .order(:answered_at, :id).group_by(&:question_id).transform_values(&:last)
   end
 
@@ -100,17 +100,26 @@ class StudySession < ApplicationRecord
 
   # 周: 1 周目は全部のカードを順に。2 周目からは「まだ」のカードだけ(「覚えた」はとばす)。
   # 次のカード: いまの周で、まだ見ていないカードを順に。周のカードを見終えたら、次の周へ
+  # 風呂の暗記カードは BATH_ROUNDS 周まで。その日に何度くり返すより、日をまたいで思い出すほうが残るので、
+  # 残った「まだ」は明日に回す(docs/adr/0015)。見返しは本人が選んで回すので、周の上限はない
+  BATH_ROUNDS = 3
+
   def next_card = current_round_cards.first
 
   def round
     return 1 if unseen_cards.positive?
     return nil if forgot_cards.empty?
-    forgot_cards.map { review_counts[it.id] }.min + 1
+    r = forgot_cards.map { review_counts[it.id] }.min + 1
+    r unless kind == "bath" && r > BATH_ROUNDS
   end
+
+  # 周の上限まで回して、「まだ」が残ったまま終わった(明日に回す)
+  def rounds_used_up? = round.nil? && forgot_cards.any?
 
   # いまの周で残っているカード(順番どおり)
   def current_round_cards
     return cards.reject { latest_card_reviews.key?(it.id) } if unseen_cards.positive?
+    return [] unless round
     min = forgot_cards.map { review_counts[it.id] }.min
     forgot_cards.select { review_counts[it.id] == min }
   end

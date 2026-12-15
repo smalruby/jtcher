@@ -1,7 +1,7 @@
 module Cards
   # 今日押した暗記カード(風呂の暗記カードと見返し)。カードごとに今日最後に押した結果を見る。見返しのもとにする
   class Today
-    def initialize(user, today: Date.current)
+    def initialize(user, today: StudyDay.today)
       @user = user
       @today = today
     end
@@ -9,7 +9,7 @@ module Cards
     def latest
       @latest ||= CardReview.effective.joins(:study_session)
         .merge(@user.study_sessions.where(kind: %w[bath bath_review]))
-        .where(reviewed_at: @today.all_day).includes(:card).order(:reviewed_at, :id)
+        .where(reviewed_at: StudyDay.range(@today)).includes(:card).order(:reviewed_at, :id)
         .group_by(&:card_id).transform_values(&:last)
     end
 
