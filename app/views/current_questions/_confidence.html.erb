@@ -1,0 +1,12 @@
+<%# 自信の 3 段階。選ぶと選択肢が押せるようになる。ある以外は自信なし(あやしい)とみなす %>
+<fieldset class="flex flex-wrap items-center gap-2 mb-1">
+  <legend class="sr-only">自信</legend>
+  <span class="font-semibold text-small">自信</span>
+  <% Attempt::CONFIDENCES.each_with_index do |(key, label), i| %>
+    <label class="jt-confidence">
+      <%= radio_button_tag :confidence, key, local_assigns[:selected] == key, class: "sr-only peer", data: {action: "confidence#pick", confidence_key: %w[q w e][i]} %>
+      <span class="jt-confidence-pill"><kbd class="hidden lg:inline"><%= %w[Q W E][i] %></kbd><%= label %></span>
+    </label>
+  <% end %>
+  <span class="jt-muted text-caption" data-confidence-target="hint" <%= "hidden" if local_assigns[:selected] %>>選ぶと答えられます</span>
+</fieldset>

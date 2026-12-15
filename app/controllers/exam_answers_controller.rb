@@ -5,7 +5,10 @@ class ExamAnswersController < ApplicationController
     return redirect_to(study_session_path(@study_session)) if @study_session.ended?
 
     @question = @study_session.questions.find { it.id == params[:question_id].to_i } or raise ActiveRecord::RecordNotFound
-    @study_session.exam_answers.create!(question: @question, chosen: params[:chosen], answered_at: Time.current)
+    confidence = params[:confidence].presence_in(Attempt::CONFIDENCES.keys)
+    # 理解度チェックは、自信を選んでから答える
+    return redirect_to(study_session_question_path(@study_session, @question.key)) if Exam.confidence?(@study_session.kind) && !confidence
+    @study_session.exam_answers.create!(question: @question, chosen: params[:chosen], confidence:, answered_at: Time.current)
 
     respond_to do |format|
       format.turbo_stream

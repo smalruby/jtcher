@@ -11,7 +11,7 @@ class FeedbackTest < ActionDispatch::IntegrationTest
   test "困ったときは、直近の流れ(解いた・開いた画面)に印を付けて残せる" do
     post morning_path
     morning = @user.study_sessions.last
-    morning.questions.first(2).each { post study_session_attempts_path(morning), params: {question_id: it.id, chosen: it.answer}, as: :turbo_stream }
+    morning.questions.first(2).each { post study_session_attempts_path(morning), params: {confidence: "sure", question_id: it.id, chosen: it.answer}, as: :turbo_stream }
     get new_bath_path
     get root_path
     get passkeys_path
@@ -57,7 +57,7 @@ class FeedbackTest < ActionDispatch::IntegrationTest
     post morning_path
     morning = @user.study_sessions.last
     q = morning.questions.first
-    post study_session_attempts_path(morning), params: {question_id: q.id, chosen: q.answer}, as: :turbo_stream
+    post study_session_attempts_path(morning), params: {confidence: "sure", question_id: q.id, chosen: q.answer}, as: :turbo_stream
     assert_select_in_body = Nokogiri::HTML(response.body)
     href = new_feedback_path(category: "content", question: q.key)
     assert assert_select_in_body.css("template a[href='#{href}']").any? || response.body.include?(href.gsub("&", "&amp;"))

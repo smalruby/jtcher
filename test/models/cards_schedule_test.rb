@@ -58,4 +58,9 @@ class CardsScheduleTest < ActiveSupport::TestCase
     mod.send(:remove_const, name)
     mod.const_set(name, old)
   end
+
+  test "今日の出番のカードは章ごとにまとまる" do
+    chapters = Cards::Schedule.new(@user).deck.map(&:chapter_number)
+    assert_equal chapters.uniq.size, chapters.chunk_while { |a, b| a == b }.to_a.size
+  end
 end

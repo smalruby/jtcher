@@ -11,7 +11,7 @@ class LevelUpTest < ActionDispatch::IntegrationTest
     post morning_path
     s = @user.study_sessions.last
     s.questions.first(4).each_with_index do |q, i|
-      post study_session_attempts_path(s), params: {question_id: q.id, chosen: q.answer}, as: :turbo_stream
+      post study_session_attempts_path(s), params: {confidence: "sure", question_id: q.id, chosen: q.answer}, as: :turbo_stream
       if i < 3
         assert_no_match "jt-toast", response.body
       else
@@ -29,7 +29,7 @@ class LevelUpTest < ActionDispatch::IntegrationTest
 
     post morning_path
     s = @user.study_sessions.last
-    s.questions.first(4).each { post study_session_attempts_path(s), params: {question_id: it.id, chosen: it.answer}, as: :turbo_stream }
+    s.questions.first(4).each { post study_session_attempts_path(s), params: {confidence: "sure", question_id: it.id, chosen: it.answer}, as: :turbo_stream }
 
     # 先読みでは、見たことにしない
     get root_path, headers: {"X-Sec-Purpose" => "prefetch"}

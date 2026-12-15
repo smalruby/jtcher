@@ -22,6 +22,16 @@
         <li class="contents"><%= render "reflections/tile", estimate: e %></li>
       <% end %>
     </ol>
+    <%# 章ごとの得意・不得意(バランスの出題に使う。docs/adr/0014) %>
+    <div class="flex flex-wrap items-center gap-1.5 text-caption" aria-label="章ごとの得意・不得意">
+      <span class="text-sub font-semibold mr-1">章</span>
+      <% @mastery.entries.each do |e| %>
+        <span class="rounded-full px-2 py-0.5 tabular-nums <%= !e.diagnosed? ? "bg-slate-100 text-sub" : (e.strong? ? "bg-brand-mint/15 text-brand-mint-strong font-semibold" : "bg-red-50 text-ng font-semibold") %>"
+              title="<%= e.chapter.name %> 得意度 <%= (e.score * 100).round %>%(<%= e.answered %> 問)">
+          第<%= e.number %>章 <%= !e.diagnosed? ? "判定中" : (e.strong? ? "得意" : "不得意") %>
+        </span>
+      <% end %>
+    </div>
     <p class="text-caption text-sub">見込みは、その枠の問題の記録から計算します(新しい記録ほど重く、記録が少ないときははじめの見込みに寄せる)。問1〜問15 は教職、問16〜問20 は情報。</p>
   </section>
 

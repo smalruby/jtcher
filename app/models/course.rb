@@ -3,12 +3,14 @@
 # そこで、情報の章(エンジニアになじみのある順: 第 10 章 → 第 8 章)を先にしたり、教職の章と交互にしたりできる(docs/adr/0010)。
 class Course
   KINDS = {
-    "balanced" => ["バランス", "情報の章と教職の章を 1 問ずつ交互に。情報の章はなじみのある順(プログラム → 情報Ⅰ → 情報科の目標)"],
+    "balanced" => ["バランス", "はじめの数日で章ごとの得意・不得意を測り、そのあとは 1 日に覚える数が 3 問ほどになるように、得意な章を中心に不得意な章も混ぜる。問題は章ごとにまとめて出す"],
     "info_first" => ["情報を先に", "情報の章を先に全部。そのあと教職の章を第 1 章から"],
     "sequential" => ["問題集の順", "第 1 章から順に"]
   }.freeze
 
   def self.label(kind) = KINDS.fetch(kind).first
+
+  attr_reader :kind
 
   def initialize(kind)
     @kind = KINDS.key?(kind) ? kind : "balanced"

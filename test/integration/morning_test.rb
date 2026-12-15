@@ -20,7 +20,7 @@ class MorningTest < ActionDispatch::IntegrationTest
     assert_select "turbo-frame#question button[name=chosen]", 4
 
     q = s.questions.first
-    post study_session_attempts_path(s), params: {question_id: q.id, chosen: q.answer, unsure: "1"}, as: :turbo_stream
+    post study_session_attempts_path(s), params: {confidence: "unsure", question_id: q.id, chosen: q.answer}, as: :turbo_stream
     assert_response :success
     assert_match %(<turbo-stream action="update" target="question">), response.body
     assert_match %(<turbo-stream action="replace" target="session_progress">), response.body
@@ -29,13 +29,13 @@ class MorningTest < ActionDispatch::IntegrationTest
     assert s.attempts.sole.unsure?
 
     # 同じ問題をもう一度送っても増えない
-    post study_session_attempts_path(s), params: {question_id: q.id, chosen: q.answer}, as: :turbo_stream
+    post study_session_attempts_path(s), params: {confidence: "sure", question_id: q.id, chosen: q.answer}, as: :turbo_stream
     assert_equal 1, s.attempts.count
 
     get study_session_current_question_path(s), headers: {"Turbo-Frame" => "question"}
     assert_select "turbo-frame#question", text: /#{Regexp.escape(s.questions.second.label)}/
 
-    s.questions.drop(1).each { post study_session_attempts_path(s), params: {question_id: it.id, chosen: "ア"}, as: :turbo_stream }
+    s.questions.drop(1).each { post study_session_attempts_path(s), params: {confidence: "sure", question_id: it.id, chosen: "ア"}, as: :turbo_stream }
     get study_session_current_question_path(s)
     assert_select "turbo-frame#question", text: /全部解きました/
 

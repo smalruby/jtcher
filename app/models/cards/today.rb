@@ -18,6 +18,7 @@ module Cards
     def remembered = latest.values.select { it.result == "remembered" }.map(&:card)
 
     # 見返す順: 「まだ」を先に、「覚えた」は後回し(skip_remembered なら入れない)
-    def deck(skip_remembered: true) = skip_remembered ? forgot : forgot + remembered
+    # どちらも章ごとにまとめる
+    def deck(skip_remembered: true) = ChapterOrder.group(forgot) + (skip_remembered ? [] : ChapterOrder.group(remembered))
   end
 end

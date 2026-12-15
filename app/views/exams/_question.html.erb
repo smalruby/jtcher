@@ -1,5 +1,6 @@
 <% index = study_session.question_keys.index(question.key); qs = study_session.questions
-   prev_q = index.positive? ? qs[index - 1] : nil; next_q = qs[index + 1]; chosen = study_session.exam_choices[question.id] %>
+   prev_q = index.positive? ? qs[index - 1] : nil; next_q = qs[index + 1]; chosen = study_session.exam_choices[question.id]
+   ask_confidence = Exam.confidence?(study_session.kind); confidence = study_session.exam_confidences[question.id] %>
 <section class="jt-card jt-card--exam jt-scroll lg:h-full flex flex-col gap-1">
   <div class="jt-question-header">
     <span class="jt-badge jt-badge--accent">第 <%= index + 1 %> 問</span>
@@ -7,10 +8,13 @@
   </div>
   <div class="jt-stem"><%= stem_html(question.stem) %></div>
   <%# 選ぶと Turbo Stream(exam_answers/create)で、この枠と番号を書き換える。選び直せる %>
-  <%= form_with url: study_session_exam_answers_path(study_session), class: "jt-choices" do %>
+  <%= form_with url: study_session_exam_answers_path(study_session), class: "jt-choices", data: ({controller: "confidence"} if ask_confidence) do %>
     <%= hidden_field_tag :question_id, question.id %>
+    <%# 理解度チェック: 自信を選んでから答える(選び直すときは、前の自信が入っている) %>
+    <%= render "current_questions/confidence", selected: confidence if ask_confidence %>
     <% Question::CHOICE_KEYS.each_with_index do |k, i| %>
       <button type="submit" name="chosen" value="<%= k %>" data-answer-key="<%= i + 1 %>" aria-pressed="<%= chosen == k %>"
+              <%= "data-confidence-target=choice" if ask_confidence %> <%= "disabled" if ask_confidence && !confidence %>
               class="jt-choice <%= "jt-choice--chosen" if chosen == k %>">
         <kbd><%= k %></kbd><span><%= question.choices[k] %></span>
       </button>

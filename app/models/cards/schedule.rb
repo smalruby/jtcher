@@ -34,7 +34,8 @@ module Cards
     # 今日の出番: 出番が来たカード(早く来た順)と、新しいカード(1 日 NEW_PER_DAY 枚まで。今日始めた分を引く)
     def deck
       due = states.reject(&:new?).select { it.due_at <= @now }.sort_by(&:due_at).map(&:card)
-      due + states.select(&:new?).first(new_today_left).map(&:card)
+      # 章ごとにまとめて出す(ChapterOrder)
+      ChapterOrder.group(due + states.select(&:new?).first(new_today_left).map(&:card))
     end
 
     def due_count = states.count { !it.new? && it.due_at <= @now }

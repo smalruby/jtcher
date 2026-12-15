@@ -15,9 +15,9 @@ class ReviewTest < ActionDispatch::IntegrationTest
     post morning_path
     morning = @user.study_sessions.last
     q1, q2 = morning.questions.first(2)
-    post study_session_attempts_path(morning), params: {question_id: q1.id, chosen: q1.answer}, as: :turbo_stream
+    post study_session_attempts_path(morning), params: {confidence: "sure", question_id: q1.id, chosen: q1.answer}, as: :turbo_stream
     wrong = (Question::CHOICE_KEYS - [q2.answer]).first
-    post study_session_attempts_path(morning), params: {question_id: q2.id, chosen: wrong}, as: :turbo_stream
+    post study_session_attempts_path(morning), params: {confidence: "sure", question_id: q2.id, chosen: wrong}, as: :turbo_stream
     post study_session_end_path(morning)
 
     get root_path
@@ -40,7 +40,7 @@ class ReviewTest < ActionDispatch::IntegrationTest
     assert_select "button[disabled]", text: /前回の答え/
     assert_select "button[name=chosen][value=?]", wrong, count: 0
 
-    post study_session_attempts_path(review), params: {question_id: q2.id, chosen: q2.answer}, as: :turbo_stream
+    post study_session_attempts_path(review), params: {confidence: "sure", question_id: q2.id, chosen: q2.answer}, as: :turbo_stream
     get study_session_current_question_path(review)
     assert_select "h2", text: "復習が終わりました"
 
@@ -54,7 +54,7 @@ class ReviewTest < ActionDispatch::IntegrationTest
     post morning_path
     morning = @user.study_sessions.last
     q1, q2 = morning.questions.first(2)
-    [q1, q2].each { post study_session_attempts_path(morning), params: {question_id: it.id, chosen: it.answer}, as: :turbo_stream }
+    [q1, q2].each { post study_session_attempts_path(morning), params: {confidence: "sure", question_id: it.id, chosen: it.answer}, as: :turbo_stream }
     post study_session_end_path(morning)
 
     get root_path
@@ -76,7 +76,7 @@ class ReviewTest < ActionDispatch::IntegrationTest
     post morning_path
     morning = @user.study_sessions.last
     q1 = morning.questions.first
-    post study_session_attempts_path(morning), params: {question_id: q1.id, chosen: q1.answer}, as: :turbo_stream
+    post study_session_attempts_path(morning), params: {confidence: "sure", question_id: q1.id, chosen: q1.answer}, as: :turbo_stream
 
     # 下のタブで暗記カードへ移ってから、今日の画面に戻る
     get new_bath_path

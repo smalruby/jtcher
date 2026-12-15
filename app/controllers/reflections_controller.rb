@@ -2,6 +2,7 @@
 class ReflectionsController < ApplicationController
   def show
     @meter = PassMeter.new(Current.user)
+    @mastery = Mastery.new(Current.user)
     @missed = Attempt.joins(:study_session).merge(Current.user.study_sessions.counted)
       .where(correct: false).includes(:question).order(answered_at: :desc).limit(40)
       .uniq(&:question_id).first(8)

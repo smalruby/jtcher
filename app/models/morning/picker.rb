@@ -11,11 +11,17 @@ module Morning
       @now = now
     end
 
+    # 出す問題は章ごとにまとめる(ChapterOrder)。「バランス」は得意度で選ぶ(Morning::Plan)
     def pick(count: DEFAULT_COUNT)
       reviews = due_reviews.first(MAX_REVIEWS)
-      fresh = Course.new(@user.course).order(unanswered.where.not(id: reviews.map(&:id)).to_a).first(count - reviews.size)
-      reviews + fresh
+      pool = unanswered.where.not(id: reviews.map(&:id)).to_a
+      fresh = balanced? ? plan(pool).pick(count - reviews.size) : Course.new(@user.course).order(pool).first(count - reviews.size)
+      ChapterOrder.group(reviews + fresh)
     end
+
+    def balanced? = Course.new(@user.course).kind == "balanced"
+    def mastery = @mastery ||= Mastery.new(@user, now: @now)
+    def plan(pool = unanswered.to_a) = Plan.new(mastery, pool)
 
     def due_reviews
       latest = attempts.group_by(&:question_id).transform_values { it.max_by(&:answered_at) }

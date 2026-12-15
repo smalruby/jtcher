@@ -155,6 +155,13 @@
   .jt-exam-num--done { @apply bg-brand-orange/15 border-brand-orange/40 text-brand-orange-strong; }
   .jt-exam-num--current { @apply ring-2 ring-brand-orange; }
   .jt-choice--chosen { @apply border-brand-orange bg-orange-50 text-brand-orange-strong font-bold; }
+  /* 自信を選ぶまでは押せない(docs/adr/0014) */
+  .jt-choice:disabled { @apply opacity-55 cursor-not-allowed hover:border-line hover:bg-white; }
+  .jt-confidence { @apply inline-flex cursor-pointer; }
+  .jt-confidence-pill { @apply inline-flex items-center gap-1.5 min-h-10 rounded-full border border-line bg-white px-3.5 text-small font-semibold text-sub; }
+  .jt-confidence-pill kbd { @apply text-caption; }
+  .peer:checked + .jt-confidence-pill { @apply border-brand-cyan bg-brand-cyan text-white; }
+  .peer:focus-visible + .jt-confidence-pill { @apply ring-2 ring-brand-cyan ring-offset-2; }
   .jt-choice--chosen kbd { @apply bg-brand-orange text-white; }
   .jt-verdict-banner { @apply flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-body border; }
   .jt-verdict-banner--ok { @apply bg-emerald-50 text-ok border-emerald-200; }

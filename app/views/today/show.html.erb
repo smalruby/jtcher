@@ -29,7 +29,7 @@
           <p class="jt-card-title"><span class="jt-badge jt-badge--primary">今日</span></p>
           <h2 class="mt-2">朝の問題</h2>
           <p class="jt-muted">復習 <%= [@picker.due_reviews.size, Morning::Picker::MAX_REVIEWS].min %> 問 ＋ 新しい問題。合わせて <%= Morning::Picker::DEFAULT_COUNT %> 問まで</p>
-          <p class="jt-muted">出題の順番: <%= link_to Course.label(Current.user.course), passkeys_path, class: "underline underline-offset-4 hover:text-brand-cyan-strong" %></p>
+          <p class="jt-muted">出題の順番: <%= link_to Course.label(Current.user.course), passkeys_path, class: "underline underline-offset-4 hover:text-brand-cyan-strong" %><% if @picker.balanced? %> ・ <%= stage_label(@picker) %><% end %></p>
         </div>
         <%= button_to "朝の問題を始める", morning_path, class: "jt-btn jt-btn--primary jt-btn--full" %>
       </section>

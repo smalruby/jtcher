@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_130001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_140000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -50,6 +50,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_130001) do
     t.datetime "answered_at", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "confidence"
     t.index ["question_id", "answered_at"], name: "index_attempts_on_question_id_and_answered_at"
     t.index ["question_id", "study_session_id"], name: "index_attempts_on_question_id_and_study_session_id", unique: true
     t.index ["question_id"], name: "index_attempts_on_question_id"
@@ -128,6 +129,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_130001) do
     t.datetime "answered_at", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "confidence"
     t.index ["question_id"], name: "index_exam_answers_on_question_id"
     t.index ["study_session_id"], name: "index_exam_answers_on_study_session_id"
   end

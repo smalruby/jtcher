@@ -33,4 +33,13 @@ module ApplicationHelper
     tag.svg(NAV_ICONS.fetch(name).html_safe, viewBox: "0 0 24 24", class: "size-6 shrink-0", fill: "none", stroke: "currentColor",
       "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": true)
   end
+
+  # 「バランス」のいまの段(docs/adr/0014)
+  STAGES = {1 => "1 段目: 得意な章を多めに", 2 => "2 段目: 不得意な章を増やす", 3 => "3 段目: 不得意な章が中心"}.freeze
+
+  def stage_label(picker)
+    mastery = picker.mastery
+    return "得意・不得意を判定中(あと #{mastery.remaining_diagnosis} 問)" if mastery.diagnosing?
+    STAGES.fetch(picker.plan.stage)
+  end
 end

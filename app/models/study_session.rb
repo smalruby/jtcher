@@ -1,7 +1,7 @@
 # 1 回の勉強のまとまり(朝の問題・風呂のカード・週テスト・模試・診断)。出す問題は始めるときに決めて残す。
 # 終わりは StudySession::End を足して表す(記録は書き換えない。docs/adr/0002)。
 class StudySession < ApplicationRecord
-  KINDS = {"morning" => "朝の問題", "review" => "今日の復習", "bath" => "風呂の暗記カード", "bath_review" => "暗記カードの見返し", "weekly_test" => "週テスト", "essay" => "論述の練習", "mock" => "模試", "diagnostic" => "診断"}.freeze
+  KINDS = {"morning" => "朝の問題", "review" => "今日の復習", "bath" => "風呂の暗記カード", "bath_review" => "暗記カードの見返し", "weekly_test" => "週テスト", "check" => "理解度チェック", "essay" => "論述の練習", "mock" => "模試", "diagnostic" => "診断"}.freeze
 
   belongs_to :user
   has_many :attempts, dependent: :destroy
@@ -37,8 +37,11 @@ class StudySession < ApplicationRecord
 
   # --- 模試・診断 ---
   # 問題ごとの最後に選んだ答え(question_id => 記号)
-  def exam_choices
-    @exam_choices ||= exam_answers.order(:answered_at, :id).group_by(&:question_id).transform_values { it.last.chosen }
+  def exam_choices = latest_exam_answers.transform_values(&:chosen)
+  def exam_confidences = latest_exam_answers.transform_values(&:confidence)
+
+  def latest_exam_answers
+    @latest_exam_answers ||= exam_answers.order(:answered_at, :id).group_by(&:question_id).transform_values(&:last)
   end
 
   def deadline = started_at + time_limit_minutes.to_i.minutes

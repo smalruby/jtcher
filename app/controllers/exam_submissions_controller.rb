@@ -5,8 +5,8 @@ class ExamSubmissionsController < ApplicationController
     unless study_session.ended?
       StudySession.transaction do
         by_id = study_session.questions.index_by(&:id)
-        study_session.exam_choices.each do |question_id, chosen|
-          Attempt.answer!(study_session:, question: by_id.fetch(question_id), chosen:)
+        study_session.latest_exam_answers.each do |question_id, answer|
+          Attempt.answer!(study_session:, question: by_id.fetch(question_id), chosen: answer.chosen, confidence: answer.confidence)
         end
         study_session.create_end_record!(ended_at: Time.current)
       end
