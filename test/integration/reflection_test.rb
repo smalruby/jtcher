@@ -14,7 +14,7 @@ class ReflectionTest < ActionDispatch::IntegrationTest
     get reflection_path
     assert_select ".jt-slot", 20
     # 見込みの低い枠も赤くしない。高いほど濃いミント(docs/adr/0016)
-    assert_select ".jt-slot.jt-slot--mint[style*='--slot-p']", 20
+    assert_select ".jt-slot[class*='jt-slot--m']", 20
     assert_select "turbo-frame#slot_detail", text: /弱いところ/
     assert_select "turbo-frame#slot_detail a[href=?]", question_path(@q)
 

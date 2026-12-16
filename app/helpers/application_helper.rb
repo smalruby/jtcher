@@ -56,6 +56,11 @@ module ApplicationHelper
   end
 
   # 「バランス」のいまの段(docs/adr/0014)
+  # 振り返りの 20 の枠の色(見込み % の下限 → クラス)。60% 未満はグレー、60% 以上は緑で、高いほど濃い(docs/adr/0016)
+  SLOT_SHADES = [[0, "jt-slot--m0"], [40, "jt-slot--m1"], [60, "jt-slot--m2"], [70, "jt-slot--m3"], [80, "jt-slot--m4"]].freeze
+
+  def slot_shade(pct) = SLOT_SHADES.rfind { |min, _| pct >= min }.last
+
   STAGES = {1 => "1 段目: 得意な章を多めに", 2 => "2 段目: 不得意な章を増やす", 3 => "3 段目: 不得意な章が中心"}.freeze
 
   def stage_label(picker)
