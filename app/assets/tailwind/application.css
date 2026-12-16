@@ -109,10 +109,10 @@
 
   /* 振り返りの 20 の枠 */
   .jt-slot { @apply flex flex-col items-start justify-between gap-0.5 rounded-xl border p-2 min-h-20 font-bold hover:ring-2 hover:ring-brand-cyan/40; }
-  .jt-slot--weak { @apply bg-red-50 border-red-200 text-ng; }
-  .jt-slot--fair { @apply bg-amber-50 border-amber-200 text-amber-800; }
-  .jt-slot--good { @apply bg-emerald-50 border-emerald-200 text-brand-mint-strong; }
-  .jt-slot-key { @apply inline-block size-3 rounded-sm border mr-1 align-[-1px]; }
+  /* 見込みが高い枠ほど濃いミント(--slot-p は 0〜100)。低い枠を赤や黄色にしない(docs/adr/0016) */
+  .jt-slot--mint { @apply border-emerald-200 text-teal-700; background-color: rgb(16 185 129 / calc(0.06 + var(--slot-p) / 200)); }
+  .jt-slot--deep { @apply text-emerald-800; }
+  .jt-slot-scale { @apply inline-block h-3 w-16 rounded-sm border border-emerald-200 bg-linear-to-r from-emerald-500/5 to-emerald-500/55; }
 
   /* カード。強調は 2 種類だけ: 今日すること(highlight)と、模試・本番(exam) */
   .jt-card { @apply bg-white border border-line rounded-2xl p-4 shadow-card; }

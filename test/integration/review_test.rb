@@ -85,6 +85,8 @@ class ReviewTest < ActionDispatch::IntegrationTest
     get root_path
     assert_select "h2", text: "朝の問題の続き"
     assert_select "a[href=?]", study_session_path(morning), text: /続きから解く/
+    # 残りの数ではなく、解いた数を淡く添える
+    assert_select "a[href=?] span", study_session_path(morning), text: %r{\A\d+ / \d+ 問\z}
     assert_select "button", text: "今日の復習をする", count: 0
     # 「問題」のタブも続きへ
     get new_morning_path

@@ -14,7 +14,7 @@
     <div class="flex flex-wrap items-center justify-between gap-2">
       <h2>本番の 20 問の枠</h2>
       <p class="text-caption text-sub flex gap-3">
-        <span><i class="jt-slot-key jt-slot--weak"></i>60% 未満</span><span><i class="jt-slot-key jt-slot--fair"></i>80% 未満</span><span><i class="jt-slot-key jt-slot--good"></i>80% 以上</span>
+        <span class="flex items-center gap-1.5">見込み 低い<i class="jt-slot-scale"></i>高い</span>
       </p>
     </div>
     <ol class="grid grid-cols-4 lg:grid-cols-5 gap-2 lg:flex-1 lg:auto-rows-fr">
@@ -26,7 +26,7 @@
     <div class="flex flex-wrap items-center gap-1.5 text-caption" aria-label="章ごとの得意・不得意">
       <span class="text-sub font-semibold mr-1">章</span>
       <% @mastery.entries.each do |e| %>
-        <span class="rounded-full px-2 py-0.5 tabular-nums <%= !e.diagnosed? ? "bg-slate-100 text-sub" : (e.strong? ? "bg-brand-mint/15 text-brand-mint-strong font-semibold" : "bg-red-50 text-ng font-semibold") %>"
+        <span class="rounded-full px-2 py-0.5 tabular-nums <%= !e.diagnosed? ? "bg-slate-100 text-sub" : (e.strong? ? "bg-brand-mint/15 text-brand-mint-strong font-semibold" : "bg-slate-100 text-ink font-semibold") %>"
               title="<%= e.chapter.name %> 得意度 <%= (e.score * 100).round %>%(<%= e.answered %> 問)">
           第<%= e.number %>章 <%= !e.diagnosed? ? "判定中" : (e.strong? ? "得意" : "不得意") %>
         </span>
@@ -41,7 +41,7 @@
       <ol class="mt-2 grid gap-1">
         <% @meter.weakest.each do |e| %>
           <li><%= link_to reflection_slot_path(e.slot.number), class: "flex justify-between gap-3 min-h-10 items-center hover:text-brand-cyan-strong" do %>
-            <span class="truncate">問<%= e.slot.number %> <%= e.slot.name %></span><b class="tabular-nums text-ng shrink-0"><%= (e.probability * 100).round %>%</b>
+            <span class="truncate">問<%= e.slot.number %> <%= e.slot.name %></span><b class="tabular-nums text-sub shrink-0"><%= (e.probability * 100).round %>%</b>
           <% end %></li>
         <% end %>
       </ol>

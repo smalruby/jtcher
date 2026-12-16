@@ -13,6 +13,8 @@ class ReflectionTest < ActionDispatch::IntegrationTest
   test "20 の枠と弱いところ、まちがえた問題。枠を押すと Turbo Frame にその枠の問題" do
     get reflection_path
     assert_select ".jt-slot", 20
+    # 見込みの低い枠も赤くしない。高いほど濃いミント(docs/adr/0016)
+    assert_select ".jt-slot.jt-slot--mint[style*='--slot-p']", 20
     assert_select "turbo-frame#slot_detail", text: /弱いところ/
     assert_select "turbo-frame#slot_detail a[href=?]", question_path(@q)
 

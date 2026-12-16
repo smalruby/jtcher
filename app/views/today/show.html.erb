@@ -26,7 +26,8 @@
           <h2 class="mt-2">朝の問題の続き</h2>
           <p class="jt-muted"><%= s.question_keys.size %> 問中 <%= s.attempts.size %> 問 解きました(正解 <%= s.correct_count %>)。</p>
         </div>
-        <%= link_to "続きから解く(あと #{s.question_keys.size - s.attempts.size} 問)", study_session_path(s), class: "jt-btn jt-btn--primary jt-btn--full" %>
+        <%# 残りの数は出さず、解いた数を淡く添える(docs/adr/0016) %>
+        <%= link_to study_session_path(s), class: "jt-btn jt-btn--primary jt-btn--full flex-col gap-0" do %>続きから解く<span class="text-caption font-normal opacity-80 tabular-nums"><%= s.attempts.size %> / <%= s.question_keys.size %> 問</span><% end %>
         <%= button_to "ここまでで終える", study_session_end_path(s), class: "jt-muted underline underline-offset-4 hover:text-brand-cyan-strong min-h-12 w-full" %>
       </section>
     <% elsif @morning_attempts.empty? %>

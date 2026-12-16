@@ -1,9 +1,9 @@
-<%# 今週のポイント。足りないことは出さず、「あと何ポイント獲得できるか」を出す(docs/adr/0012) %>
+<%# 今週のポイント。足りないことは出さず、「あと何ポイント獲得できるか」を淡く小さく出す(docs/adr/0012、0016) %>
 <% max = [week.days.map(&:points).max, 1].max %>
 <section class="jt-card grid gap-2">
   <div class="flex items-baseline justify-between gap-2">
     <h2>今週 <span class="text-brand-mint-strong tabular-nums"><%= week.earned %></span> <span class="text-small text-sub font-normal">pt</span></h2>
-    <p class="jt-muted">あと <b class="text-brand-cyan-strong tabular-nums"><%= week.available %></b> pt 獲得できます</p>
+    <p class="text-caption font-normal text-sub">あと <span class="tabular-nums"><%= week.available %></span> pt 獲得できます</p>
   </div>
   <ol class="grid grid-cols-7 gap-1.5 items-end h-16" aria-label="日ごとのポイント">
     <% week.days.each do |d| %>

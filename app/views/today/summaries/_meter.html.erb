@@ -6,7 +6,8 @@
     <%= link_to "振り返りへ", reflection_path, class: "jt-muted underline underline-offset-4 text-small", data: {turbo_frame: "_top"} %>
   </div>
   <div class="flex items-end gap-4">
-    <p class="jt-stat <%= pct >= 80 ? "text-ok" : (pct >= 50 ? "text-amber-700" : "text-ng") %>"><%= pct %>%</p>
+    <%# 数字はいつもミント。低いときに赤や黄色にしない(やっていないことを強調しない。docs/adr/0016) %>
+    <p class="jt-stat text-brand-mint-strong"><%= pct %>%</p>
     <p class="jt-muted pb-1">見込みの点 <b class="text-ink tabular-nums"><%= number_with_precision(score, precision: 1) %></b> / 20 ・ 合格 <%= PassMeter::PASS_LINE %> 問 ・ 目標 <%= PassMeter::TARGET %> 問</p>
   </div>
   <%# 見込みの点のものさし: 合格の線と目標の線 %>
