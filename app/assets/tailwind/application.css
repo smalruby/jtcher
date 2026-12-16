@@ -52,6 +52,9 @@
 
 @layer base {
   body { @apply bg-paper text-ink font-sans leading-relaxed antialiased; }
+  /* 背景「若葉のリボン」(docs/design-system.md「背景」)。画面に固定して、スクロールしても動かない。
+     iPhone は background-attachment: fixed が効かないので、固定した層を body の後ろに敷く。右下を基準に画面いっぱい */
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("bg-wakaba.svg") right bottom / cover no-repeat; }
   h1 { @apply text-title text-brand-navy; }
   h2 { @apply text-heading text-brand-navy; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-brand-cyan; }
@@ -61,7 +64,7 @@
   /* ナビ: PC(lg 以上)は左の縦のナビ、スマホは下のタブ */
   .jt-logo { @apply font-extrabold text-title text-brand-navy flex items-center gap-1.5; }
   .jt-logo::before { content: "✦"; @apply text-brand-cyan; }
-  .jt-rail { @apply hidden lg:flex fixed inset-y-0 left-0 z-20 w-rail flex-col gap-1 bg-white border-r border-line px-3 py-4; }
+  .jt-rail { @apply hidden lg:flex fixed inset-y-0 left-0 z-20 w-rail flex-col gap-1 bg-white/80 backdrop-blur-md border-r border-line px-3 py-4; }
   .jt-rail-link { @apply flex min-h-12 items-center gap-3 rounded-full px-3 text-sub font-semibold hover:text-brand-cyan-strong hover:bg-slate-50; }
   /* アカウントのメニュー(layouts/_account_menu)。popover なので最前面に出る。位置は place で決める */
   .jt-account-btn { @apply inline-flex size-12 items-center justify-center rounded-full border border-line bg-white text-sub hover:text-brand-cyan-strong hover:bg-slate-50; }
@@ -71,7 +74,7 @@
   .jt-account-menu--bottom { bottom: 4rem; left: 0.75rem; }
   .jt-account-item { @apply flex min-h-12 items-center gap-3 rounded-xl px-3 font-semibold text-sub hover:text-brand-cyan-strong hover:bg-slate-50 cursor-pointer; }
   .jt-rail-link[aria-current="page"] { @apply bg-brand-cyan/10 text-brand-cyan-strong font-bold; }
-  .jt-tabbar { @apply lg:hidden fixed inset-x-0 bottom-0 z-20 h-tabbar grid grid-cols-4 bg-white/95 backdrop-blur-md border-t border-line; padding-bottom: env(safe-area-inset-bottom); }
+  .jt-tabbar { @apply lg:hidden fixed inset-x-0 bottom-0 z-20 h-tabbar grid grid-cols-4 bg-white/85 backdrop-blur-md border-t border-line; padding-bottom: env(safe-area-inset-bottom); }
   .jt-tab { @apply flex flex-col items-center justify-center gap-0.5 text-caption text-sub; }
   .jt-tab[aria-current="page"] { @apply text-brand-cyan-strong; }
 
@@ -116,6 +119,17 @@
   .jt-card--highlight { @apply border-brand-cyan/30 bg-linear-to-br from-white to-cyan-50/60; }
   .jt-card--exam { @apply border-brand-orange/30 bg-linear-to-br from-white to-orange-50/50; }
   .jt-card-title { @apply flex items-center gap-2; }
+  /* 済み: 今日やり終えたもの。背景と同じ若葉のリボンを右下にのぞかせて、ほっとできるように(docs/adr/0016)。
+     やっていないものは強調しない。済みのものだけを、静かに明るくする */
+  .jt-card--done { @apply relative overflow-hidden border-brand-mint/25 bg-linear-to-br from-white to-emerald-50/80; }
+  .jt-card--done::after { content: ""; position: absolute; right: 0; bottom: 0; width: 15rem; height: 7.5rem; pointer-events: none; background: url("done-ribbon.svg") right bottom / contain no-repeat; }
+  .jt-card--done > * { position: relative; z-index: 1; }
+  .jt-done-mark { @apply text-brand-mint; }
+  /* やり終えて今日の画面に戻ったときだけ(1 回): リボンが流れこみ、✦ が 2 回またたき、カードがふんわり光る */
+  .jt-card--done-now { animation: jt-done-glow 2.4s ease-out 0.2s; }
+  .jt-card--done-now::after { animation: jt-ribbon-in 1.6s cubic-bezier(.22,1,.36,1) both; }
+  .jt-card--done-now .jt-done-mark { display: inline-block; animation: jt-twinkle 1.1s ease-in-out 0.8s 2; }
+  @media (prefers-reduced-motion: reduce) { .jt-card--done-now, .jt-card--done-now::after, .jt-card--done-now .jt-done-mark { animation: none; } }
   .jt-grid { @apply grid gap-4 lg:grid-cols-3; }
 
   /* 札 */
@@ -207,4 +221,7 @@
 @keyframes jt-toast { 0% { opacity: 0; transform: translateY(-16px) scale(0.9); } 10%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-8px); } }
 @keyframes jt-level-pop { 0% { transform: scale(1); } 30% { transform: scale(1.5) rotate(-4deg); } 55% { transform: scale(0.95); } 75% { transform: scale(1.1); } 100% { transform: scale(1); } }
 @keyframes jt-level-glow { 30%, 70% { text-shadow: 0 0 14px rgba(250, 204, 21, 0.95); color: #b45309; } }
+@keyframes jt-ribbon-in { from { opacity: 0; transform: translateX(40%); } to { opacity: 1; transform: none; } }
+@keyframes jt-twinkle { 50% { transform: scale(1.5) rotate(20deg); color: #14b8a6; text-shadow: 0 0 10px rgba(94, 234, 212, 0.9); } }
+@keyframes jt-done-glow { 0% { box-shadow: var(--shadow-card); } 35% { box-shadow: 0 0 0 4px rgb(16 185 129 / 0.15), 0 8px 24px -4px rgb(16 185 129 / 0.25); } 100% { box-shadow: var(--shadow-card); } }
 @keyframes jt-toast-fade { 0% { opacity: 1; } 100% { opacity: 0; } }

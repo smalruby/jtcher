@@ -8,6 +8,11 @@
   <%# スマホ: 右上にアカウントのメニュー、2 行目にレベル(横幅いっぱい) %>
   <%= render "layouts/account_menu", id: "account_menu_today", place: :top, class: "lg:hidden" %>
   <%= render "levels/badge", level: @points.level, id: "level_badge_today", class: "lg:hidden basis-full", celebrate: @level_up_from %>
+  <%# 朝の問題と暗記カードがどちらも済んだら、ひとことだけ。まだのものには何も言わない(docs/adr/0016) %>
+  <% cards_done = @schedule.deck.empty? && @cards_today.any? %>
+  <% if @morning_attempts.any? && !@unfinished_morning && cards_done %>
+    <p class="basis-full text-small font-semibold text-brand-mint-strong"><span class="jt-done-mark" aria-hidden="true">✦</span> 今日の分は、ぜんぶ済みました。ゆっくりどうぞ。</p>
+  <% end %>
 </div>
 
 <%# PC は 3 列(今日すること / 学習の記録 / 最近の勉強)、スマホは縦に並べる %>
@@ -35,25 +40,24 @@
         <%= button_to "朝の問題を始める", morning_path, class: "jt-btn jt-btn--primary jt-btn--full" %>
       </section>
     <% else %>
-      <%# 朝の問題を解いたあと: 主は今日の復習。新しい朝の問題は、押したければ押せるリンク程度に %>
-      <section class="jt-card jt-card--highlight grid gap-3">
+      <%# 朝の問題を解いたあと: 済み。復習と新しい問題は「もう少しやるなら」の控えめな入口にする(docs/adr/0016) %>
+      <section class="jt-card jt-card--done grid gap-3 <%= "jt-card--done-now" if @just_done.in?(%w[morning review]) %>">
         <div>
-          <p class="jt-card-title"><span class="jt-badge jt-badge--primary">朝の問題 済み</span></p>
-          <h2 class="mt-2">今日の復習</h2>
+          <p class="jt-card-title"><span class="jt-badge jt-badge--success"><span class="jt-done-mark" aria-hidden="true">✦</span>朝の問題 済み</span></p>
+          <h2 class="mt-2">朝の問題</h2>
           <p class="jt-muted">
-            今日 <%= @morning_count %> 問 ・ 正解 <%= @morning_correct %>。
-            <%= @to_review.zero? ? "全部正解でした。見直しだけできます。" : "間違えた・あやしい #{@to_review} 問を解き直します。正解した問題ははじめから ○ です。" %>
+            今日 <%= @morning_count %> 問 ・ 正解 <%= @morning_correct %>。<%= "全部正解でした。" if @to_review.zero? %><%= "今日の復習も済みました。" if @review_done %>
           </p>
+          <p class="jt-muted mt-1">もう少しやるなら<%= "、間違えた・あやしい #{@to_review} 問を解き直せます" unless @to_review.zero? || @review_done %>。</p>
         </div>
-        <%= button_to (@to_review.zero? ? "今日の問題を見直す" : "今日の復習を始める"), review_path, class: "jt-btn jt-btn--primary jt-btn--full" %>
+        <%= button_to (@to_review.zero? || @review_done ? "今日の問題を見直す" : "今日の復習をする"), review_path, class: "jt-btn jt-btn--full" %>
         <%= button_to "新しい朝の問題に挑戦する", morning_path, class: "jt-muted underline underline-offset-4 hover:text-brand-cyan-strong min-h-12 w-full" %>
       </section>
     <% end %>
-    <%# 今日の暗記カード。今日の出番を全部めくったら「済み」にして、やり終えたことが分かるようにする(見返しだけできる) %>
-    <% cards_done = @schedule.deck.empty? && @cards_today.any? %>
-    <section class="jt-card grid gap-3">
+    <%# 今日の暗記カード。今日の出番を全部めくったら「済み」にする(見返しだけできる) %>
+    <section class="jt-card grid gap-3 <%= "jt-card--done" if cards_done %> <%= "jt-card--done-now" if cards_done && @just_done == "bath" %>">
       <div>
-        <% if cards_done %><p class="jt-card-title"><span class="jt-badge jt-badge--success">暗記カード 済み</span></p><% end %>
+        <% if cards_done %><p class="jt-card-title"><span class="jt-badge jt-badge--success"><span class="jt-done-mark" aria-hidden="true">✦</span>暗記カード 済み</span></p><% end %>
         <h2 class="<%= "mt-2" if cards_done %>">今日の暗記カード</h2>
         <% if cards_done %>
           <p class="jt-muted">今日は <%= @cards_today.latest.size %> 枚めくって、覚えた <%= @cards_today.remembered.size %> 枚。今日の分はおしまいです。</p>

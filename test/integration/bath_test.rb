@@ -46,9 +46,16 @@ class BathTest < ActionDispatch::IntegrationTest
     assert_select ".jt-flash", count: 0
     assert_no_match "問中", response.body
     # 今日の出番を全部めくったので、今日の画面では「済み」。始めるボタンは出さず、見返しだけ
-    assert_select ".jt-badge--success", text: "暗記カード 済み"
+    assert_select ".jt-badge--success", text: "✦暗記カード 済み"
     assert_select "h2", text: "今日の暗記カード"
     assert_select "form[action='#{bath_path}']", count: 0
+    # 終えたばかりのときだけ、済みの演出を 1 回する(docs/adr/0016)
+    assert_select ".jt-card--done.jt-card--done-now h2", text: "今日の暗記カード"
+    get root_path
+    assert_select ".jt-card--done h2", text: "今日の暗記カード"
+    assert_select ".jt-card--done-now", count: 0
+    # 朝の問題はまだなので、「ぜんぶ済み」は出さない
+    assert_no_match "ぜんぶ済みました", response.body
   end
 
   test "ほかの人の記録は取り消せない" do

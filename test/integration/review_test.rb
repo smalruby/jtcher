@@ -8,7 +8,7 @@ class ReviewTest < ActionDispatch::IntegrationTest
     post session_path, params: {email_address: "a@example.com", password: "password-123456"}
   end
 
-  test "朝の問題を解いたあとは、今日の復習が主になり、正解した問題ははじめから正解" do
+  test "朝の問題を解いたあとは済みになり、今日の復習は控えめな入口。正解した問題ははじめから正解" do
     get root_path
     assert_select "button", text: "朝の問題を始める"
 
@@ -21,7 +21,9 @@ class ReviewTest < ActionDispatch::IntegrationTest
     post study_session_end_path(morning)
 
     get root_path
-    assert_select "button", text: "今日の復習を始める"
+    assert_select ".jt-card--done.jt-card--done-now .jt-badge--success", text: "✦朝の問題 済み"
+    # 復習は主ボタンにしない(やっていないことを強調しない。docs/adr/0016)
+    assert_select "button.jt-btn:not(.jt-btn--primary)", text: "今日の復習をする"
     assert_select "button", text: "新しい朝の問題に挑戦する"
     assert_select "button", text: "朝の問題を始める", count: 0
 
@@ -83,7 +85,7 @@ class ReviewTest < ActionDispatch::IntegrationTest
     get root_path
     assert_select "h2", text: "朝の問題の続き"
     assert_select "a[href=?]", study_session_path(morning), text: /続きから解く/
-    assert_select "button", text: "今日の復習を始める", count: 0
+    assert_select "button", text: "今日の復習をする", count: 0
     # 「問題」のタブも続きへ
     get new_morning_path
     assert_redirected_to study_session_path(morning)

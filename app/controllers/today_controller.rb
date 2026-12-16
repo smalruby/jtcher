@@ -11,6 +11,9 @@ class TodayController < ApplicationController
     @morning_count = latest.size
     @morning_correct = latest.count(&:correct?)
     @to_review = latest.count(&:needs_review?)
+    @review_done = Current.user.study_sessions.where(kind: "review").on(StudyDay.today).joins(:end_record).exists?
+    # 終えたばかりの勉強(済みの演出を 1 回だけする。docs/adr/0016)
+    @just_done = flash[:done]
     @cards_today = Cards::Today.new(Current.user)
     @points = Points.new(Current.user)
     @week = WeekPlan.new(Current.user, points: @points)

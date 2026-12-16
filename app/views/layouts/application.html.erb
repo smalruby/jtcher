@@ -43,7 +43,7 @@
     <% end %>
     <%# Turbo Streams: レベルが上がった知らせはこの枠に出す(暗記カードの暗い画面の上にも出る)。
         勉強を終えた知らせ(flash[:toast])も、ここに出す。戻るで同じ知らせが出直さないよう data-turbo-temporary %>
-    <div id="toast" class="fixed top-3 inset-x-0 z-[60] flex justify-center pointer-events-none px-3"><% if (title, detail = flash[:toast]) %><p class="jt-toast jt-toast--long text-center" role="status" data-turbo-temporary><%= title %><br><span class="text-sm font-semibold"><%= detail %></span></p><% end %></div>
+    <div id="toast" class="fixed top-3 inset-x-0 z-[60] flex justify-center pointer-events-none px-3"><% if (title, detail = flash[:toast]) %><p class="jt-toast jt-toast--long text-center" role="status" data-turbo-temporary><span class="text-emerald-300" aria-hidden="true">✦</span> <%= title %><br><span class="text-sm font-semibold"><%= detail %></span></p><% end %></div>
     <main class="<%= content_for?(:bare) ? "" : (content_for?(:fit) ? "jt-main jt-main--fit" : "jt-main") %>">
       <%# Turbo Streams: お知らせはこの枠を書き換えて出す %>
       <div id="flash"><%= render "layouts/flash" %></div>

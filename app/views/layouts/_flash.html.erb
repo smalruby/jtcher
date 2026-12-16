@@ -1,5 +1,5 @@
-<%# お知らせ。toast は今日の画面などの上に数秒だけ出す(レイアウトの #toast に入れる) %>
+<%# お知らせ。toast は今日の画面などの上に数秒だけ出す(レイアウトの #toast に入れる)。done は今日の画面の「済み」の演出に使う %>
 <% flash.each do |type, message| %>
-  <% next if type == "toast" %>
+  <% next if type.in?(%w[toast done]) %>
   <p class="jt-flash jt-flash--<%= type == "alert" ? "alert" : "notice" %>" role="<%= type == "alert" ? "alert" : "status" %>"><%= message %></p>
 <% end %>

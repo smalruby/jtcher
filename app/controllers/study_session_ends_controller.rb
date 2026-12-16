@@ -5,6 +5,8 @@ class StudySessionEndsController < ApplicationController
     study_session = Current.user.study_sessions.find(params[:study_session_id])
     study_session.create_end_record!(ended_at: Time.current) unless study_session.ended?
     flash[:toast] = summary(study_session)
+    # 今日の画面で、やり終えたカードに 1 回だけ「済み」の演出をする(docs/adr/0016)
+    flash[:done] = study_session.kind
     redirect_to root_path
   end
 
