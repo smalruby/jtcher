@@ -86,7 +86,7 @@
           <li class="py-2.5 flex justify-between gap-4">
             <%= link_to "#{l(s.started_at, format: :short)} #{s.kind_label}", study_session_path(s), class: "font-semibold hover:text-brand-cyan-strong min-w-0" %>
             <span class="jt-muted tabular-nums shrink-0">
-              <% if s.kind == "bath" %><%= s.card_reviews.size %> 枚<% else %><%= s.correct_count %> / <%= s.attempts.size %> 問<% end %><%= "(途中)" unless s.ended? %>
+              <%= session_summary(s) %><%= "(途中)" unless s.ended? %>
             </span>
           </li>
         <% end %>

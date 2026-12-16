@@ -38,6 +38,23 @@ module ApplicationHelper
       "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": true)
   end
 
+  # 最近の勉強の 1 行の数字。種類ごとに数えるものが違う
+  #   暗記カード・見返し: めくったカード / その回のカード(同じカードを何周しても 1 枚)
+  #   論述: 書いた問題 / 問題の数
+  #   模試・テストで提出前: 答えた問題 / 問題の数
+  #   問題(朝の問題・復習・提出した模試など): 正解 / 解いた問題
+  def session_summary(s)
+    if s.cards?
+      "#{s.card_reviews.effective.distinct.count(:card_id)} / #{s.card_keys.size} 枚"
+    elsif s.essay?
+      "#{s.current_drafts.count { it.length.positive? }} / #{Essay::COUNT} 問 書いた"
+    elsif s.exam? && s.attempts.empty?
+      "#{s.latest_exam_answers.size} / #{s.question_keys.size} 問 答えた"
+    else
+      "#{s.correct_count} / #{s.attempts.size} 問"
+    end
+  end
+
   # 「バランス」のいまの段(docs/adr/0014)
   STAGES = {1 => "1 段目: 得意な章を多めに", 2 => "2 段目: 不得意な章を増やす", 3 => "3 段目: 不得意な章が中心"}.freeze
 
