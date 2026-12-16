@@ -8,11 +8,6 @@
     <p class="jt-muted">朝の問題で、新しい問題をどの順に出すか。復習の問題は、いつも先に出ます。</p>
     <%= render "courses/form", user: Current.user %>
   </section>
-  <section class="jt-card grid gap-2">
-    <h2>AI への要望</h2>
-    <p class="jt-muted">使っていて「直してほしい」と思ったことを書き残します。直近 60 分の流れが付きます。</p>
-    <%= link_to "AI への要望を書く", new_feedback_path, class: "jt-btn jt-btn--full" %>
-  </section>
 </div>
 <div class="jt-stack">
 

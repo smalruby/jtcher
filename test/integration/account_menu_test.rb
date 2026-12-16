@@ -21,6 +21,11 @@ class AccountMenuTest < ActionDispatch::IntegrationTest
     assert_select ".jt-page-head > a", text: "設定", count: 0
   end
 
+  test "AI への要望の入口はユーザーメニューだけ。設定の画面には出さない" do
+    get passkeys_path
+    assert_select "main a[href='#{new_feedback_path}']", count: 0
+  end
+
   test "メニューからログアウトできる" do
     delete session_path
     get root_path
